@@ -188,6 +188,8 @@ export const useOrganizationForm = (
     refreshOrganizations,
     onSuccess,
     onCancel,
+    setError,
+    setLoading,
   ]);
 
   return {

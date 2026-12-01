@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { DeviceEventEmitter } from 'react-native';
 import axios from '@/services/api';
@@ -152,6 +152,8 @@ export const useOrganizationSetup = (): UseOrganizationSetupReturn => {
     setOrganization,
     refreshOrganizations,
     router,
+    setError,
+    setLoading,
   ]);
 
   // ── Back ─────────────────────────────────────────────────────────────────────
