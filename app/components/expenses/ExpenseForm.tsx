@@ -105,7 +105,7 @@ const ExpenseForm: React.FC<Props> = ({ expense, onCancel, onSuccess }) => {
             value={categoryName}
             options={
               categoryName && !categoryOptions.some((o) => o.value === categoryName)
-                ? [{ label: categoryName, value: categoryName }, ...categoryOptions]
+                ? [{ label: String(categoryName), value: categoryName }, ...categoryOptions]
                 : categoryOptions
             }
             onCreate={setCategoryName}

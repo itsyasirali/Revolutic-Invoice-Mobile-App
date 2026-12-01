@@ -1,5 +1,5 @@
 
-import { IP } from "@/utils/IP";
+import { documentPageStyles, getDocumentSettings } from "@/utils/documentLayout";
 
 export const generateInvoiceHTML = (invoice: any, templateConfig: any) => {
   const config = templateConfig || {};
@@ -9,57 +9,35 @@ export const generateInvoiceHTML = (invoice: any, templateConfig: any) => {
   };
 
   // --- 1. Settings Extraction ---
-  // Colors
-  const primaryColor = config.primaryColor || '#1AA3FF';
-  const secondaryColor = config.secondaryColor || '#075056';
-  const accentColor = config.accentColor || '#FBBF24';
-  const textColor = config.textColor || '#1f2937';
-  const backgroundColor = config.backgroundColor || '#ffffff';
-  const borderColor = config.borderColor || '#e5e7eb';
-  const footerBgColor = config.footerBackgroundColor || '#f9fafb';
-  const tableHeaderBgColor = config.tableHeaderBgColor || primaryColor;
-  const tableHeaderTextColor = config.tableHeaderTextColor || '#ffffff';
-  const tableRowColor = config.tableRowColor || '#fffbeb';
-  const tableAltRowColor = config.tableAltRowColor || '#ffffff';
-
-  // Typography
-  const fontFamily = config.fontFamily || 'Helvetica';
-  const fontSize = config.fontSize || 9;
-  const headingFontSize = config.headingFontSize || 24;
-  const labelFontSize = config.labelFontSize || 9;
-  const tableFontSize = config.tableFontSize || 9;
-
-  // Layout values (margins in inches typically, converting to pixels roughly for preview)
-  const marginTop = (config.margins?.top || 0.5) * 96;
-  const marginBottom = (config.margins?.bottom || 0.5) * 96;
-  const marginLeft = (config.margins?.left || 0.5) * 96;
-  const marginRight = (config.margins?.right || 0.5) * 96;
-
-  // Paper Size Dimensions (approx px at 96dpi)
-  // Paper Size Dimensions (mm)
-  const paperSizes: Record<string, { width: string; height: string }> = {
-    'A4': { width: '210mm', height: '297mm' },
-    'A5': { width: '148mm', height: '210mm' },
-    'Letter': { width: '216mm', height: '279mm' },
-  };
-  const paperSizeKey = (config.paperSize || 'A4') as keyof typeof paperSizes;
-  const size = paperSizes[paperSizeKey] || paperSizes['A4'];
-
-  // Calculate numeric width in px for viewport (1mm approx 3.78px at 96dpi)
-  const widthMm = parseFloat(size.width.replace('mm', ''));
-  const numericWidth = Math.round(widthMm * 3.78);
-
-  // Branding
-  const logoUrl =
-    config.branding?.logoPreview ||
-    (config.logoUrl
-      ? config.logoUrl.startsWith("http")
-        ? config.logoUrl
-        : `${IP}${config.logoUrl}`
-      : null);
-  const logoPosition = config.logoPosition || 'left';
-  const logoWidth = config.logoWidth || 150;
-  const showLogo = config.showLogo !== false;
+  const settings = getDocumentSettings(config);
+  const {
+    primaryColor,
+    secondaryColor,
+    accentColor,
+    textColor,
+    backgroundColor,
+    borderColor,
+    footerBgColor,
+    tableHeaderBgColor,
+    tableHeaderTextColor,
+    tableRowColor,
+    tableAltRowColor,
+    fontFamily,
+    fontSize,
+    headingFontSize,
+    labelFontSize,
+    tableFontSize,
+    marginTop,
+    marginBottom,
+    marginLeft,
+    marginRight,
+    size,
+    numericWidth,
+    logoUrl,
+    logoPosition,
+    logoWidth,
+    showLogo,
+  } = settings;
 
   // Toggles
   const showHeader = config.showHeader || false;
@@ -137,45 +115,9 @@ export const generateInvoiceHTML = (invoice: any, templateConfig: any) => {
       <head>
         <meta name="viewport" content="width=${numericWidth}, user-scalable=yes" />
         <style>
-          @page { margin: 0; size: ${config.paperSize || 'A4'} ${config.orientation || 'portrait'}; }
-          body { font-family: '${fontFamily}', Helvetica, sans-serif; margin: 0; padding: 0; background-color: #f3f4f6; color: ${textColor}; font-size: ${fontSize}px; overflow: hidden; }
-          
-          .page-container { 
-            background-color: ${backgroundColor}; 
-            width: ${size.width}; 
-            height: ${size.height}; 
-            position: relative;
-            margin: 0 auto; 
-            box-shadow: none;
-            display: flex;
-            flex-direction: column;
-            padding-top: ${marginTop}px;
-            padding-bottom: ${marginBottom}px;
-            padding-left: ${marginLeft}px;
-            padding-right: ${marginRight}px;
-            box-sizing: border-box;
-            overflow: hidden;
-          }
+          ${documentPageStyles(config, settings)}
 
-          /* Remove padding when printing/generating PDF */
-          @media print {
-            .page-container {
-              padding: 20px 0 0 0;
-            }
-            .footer-section {
-              padding-left: 0 !important;
-              padding-right: 0 !important;
-              margin-left: 0;
-              margin-right: 0;
-            }
-            .top-bar {
-              margin-left: 0 !important;
-              margin-right: 0 !important;
-              margin-top: 0 !important;
-            }
-          }
-
-          /* General Layout */
+      /* General Layout */
           .header-section { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
           .logo-img { max-width: ${logoWidth}px; max-height: 100px; object-fit: contain; }
           
@@ -204,18 +146,6 @@ export const generateInvoiceHTML = (invoice: any, templateConfig: any) => {
           .notes-section { margin-top: 40px; white-space: pre-wrap; color: #6b7280; font-size: ${fontSize}px; }
           .footer-section { margin-top: auto; padding-top: 20px; border-top: 1px solid ${borderColor}; text-align: ${config.footerAlignment || 'center'}; font-size: 10px; color: #6b7280; background-color: ${footerBgColor}; padding-left: ${marginLeft}px; padding-right: ${marginRight}px; padding-bottom: 10px; }
 
-          /* Header (Top Bar) Option */
-          .top-bar { 
-             background-color: ${config.headerBackgroundColor || 'transparent'}; 
-             text-align: ${config.headerAlignment || 'center'}; 
-             padding: 10px; 
-             margin-left: -${marginLeft}px; 
-             margin-right: -${marginRight}px; 
-             margin-top: -${marginTop}px; /* Pull up to edge */
-             margin-bottom: 20px;
-             font-weight: ${config.headerFontWeight || 'bold'};
-             font-size: ${config.headerFontSize || 14}px;
-          }
         </style>
       </head>
       <body>

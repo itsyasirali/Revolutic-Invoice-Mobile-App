@@ -6,14 +6,8 @@ import { setStoredActiveOrgId } from '@/utils/activeOrg';
 import { getCachedUser } from '@/hooks/auth/useProfile';
 import { showToast } from '@/utils/toast';
 import type { OrganizationData } from '@/types/organization';
-import {
-  INDUSTRIES,
-  LOCATIONS,
-  CURRENCIES,
-  getStatesForCountry,
-  getTimezoneForCountry,
-  getCurrencyForCountry,
-} from '@/data/organizationSetupData';
+import { CURRENCIES } from '@/data/organizationSetupData';
+import { useOrganizationFields } from './useOrganizationFields';
 
 export type ActivePickerType =
   | 'industry'
@@ -61,56 +55,39 @@ export const useOrganizationForm = (
 ): UseOrganizationFormReturn => {
   const { organization: activeOrg, setOrganization, refreshOrganizations } = useOrganization();
   const isEditing = !!editing?.id;
-  const initialLocation = editing?.businessLocation || LOCATIONS[0];
-
-  // ── Form State ───────────────────────────────────────────────────────────────
-  const [organizationName, setOrganizationName] = useState(editing?.name || '');
-  const [industry, setIndustry] = useState(editing?.industry || INDUSTRIES[0]);
-  const [location, setLocation] = useState(initialLocation);
-  const [provincesList, setProvincesList] = useState<string[]>(() =>
-    getStatesForCountry(initialLocation)
-  );
-  const [province, setProvince] = useState<string>(() => {
-    if (editing?.stateProvince) return editing.stateProvince;
-    const states = getStatesForCountry(initialLocation);
-    return states[0] || '';
-  });
-  const [currency, setCurrency] = useState<string>(() =>
-    editing?.currency || getCurrencyForCountry(initialLocation)
-  );
-  const [timeZone, setTimeZone] = useState<string>(() =>
-    editing?.timeZone || getTimezoneForCountry(initialLocation)
-  );
-
-  // ── Address Fields ───────────────────────────────────────────────────────────
-  const [showAddress, setShowAddress] = useState(!!(editing?.streetAddress || editing?.city || editing?.zipCode));
-  const [streetAddress, setStreetAddress] = useState(editing?.streetAddress || '');
-  const [city, setCity] = useState(editing?.city || '');
-  const [zipCode, setZipCode] = useState(editing?.zipCode || '');
-
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    organizationName,
+    setOrganizationName,
+    industry,
+    setIndustry,
+    location,
+    handleLocationChange,
+    province,
+    setProvince,
+    provincesList,
+    currency,
+    setCurrency,
+    timeZone,
+    setTimeZone,
+    showAddress,
+    setShowAddress,
+    streetAddress,
+    setStreetAddress,
+    city,
+    setCity,
+    zipCode,
+    setZipCode,
+    loading,
+    setLoading,
+    error,
+    setError,
+  } = useOrganizationFields(editing);
 
   // ── Picker Modal State ───────────────────────────────────────────────────────
   const [activePicker, setActivePicker] = useState<ActivePickerType>(null);
 
   const currencyLabel =
     CURRENCIES.find((c) => c.value === currency)?.label || currency;
-
-  // ── Location Change Handler ──────────────────────────────────────────────────
-  const handleLocationChange = useCallback((newLocation: string) => {
-    setLocation(newLocation);
-
-    const autoCurrency = getCurrencyForCountry(newLocation);
-    if (autoCurrency) setCurrency(autoCurrency);
-
-    const newStates = getStatesForCountry(newLocation);
-    setProvincesList(newStates);
-    setProvince(newStates[0] || '');
-
-    const autoTimezone = getTimezoneForCountry(newLocation);
-    if (autoTimezone) setTimeZone(autoTimezone);
-  }, []);
 
   // ── Submit Handler ───────────────────────────────────────────────────────────
   const handleSubmit = useCallback(async () => {

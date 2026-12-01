@@ -7,13 +7,7 @@ import { updateCachedUser, getCachedUser } from '@/hooks/auth/useProfile';
 import { useOrganization, updateCachedOrganization } from '@/context/OrganizationContext';
 import { showToast } from '@/utils/toast';
 import { setStoredActiveOrgId } from '@/utils/activeOrg';
-import {
-  INDUSTRIES,
-  LOCATIONS,
-  getStatesForCountry,
-  getTimezoneForCountry,
-  getCurrencyForCountry,
-} from '@/data/organizationSetupData';
+import { useOrganizationFields } from './useOrganizationFields';
 
 export interface UseOrganizationSetupReturn {
   organizationName: string;
@@ -58,47 +52,33 @@ export const useOrganizationSetup = (): UseOrganizationSetupReturn => {
     }
   }, [hasOrganization, mode, router]);
 
-  // ── Form State ───────────────────────────────────────────────────────────────
-  const [organizationName, setOrganizationName] = useState('');
-  const [industry, setIndustry] = useState(INDUSTRIES[0]);
-  const [location, setLocation] = useState(LOCATIONS[0]);
-  const [provincesList, setProvincesList] = useState<string[]>(() =>
-    getStatesForCountry(LOCATIONS[0])
-  );
-  const [province, setProvince] = useState<string>(() => {
-    const states = getStatesForCountry(LOCATIONS[0]);
-    return states[0] || '';
-  });
-  const [currency, setCurrency] = useState<string>(() =>
-    getCurrencyForCountry(LOCATIONS[0])
-  );
-  const [timeZone, setTimeZone] = useState<string>(() =>
-    getTimezoneForCountry(LOCATIONS[0])
-  );
-
-  // ── Optional Address ─────────────────────────────────────────────────────────
-  const [showAddress, setShowAddress] = useState(false);
-  const [streetAddress, setStreetAddress] = useState('');
-  const [city, setCity] = useState('');
-  const [zipCode, setZipCode] = useState('');
-
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  // ── Location change → auto-fill currency, states, timezone ──────────────────
-  const handleLocationChange = useCallback((newLocation: string) => {
-    setLocation(newLocation);
-
-    const autoCurrency = getCurrencyForCountry(newLocation);
-    if (autoCurrency) setCurrency(autoCurrency);
-
-    const newStates = getStatesForCountry(newLocation);
-    setProvincesList(newStates);
-    setProvince(newStates[0] || '');
-
-    const autoTimezone = getTimezoneForCountry(newLocation);
-    if (autoTimezone) setTimeZone(autoTimezone);
-  }, []);
+  const {
+    organizationName,
+    setOrganizationName,
+    industry,
+    setIndustry,
+    location,
+    handleLocationChange,
+    province,
+    setProvince,
+    provincesList,
+    currency,
+    setCurrency,
+    timeZone,
+    setTimeZone,
+    showAddress,
+    setShowAddress,
+    streetAddress,
+    setStreetAddress,
+    city,
+    setCity,
+    zipCode,
+    setZipCode,
+    loading,
+    setLoading,
+    error,
+    setError,
+  } = useOrganizationFields();
 
   // ── Submit ───────────────────────────────────────────────────────────────────
   const handleSubmit = useCallback(async () => {
