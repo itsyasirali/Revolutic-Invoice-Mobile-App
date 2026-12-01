@@ -61,6 +61,11 @@ const QuoteForm: React.FC<Props> = ({ quote, onCancel, onSuccess }) => {
   const customer = customers.find((c: any) => String(c.id) === String(customerId));
   const currency = quote?.currency || customer?.currency || '';
 
+  // Shipping only applies to goods; a manual line without a catalog item counts as goods.
+  const showShipping = lines.some(
+    (l: any) => (catalog as any[]).find((i) => String(i.id) === String(l.itemId))?.type !== 'Service'
+  );
+
   // Same math as the server (the server remains the source of truth).
   const totals = useMemo(() => {
     const lineAmounts = lines.map((l) => {
@@ -70,8 +75,8 @@ const QuoteForm: React.FC<Props> = ({ quote, onCancel, onSuccess }) => {
     });
     const sub = lineAmounts.reduce((a, b) => a + b, 0);
     const disc = (sub * Math.min(100, Math.max(0, num(discountPercent)))) / 100;
-    return { sub, disc, total: sub - disc + num(shipping) + num(adjustment) };
-  }, [lines, discountPercent, shipping, adjustment]);
+    return { sub, disc, total: sub - disc + (showShipping ? num(shipping) : 0) + num(adjustment) };
+  }, [lines, discountPercent, shipping, showShipping, adjustment]);
 
   const setLine = (i: number, patch: Partial<Line>) =>
     setLines((prev) => prev.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
@@ -103,7 +108,7 @@ const QuoteForm: React.FC<Props> = ({ quote, onCancel, onSuccess }) => {
           tax: num(l.tax),
         })),
         discountPercent: num(discountPercent),
-        shipping: num(shipping),
+        shipping: showShipping ? num(shipping) : 0,
         adjustment: num(adjustment),
         notes,
         terms,
@@ -190,7 +195,7 @@ const QuoteForm: React.FC<Props> = ({ quote, onCancel, onSuccess }) => {
           <InputField label="Discount %" value={discountPercent} onChangeText={setDiscountPercent} keyboardType="numeric" placeholder="0" />
         </View>
         <View className="flex-1">
-          <InputField label="Shipping" value={shipping} onChangeText={setShipping} keyboardType="numeric" placeholder="0.00" />
+          {showShipping && <InputField label="Shipping" value={shipping} onChangeText={setShipping} keyboardType="numeric" placeholder="0.00" />}
         </View>
         <View className="flex-1">
           <InputField label="Adjustment" value={adjustment} onChangeText={setAdjustment} keyboardType="numeric" placeholder="0.00" />

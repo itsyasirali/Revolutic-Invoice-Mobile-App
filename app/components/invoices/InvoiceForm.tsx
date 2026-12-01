@@ -17,6 +17,9 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
     customer,
     templateId,
     discountPercent,
+    shipping,
+    setShipping,
+    showShipping,
     setDiscountPercent,
     notes,
     setNotes,
@@ -228,6 +231,22 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
               />
             </View>
           </View>
+          {showShipping && (
+            <View className="flex-row justify-between items-center mb-2">
+              <Text className="text-gray-500 text-sm font-semibold">Shipping</Text>
+              <View className="w-24">
+                <InputField
+                  label=""
+                  value={shipping}
+                  onChangeText={setShipping}
+                  keyboardType="numeric"
+                  placeholder="0.00"
+                  containerStyle="mb-0"
+                  inputStyle="text-right py-1 px-2 h-10"
+                />
+              </View>
+            </View>
+          )}
           <View className="flex-row justify-between items-center mb-2">
             <Text className="text-gray-500 text-sm font-semibold">Subtotal</Text>
             <Text className="text-slate-800 text-sm font-bold">{subTotalFormatted}</Text>

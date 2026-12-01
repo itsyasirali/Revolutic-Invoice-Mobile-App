@@ -4,12 +4,11 @@ import * as DocumentPicker from 'expo-document-picker';
 import { Ionicons } from '@expo/vector-icons';
 import axios from '@/services/api';
 import { showToast } from '@/utils/toast';
-import { useCustomerOptions, useProjectOptions, useExpenseCategoryOptions } from '@/hooks/records/useLookups';
+import { useCustomerOptions, useExpenseCategoryOptions } from '@/hooks/records/useLookups';
 import InputField from '../ui/InputField';
 import SearchableDropdown from '../ui/SearchableDropdown';
-import { FormShell, ChipSelect, ToggleRow } from '../records/FormParts';
+import { FormShell, ToggleRow } from '../records/FormParts';
 
-const PAYMENT_METHODS = ['Cash', 'Bank Transfer', 'Cheque', 'Credit Card', 'Debit Card', 'Other'] as const;
 const today = () => new Date().toISOString().slice(0, 10);
 
 interface Props {
@@ -20,27 +19,25 @@ interface Props {
 
 const ExpenseForm: React.FC<Props> = ({ expense, onCancel, onSuccess }) => {
   const isEditing = !!expense?.id;
-  const { options: customerOptions } = useCustomerOptions();
-  const { options: projectOptions, projects } = useProjectOptions();
+  const { options: customerOptions, customers } = useCustomerOptions();
   const { options: categoryOptions } = useExpenseCategoryOptions();
 
   const [expenseDate, setExpenseDate] = useState(String(expense?.expenseDate || today()).slice(0, 10));
-  const [vendor, setVendor] = useState(expense?.vendor || '');
-  const [categoryId, setCategoryId] = useState<string | number>(expense?.categoryId ?? '');
+  const [categoryName, setCategoryName] = useState<string | number>(expense?.category?.name ?? '');
   const [customerId, setCustomerId] = useState<string | number>(expense?.customerId ?? '');
-  const [projectId, setProjectId] = useState<string | number>(expense?.projectId ?? '');
   const [description, setDescription] = useState(expense?.description || '');
   const [amount, setAmount] = useState(expense?.amount != null ? String(expense.amount) : '');
   const [taxPercent, setTaxPercent] = useState(expense?.taxPercent != null ? String(expense.taxPercent) : '');
-  const [paymentMethod, setPaymentMethod] = useState<string>(expense?.paymentMethod || 'Cash');
-  const [referenceNumber, setReferenceNumber] = useState(expense?.referenceNumber || '');
   const [billable, setBillable] = useState<boolean>(!!expense?.billable);
-  const [notes, setNotes] = useState(expense?.notes || '');
   const [receipt, setReceipt] = useState<{ uri: string; name: string; type: string } | null>(null);
   const [removeReceipt, setRemoveReceipt] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // A saved expense keeps its currency; otherwise it follows the selected customer.
+  const currency: string =
+    (isEditing && String(customerId) === String(expense?.customerId ?? '') ? expense?.currency : undefined) ??
+    (customers.find((c: any) => String(c.id) === String(customerId))?.currency || 'PKR');
   const existingReceipt = !removeReceipt && !receipt ? expense?.attachment : null;
 
   const pickReceipt = async () => {
@@ -61,21 +58,16 @@ const ExpenseForm: React.FC<Props> = ({ expense, onCancel, onSuccess }) => {
     setSaving(true);
     setError(null);
     try {
-      const project = projects.find((p) => String(p.id) === String(projectId));
       const body: Record<string, any> = {
         expenseDate,
-        vendor,
-        categoryId: categoryId || null,
-        // A project always carries its own customer on the server.
-        customerId: project?.customerId ?? (customerId || null),
-        projectId: projectId || null,
+        categoryName,
+        ...(categoryName ? {} : { categoryId: null }),
+        customerId: customerId || null,
+        currency,
         description,
         amount: Number(amount),
         taxPercent: Number(taxPercent) || 0,
-        paymentMethod,
-        referenceNumber,
         billable,
-        notes,
       };
       // A receipt goes up as multipart (same fields the web form sends); otherwise plain JSON.
       let payload: any = body;
@@ -104,20 +96,25 @@ const ExpenseForm: React.FC<Props> = ({ expense, onCancel, onSuccess }) => {
   return (
     <FormShell title={isEditing ? 'Edit Expense' : 'Add Expense'} saving={saving} onCancel={onCancel} onSave={handleSave} error={error}>
       <InputField label="Date *" value={expenseDate} onChangeText={setExpenseDate} placeholder="YYYY-MM-DD" />
-      <InputField label="Vendor" value={vendor} onChangeText={setVendor} placeholder="Who was paid" />
-      <SearchableDropdown
-        label="Category"
-        placeholder="Select Category..."
-        searchPlaceholder="Search categories..."
-        value={categoryId}
-        options={categoryOptions}
-        onSelect={(o) => setCategoryId(o.value)}
-        clearable
-        onClear={() => setCategoryId('')}
-        leftIcon={<Ionicons name="pricetag-outline" size={18} color="#1AA3FF" />}
-        containerStyle="mb-5"
-      />
       <View className="flex-row gap-3">
+        <View className="flex-[1.4]">
+          <SearchableDropdown
+            label="Category"
+            placeholder="Select Category..."
+            searchPlaceholder="Search or type a new category"
+            value={categoryName}
+            options={
+              categoryName && !categoryOptions.some((o) => o.value === categoryName)
+                ? [{ label: categoryName, value: categoryName }, ...categoryOptions]
+                : categoryOptions
+            }
+            onCreate={setCategoryName}
+            onSelect={(o) => setCategoryName(o.value)}
+            clearable
+            onClear={() => setCategoryName('')}
+            containerStyle="mb-5"
+          />
+        </View>
         <View className="flex-1">
           <InputField label="Amount *" value={amount} onChangeText={setAmount} placeholder="0.00" keyboardType="numeric" />
         </View>
@@ -132,25 +129,13 @@ const ExpenseForm: React.FC<Props> = ({ expense, onCancel, onSuccess }) => {
         value={customerId}
         options={customerOptions}
         onSelect={(o) => setCustomerId(o.value)}
-        clearable
+        // Expenses already linked to a project must keep the project's customer.
+        disabled={!!expense?.projectId}
+        clearable={!expense?.projectId}
         onClear={() => setCustomerId('')}
         leftIcon={<Ionicons name="person-outline" size={18} color="#1AA3FF" />}
         containerStyle="mb-5"
       />
-      <SearchableDropdown
-        label="Project"
-        placeholder="Select Project..."
-        searchPlaceholder="Search projects..."
-        value={projectId}
-        options={projectOptions}
-        onSelect={(o) => setProjectId(o.value)}
-        clearable
-        onClear={() => setProjectId('')}
-        leftIcon={<Ionicons name="briefcase-outline" size={18} color="#1AA3FF" />}
-        containerStyle="mb-5"
-      />
-      <ChipSelect label="Payment Method" options={PAYMENT_METHODS} value={paymentMethod} onChange={setPaymentMethod} />
-      <InputField label="Reference Number" value={referenceNumber} onChangeText={setReferenceNumber} placeholder="Optional" />
       <ToggleRow label="Billable to customer" value={billable} onChange={setBillable} />
       <InputField
         label="Description"
@@ -185,16 +170,6 @@ const ExpenseForm: React.FC<Props> = ({ expense, onCancel, onSuccess }) => {
           )}
         </Pressable>
       </View>
-      <InputField
-        label="Notes"
-        value={notes}
-        onChangeText={setNotes}
-        placeholder="Internal notes"
-        multiline
-        numberOfLines={3}
-        inputStyle="text-slate-800 text-base flex-1 h-20"
-        textAlignVertical="top"
-      />
     </FormShell>
   );
 };

@@ -22,7 +22,7 @@ const ExpenseList = () => {
     url: '/api/expenses',
     listKey: 'expenses',
     searchText: (e) =>
-      `${e.expenseNumber} ${e.vendor || ''} ${e.description || ''} ${e.category?.name || ''} ${e.customer?.displayName || ''}`,
+      `${e.expenseNumber} ${e.description || ''} ${e.category?.name || ''} ${e.customer?.displayName || ''}`,
     matchFilter: (e, f) => String(e.status || '').toLowerCase() === f,
   });
 
@@ -56,9 +56,9 @@ const ExpenseList = () => {
       renderItem={(e) => (
         <RecordCard
           onPress={() => router.push({ pathname: '/screens/Expenses/details' as any, params: { id: String(e.id), record: JSON.stringify(e) } })}
-          initial={(e.vendor?.[0] || e.category?.name?.[0] || 'E').toUpperCase()}
-          title={e.vendor || e.category?.name || e.expenseNumber}
-          subtitle={[e.expenseNumber, e.category?.name].filter(Boolean).join(' • ')}
+          initial={(e.category?.name?.[0] || 'E').toUpperCase()}
+          title={e.category?.name || e.expenseNumber}
+          subtitle={[e.expenseNumber, e.description].filter(Boolean).join(' • ')}
           badge={{ label: e.status, ...getStatusStyle(e.status) }}
           stats={[
             { label: 'Date', value: formatDate(e.expenseDate) },

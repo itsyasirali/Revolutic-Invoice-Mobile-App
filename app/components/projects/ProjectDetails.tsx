@@ -123,8 +123,6 @@ const ProjectDetails = () => {
         { label: 'Billing Method', value: project?.billingMethod },
         { label: 'Hourly Rate', value: formatMoney(project?.hourlyRate, project?.currency) },
         { label: 'Fixed Amount', value: formatMoney(project?.fixedAmount, project?.currency) },
-        { label: 'Budget Hours', value: String(project?.budgetHours ?? 0) },
-        { label: 'Budget Amount', value: formatMoney(project?.budgetAmount, project?.currency) },
         { label: 'Billable Time', value: hours(stats.billableMinutes) },
         { label: 'Non-Billable Time', value: hours(stats.nonBillableMinutes) },
         { label: 'Unbilled Time', value: formatMoney(stats.unbilledTimeAmount, project?.currency) },

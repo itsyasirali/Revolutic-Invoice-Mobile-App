@@ -22,6 +22,7 @@ export const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) 
     const [customer, setCustomer] = useState<any | null>(null);
     const [templateId, setTemplateId] = useState<string>('');
     const [discountPercent, setDiscountPercent] = useState<string>('');
+    const [shipping, setShipping] = useState<string>('');
     const [notes, setNotes] = useState<string>('');
     const [items, setItems] = useState<any[]>([
         { id: 1, itemId: '', title: '', description: '', quantity: 1, rate: 0, amount: 0, unit: '' },
@@ -70,6 +71,7 @@ export const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) 
             setDueDate(initialData.dueDate ? new Date(initialData.dueDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
             setTemplateId(initialData.templateId?.id || initialData.templateId || '');
             setDiscountPercent(initialData.discountPercent?.toString() || '');
+            setShipping(Number(initialData.shipping) ? String(initialData.shipping) : '');
             setNotes(initialData.notes || '');
 
             if (String(initialData.status).toLowerCase().includes('partially paid')) {
@@ -170,12 +172,20 @@ export const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) 
         return items.reduce((acc, item) => acc + (item.amount || 0), 0);
     }, [items]);
 
+    // Shipping only applies to goods; a manual line without a catalog item counts as goods.
+    const showShipping = items.some(
+        (row: any) =>
+            (row.itemId || row.title) &&
+            (itemOptions as any[]).find((it) => String(it.id) === String(row.itemId))?.type !== 'Service'
+    );
+    const shippingAmount = showShipping ? Math.max(0, parseFloat(shipping) || 0) : 0;
+
     const calculateTotalAmount = useCallback(() => {
         const subtotal = calculateSubTotal();
         const discount = parseFloat(discountPercent) || 0;
         const discountAmount = (subtotal * discount) / 100;
-        return Math.max(0, subtotal - discountAmount);
-    }, [calculateSubTotal, discountPercent]);
+        return Math.max(0, subtotal - discountAmount + shippingAmount);
+    }, [calculateSubTotal, discountPercent, shippingAmount]);
 
     const preparePayload = () => {
         if (!customer) {
@@ -196,6 +206,7 @@ export const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) 
             customerId: customer.id,
             templateId: templateId || undefined,
             discountPercent: parseFloat(discountPercent) || 0,
+            shipping: shippingAmount,
             notes,
             items: validItems.map(item => ({
                 itemId: item.itemId || undefined,
@@ -343,6 +354,9 @@ export const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) 
         templateId,
         setTemplateId,
         discountPercent,
+        shipping,
+        setShipping,
+        showShipping,
         setDiscountPercent,
         notes,
         setNotes,

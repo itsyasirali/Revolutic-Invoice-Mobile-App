@@ -35,30 +35,10 @@ const TimeEntryDetails = () => {
       },
     ]);
 
-  const handleBill = () =>
-    Alert.alert('Bill to invoice', 'Create an invoice from this time entry?', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Create',
-        onPress: async () => {
-          try {
-            const res = await axios.post('/api/time-tracking/invoice', { timeEntryIds: [entry.id] });
-            await reload();
-            const num = res.data?.invoice?.invoiceNumber;
-            Alert.alert('Invoice created', num ? `Invoice ${num} was created.` : 'Invoice created.');
-          } catch (e: any) {
-            Alert.alert('Error', e?.response?.data?.message || 'Failed to create invoice');
-          }
-        },
-      },
-    ]);
-
   if (!loading && !entry) return null;
   const locked = !!entry?.invoiced;
-  const canBill = !!entry && entry.billable && !entry.invoiced;
 
   const actions: DetailAction[] = [];
-  if (canBill) actions.push({ label: 'Bill to Invoice', icon: 'receipt', onPress: handleBill });
   if (!locked) actions.push({ label: 'Delete', icon: 'delete-outline', danger: true, onPress: handleDelete });
 
   return (

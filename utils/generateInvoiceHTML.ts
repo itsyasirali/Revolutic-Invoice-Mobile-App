@@ -272,6 +272,9 @@ export const generateInvoiceHTML = (invoice: any, templateConfig: any) => {
              ${config.showSubtotal !== false ?
       `<div class="total-row"><span class="total-label">${labels.subtotal}</span><span class="total-value">${invoice.currency || ''} ${formatNumber(invoice.subTotal)}</span></div>` : ''
     }
+             ${Number(invoice.shipping) > 0 ?
+      `<div class="total-row"><span class="total-label">Shipping</span><span class="total-value">${invoice.currency || ''} ${formatNumber(invoice.shipping)}</span></div>` : ''
+    }
              ${showTax ?
       `<div class="total-row"><span class="total-label">${labels.tax}</span><span class="total-value">${invoice.currency || ''} 0.00</span></div>` : ''
     }

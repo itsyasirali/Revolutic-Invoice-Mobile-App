@@ -43,6 +43,8 @@ interface SearchableDropdownProps {
   leftIcon?: React.ReactNode;
   clearable?: boolean;
   onClear?: () => void;
+  /** Lets the user add a value that is not in the list. */
+  onCreate?: (term: string) => void;
 }
 
 const DropdownItemRow = React.memo(
@@ -115,6 +117,7 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   leftIcon,
   clearable = false,
   onClear,
+  onCreate,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -217,6 +220,10 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
     },
     [onSelect, handleClose],
   );
+
+  const newTerm = searchQuery.trim();
+  const canCreate =
+    Boolean(newTerm) && !options.some((o) => o.label.toLowerCase() === newTerm.toLowerCase());
 
   const handleClear = useCallback(
     (e: any) => {
@@ -396,6 +403,22 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
                   )}
                 </View>
               </View>
+
+              {onCreate && (
+                <Pressable
+                  disabled={!canCreate}
+                  onPress={() => {
+                    onCreate(newTerm);
+                    handleClose();
+                  }}
+                  className="flex-row items-center px-4 py-3.5 border-b border-slate-100 active:bg-slate-100"
+                >
+                  <Ionicons name="add-circle-outline" size={20} color="#1AA3FF" />
+                  <Text className="ml-2 text-[15px] font-semibold text-primary" numberOfLines={1}>
+                    {canCreate ? `Add "${newTerm}"` : "Add new (type a name above)"}
+                  </Text>
+                </Pressable>
+              )}
 
               {/* Options List */}
               <FlatList
