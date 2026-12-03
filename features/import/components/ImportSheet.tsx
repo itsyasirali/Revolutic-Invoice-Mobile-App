@@ -1,9 +1,11 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import useImport, { type ImportKind, type RowStatus } from '@/features/import/hooks/useImport';
+import useImport from '@/features/import/hooks/useImport';
+import type { RowStatus } from '@/features/import/types/hooks';
 import StandardModal from '@/components/ui/StandardModal';
 import { colors } from '@/lib/colors';
+import type { ImportSheetProps } from '@/features/import/types/props';
 
 // The most descriptive fields of a draft row, for a compact summary.
 const rowTitle = (r: Record<string, any>) =>
@@ -20,17 +22,9 @@ const STATUS_STYLE: Record<RowStatus, { bg: string; text: string; label: string 
   error: { bg: 'bg-red-50', text: 'text-danger-dark', label: 'Error' },
 };
 
-interface Props {
-  visible: boolean;
-  kind: ImportKind;
-  title: string;
-  onClose: () => void;
-  /** Called after records were saved, to refresh the list behind the sheet. */
-  onImported: () => void;
-}
 
 /** Import from a CSV without leaving the list: pick a file, review, confirm. */
-const ImportBody: React.FC<Omit<Props, 'visible'>> = ({ kind, title, onClose, onImported }) => {
+const ImportBody: React.FC<Omit<ImportSheetProps, 'visible'>> = ({ kind, title, onClose, onImported }) => {
   const h = useImport(kind, onImported);
   const hasPreview = h.rows.length > 0;
 
@@ -129,7 +123,7 @@ const ImportBody: React.FC<Omit<Props, 'visible'>> = ({ kind, title, onClose, on
   );
 };
 
-const ImportSheet: React.FC<Props> = ({ visible, ...rest }) => (
+const ImportSheet: React.FC<ImportSheetProps> = ({ visible, ...rest }) => (
   <StandardModal visible={visible} onClose={rest.onClose}>
     {/* Mounted only while open, so every opening starts from a clean state. */}
     {visible ? <ImportBody {...rest} /> : null}

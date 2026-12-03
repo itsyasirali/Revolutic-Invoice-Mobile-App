@@ -6,13 +6,8 @@ import InputField from '@/components/ui/InputField';
 import StandardButton from '@/components/ui/StandardButton';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { colors } from '@/lib/colors';
+import type { PaymentFormProps } from '@/features/payments/types/props';
 
-interface PaymentFormProps {
-  payment?: any;
-  onSave: (data: any) => Promise<any>;
-  onCancel: () => void;
-  loading?: boolean;
-}
 
 const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, loading }) => {
   const {

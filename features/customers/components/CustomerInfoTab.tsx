@@ -1,20 +1,9 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
-import { Customer } from '@/features/customers/types/customer';
 import { colors } from '@/lib/colors';
+import type { CustomerInfoTabProps } from '@/features/customers/types/props';
 
-interface CustomerInfoTabProps {
-    customerData: Customer;
-    currency: string;
-    firstContact: any;
-    expandMoreInfo: boolean;
-    setExpandMoreInfo: (val: boolean) => void;
-    expandContacts: boolean;
-    setExpandContacts: (val: boolean) => void;
-    handleCall: (number?: string) => void;
-    handleEmail: (email?: string) => void;
-}
 
 const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
     customerData,

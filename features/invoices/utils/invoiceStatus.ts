@@ -1,12 +1,5 @@
 import { colors as palette } from '@/lib/colors';
-// Invoice status colors, mirrored from the web app's Badge component
-// (components/ui/Badge.tsx) so both apps show the same colors.
-export interface StatusStyle {
-  bg: string;
-  text: string;
-  border: string;
-  dot: string;
-}
+import type { StatusStyle } from '@/features/invoices/types/hooks';
 
 const STYLES = {
   success: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', dot: palette.success },

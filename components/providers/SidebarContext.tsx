@@ -1,10 +1,6 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import type { SidebarContextValue } from '@/types/components';
 
-interface SidebarContextValue {
-  open: boolean;
-  openSidebar: () => void;
-  closeSidebar: () => void;
-}
 
 const SidebarContext = createContext<SidebarContextValue>({
   open: false,

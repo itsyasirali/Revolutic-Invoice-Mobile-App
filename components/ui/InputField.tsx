@@ -1,16 +1,8 @@
 import React from 'react';
-import { View, Text, TextInput, TextInputProps } from 'react-native';
+import { View, Text, TextInput } from 'react-native';
 import { colors } from '@/lib/colors';
+import type { InputFieldProps } from '@/types/components';
 
-interface InputFieldProps extends TextInputProps {
-    label?: string;
-    error?: string;
-    containerStyle?: string;
-    inputStyle?: string;
-    labelStyle?: string;
-    leftIcon?: React.ReactNode;
-    rightIcon?: React.ReactNode;
-}
 
 const InputField: React.FC<InputFieldProps> = ({
     label,

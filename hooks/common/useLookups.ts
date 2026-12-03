@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import axios from '@/lib/api';
 import useCustomerList from '@/features/customers/hooks/useCustomerList';
 import { useItemList } from '@/features/items/hooks/useItemList';
-import type { DropdownOption } from '@/components/ui/SearchableDropdown';
+import type { DropdownOption } from '@/types/components';
 
 const isActive = (status?: string) => !String(status || '').toLowerCase().includes('inactive');
 

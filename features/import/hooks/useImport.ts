@@ -2,22 +2,8 @@ import { useState } from 'react';
 import axios from 'axios';
 import * as DocumentPicker from 'expo-document-picker';
 import { showToast } from '@/lib/toast';
+import type { ImportKind, RowStatus, ImportIssue, ImportRow } from '@/features/import/types/hooks';
 
-export type ImportKind =
-  | 'contacts'
-  | 'items'
-  | 'projects'
-  | 'expenses'
-  | 'quotes'
-  | 'invoices'
-  | 'payments';
-export type RowStatus = 'new' | 'exists' | 'error';
-export interface ImportIssue {
-  entity: string;
-  index: number;
-  message: string;
-}
-type Row = Record<string, any>;
 
 // Mirrors the web app's KIND_ENTITY mapping (lib/import/types.ts).
 export const KIND_ENTITY: Record<ImportKind, string> = {
@@ -36,7 +22,7 @@ const errorData = (err: any) => err?.response?.data as { message?: string; error
 const useImport = (kind: ImportKind, onDone?: () => void) => {
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState('');
-  const [rows, setRows] = useState<Row[]>([]);
+  const [rows, setRows] = useState<ImportRow[]>([]);
   const [statuses, setStatuses] = useState<RowStatus[]>([]);
   const [issues, setIssues] = useState<ImportIssue[]>([]);
   const [warnings, setWarnings] = useState<string[]>([]);

@@ -1,16 +1,8 @@
 import React from "react";
 import { Text, Pressable, ActivityIndicator } from "react-native";
 import { colors } from '@/lib/colors';
+import type { StandardButtonProps } from '@/types/components';
 
-interface StandardButtonProps {
-  onPress: () => void;
-  title: string;
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
-  loading?: boolean;
-  disabled?: boolean;
-  className?: string;
-  textClassName?: string;
-}
 
 const StandardButton: React.FC<StandardButtonProps> = ({
   onPress,

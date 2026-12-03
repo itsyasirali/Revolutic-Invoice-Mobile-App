@@ -1,10 +1,4 @@
-export interface SortField<T> {
-  label: string;
-  value: string;
-  get: (row: T) => string | number | null | undefined;
-}
-
-export type SortState = { value: string; dir: 'asc' | 'desc' } | null;
+import type { SortField, SortState } from '@/types/lib';
 
 const isEmpty = (v: unknown) => v === null || v === undefined || v === '';
 

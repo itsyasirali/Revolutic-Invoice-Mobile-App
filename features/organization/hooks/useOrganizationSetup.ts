@@ -8,35 +8,8 @@ import { useOrganization, updateCachedOrganization } from '@/components/provider
 import { showToast } from '@/lib/toast';
 import { setStoredActiveOrgId } from '@/lib/activeOrg';
 import { useOrganizationFields } from '@/features/organization/hooks/useOrganizationFields';
+import type { UseOrganizationSetupReturn } from '@/features/organization/types/hooks';
 
-export interface UseOrganizationSetupReturn {
-  organizationName: string;
-  setOrganizationName: (val: string) => void;
-  industry: string;
-  setIndustry: (val: string) => void;
-  location: string;
-  handleLocationChange: (val: string) => void;
-  province: string;
-  setProvince: (val: string) => void;
-  provincesList: string[];
-  currency: string;
-  setCurrency: (val: string) => void;
-  timeZone: string;
-  setTimeZone: (val: string) => void;
-  showAddress: boolean;
-  setShowAddress: (val: boolean) => void;
-  streetAddress: string;
-  setStreetAddress: (val: string) => void;
-  city: string;
-  setCity: (val: string) => void;
-  zipCode: string;
-  setZipCode: (val: string) => void;
-  loading: boolean;
-  error: string | null;
-  isAddingNewOrg: boolean;
-  handleSubmit: () => Promise<void>;
-  handleBack: () => void;
-}
 
 export const useOrganizationSetup = (): UseOrganizationSetupReturn => {
   const router = useRouter();

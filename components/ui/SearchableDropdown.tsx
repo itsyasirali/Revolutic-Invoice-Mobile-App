@@ -21,32 +21,8 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
+import type { DropdownOption, SearchableDropdownProps } from '@/types/components';
 
-export interface DropdownOption {
-  label: string;
-  value: string | number;
-  sublabel?: string;
-  badge?: string;
-}
-
-interface SearchableDropdownProps {
-  label?: string;
-  placeholder?: string;
-  value?: string | number | null;
-  options: DropdownOption[];
-  onSelect: (option: DropdownOption) => void;
-  error?: string;
-  containerStyle?: string;
-  disabled?: boolean;
-  searchPlaceholder?: string;
-  emptyMessage?: string;
-  modalTitle?: string;
-  leftIcon?: React.ReactNode;
-  clearable?: boolean;
-  onClear?: () => void;
-  /** Lets the user add a value that is not in the list. */
-  onCreate?: (term: string) => void;
-}
 
 const DropdownItemRow = React.memo(
   ({

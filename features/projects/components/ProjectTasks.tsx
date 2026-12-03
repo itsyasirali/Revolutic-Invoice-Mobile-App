@@ -3,29 +3,12 @@ import { View, Text, Pressable, Modal, Alert, KeyboardAvoidingView, Platform } f
 import { Ionicons } from '@expo/vector-icons';
 import axios from '@/lib/api';
 import InputField from '@/components/ui/InputField';
-import TaskTimer, { type TimerPreset } from '@/features/projects/components/TaskTimer';
+import TaskTimer from '@/features/projects/components/TaskTimer';
 import { colors } from '@/lib/colors';
+import type { Task, ProjectTasksProps } from '@/features/projects/types/props';
 
-export interface Task {
-  id: number;
-  name: string;
-  description?: string | null;
-  status: 'Open' | 'Completed';
-}
 
-interface Props {
-  projectId: number;
-  tasks: Task[];
-  /** Applies a change to the task list locally; no refetch of the project. */
-  onTasks: (update: (tasks: Task[]) => Task[]) => void;
-  /** Called with the new task list after every successful change, so the project status can follow it. */
-  onTasksChanged?: (tasks: Task[]) => void;
-  /** Hourly projects can time their tasks; the timer lives on each open task. */
-  timerEnabled?: boolean;
-  onTimerStop?: (task: Task, preset: TimerPreset) => void;
-}
-
-const ProjectTasks: React.FC<Props> = ({ projectId, tasks, onTasks, onTasksChanged, timerEnabled, onTimerStop }) => {
+const ProjectTasks: React.FC<ProjectTasksProps> = ({ projectId, tasks, onTasks, onTasksChanged, timerEnabled, onTimerStop }) => {
   const [editing, setEditing] = useState<Task | null>(null);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');

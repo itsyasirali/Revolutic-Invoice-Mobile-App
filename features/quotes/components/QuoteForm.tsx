@@ -9,28 +9,16 @@ import InputField from '@/components/ui/InputField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { FormShell } from '@/components/records/FormParts';
 import { colors } from '@/lib/colors';
+import type { Line, QuoteFormProps } from '@/features/quotes/types/props';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const num = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
-interface Line {
-  itemId: string | number | '';
-  name: string;
-  quantity: string;
-  rate: string;
-  discount: string;
-  tax: string;
-}
 
 const emptyLine = (): Line => ({ itemId: '', name: '', quantity: '1', rate: '', discount: '', tax: '' });
 
-interface Props {
-  quote?: any | null;
-  onCancel: () => void;
-  onSuccess: () => void;
-}
 
-const QuoteForm: React.FC<Props> = ({ quote, onCancel, onSuccess }) => {
+const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => {
   const isEditing = !!quote?.id;
   const { customers, options: customerOptions } = useCustomerOptions();
   const { items: catalog, options: itemOptions } = useItemOptions();

@@ -1,5 +1,5 @@
 import { Alert } from 'react-native';
-import type { ConfirmDeleteOptions } from '@/lib/types';
+import type { ConfirmDeleteOptions } from '@/types/lib';
 
 // One delete confirmation for every feature (Cancel / Delete).
 export const confirmDelete = ({ title = 'Delete', message = 'Are you sure?', onConfirm }: ConfirmDeleteOptions) =>

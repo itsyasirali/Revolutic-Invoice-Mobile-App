@@ -13,16 +13,8 @@ import InputField from "@/components/ui/InputField";
 import StandardButton from "@/components/ui/StandardButton";
 import SearchableDropdown from "@/components/ui/SearchableDropdown";
 import { colors } from '@/lib/colors';
+import type { CustomerFormProps } from '@/features/customers/types/props';
 
-interface CustomerFormProps {
-  customer?: Customer | null;
-  onSave?: (
-    customerData: Partial<Customer>,
-  ) => Promise<{ success: boolean; error?: string }>;
-  onCancel: () => void;
-  onSaveSuccess?: (saved?: any) => void;
-  loading?: boolean;
-}
 
 const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveSuccess }) => {
   const {

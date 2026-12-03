@@ -4,30 +4,8 @@ import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { colors } from '@/lib/colors';
+import type { RecordDetailsProps } from '@/types/components';
 
-export interface DetailAction {
-  label: string;
-  onPress: () => void;
-  icon?: keyof typeof MaterialIcons.glyphMap;
-  danger?: boolean;
-}
-
-interface RecordDetailsProps {
-  title: string;
-  loading?: boolean;
-  onBack: () => void;
-  onEdit?: () => void;
-  actions?: DetailAction[];
-  stats: { label: string; value: string }[];
-  icon: keyof typeof Ionicons.glyphMap;
-  name: string;
-  badge?: { label: string; bg: string; border: string; text: string };
-  description?: string | null;
-  rows: { label: string; value?: string | null }[];
-  extra?: React.ReactNode;
-  footer?: React.ReactNode;
-  modals?: React.ReactNode;
-}
 
 /** Same layout as the Item details: header, stats strip, profile card, More Information. */
 const RecordDetails: React.FC<RecordDetailsProps> = (p) => {

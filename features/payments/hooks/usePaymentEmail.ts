@@ -3,15 +3,8 @@ import { useRouter } from 'expo-router';
 import { Alert } from 'react-native';
 import axios from '@/lib/api';
 import { useProfile } from '@/features/auth/hooks/useProfile';
+import type { EmailData } from '@/features/payments/types/hooks';
 
-export interface EmailData {
-    from: string;
-    to: string[];
-    cc: string[];
-    bcc: string[];
-    subject: string;
-    message: string;
-}
 
 export const usePaymentEmail = (paymentId: string, paymentDataParam?: any) => {
     const router = useRouter();

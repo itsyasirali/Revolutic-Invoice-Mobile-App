@@ -3,31 +3,9 @@ import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, Refresh
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
 import ListPageHeader from '@/components/ui/ListPageHeader';
-import type { ListMenuProps } from '@/hooks/common/useListMenu';
 import { colors as palette } from '@/lib/colors';
+import type { RecordListProps } from '@/types/components';
 
-interface RecordListProps<T> {
-  title: string;
-  emptyIcon: keyof typeof MaterialIcons.glyphMap;
-  emptyText: string;
-  searchPlaceholder: string;
-  data: T[];
-  loading: boolean;
-  refreshing: boolean;
-  onRefresh: () => void;
-  search: string;
-  onSearch: (v: string) => void;
-  filters?: { key: string; label: string }[];
-  filter?: string;
-  onFilter?: (k: string) => void;
-  onAdd: () => void;
-  menu?: ListMenuProps;
-  renderItem: (item: T) => React.ReactElement;
-  keyOf: (item: T) => string;
-  /** Optional block shown between the filters and the list (e.g. the timer). */
-  header?: React.ReactNode;
-  children?: React.ReactNode;
-}
 
 /** Same layout as the Customers list: header, search, filter tabs, card list. */
 export function RecordList<T>(p: RecordListProps<T>) {

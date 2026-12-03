@@ -1,12 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, FlatList } from 'react-native';
-import { useRouter } from 'expo-router';
+import type { CustomerInvoicesTabProps } from '@/features/customers/types/props';
 
-interface CustomerInvoicesTabProps {
-    invoices: any[];
-    currency: string;
-    router: ReturnType<typeof useRouter>;
-}
 
 const CustomerInvoicesTab: React.FC<CustomerInvoicesTabProps> = ({
     invoices,

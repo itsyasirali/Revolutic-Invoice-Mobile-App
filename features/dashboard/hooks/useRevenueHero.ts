@@ -3,16 +3,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useProfile } from '@/features/auth/hooks/useProfile';
 import { useInvoiceList } from '@/features/invoices/hooks/useInvoiceList';
 import { useOrgCurrency } from '@/hooks/common/useCurrencyExchange';
+import type { PeriodType, PeriodSummary } from '@/features/dashboard/types/hooks';
 
-export type PeriodType = 'week' | 'month' | 'year';
-
-export interface PeriodSummary {
-  amount: number;
-  growth: string;
-  comparison: string;
-  labels: string[];
-  points: number[];
-}
 
 const DEFAULT_PERIOD_DATA: Record<PeriodType, PeriodSummary> = {
   week: {

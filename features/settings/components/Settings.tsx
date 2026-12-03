@@ -8,8 +8,8 @@ import { useOrganization } from '@/components/providers/OrganizationContext';
 import AppSwitch from '@/components/ui/AppSwitch';
 import Avatar from '@/components/ui/Avatar';
 import { colors } from '@/lib/colors';
+import type { IconName, RowProps } from '@/features/settings/types/props';
 
-type IconName = keyof typeof Ionicons.glyphMap;
 
 /** Coloured icon tile used on every row. */
 const IconTile: React.FC<{ icon: IconName; color: string }> = ({ icon, color }) => (
@@ -18,18 +18,6 @@ const IconTile: React.FC<{ icon: IconName; color: string }> = ({ icon, color }) 
   </View>
 );
 
-interface RowProps {
-  icon: IconName;
-  color?: string;
-  title: string;
-  subtitle?: string;
-  onPress?: () => void;
-  loading?: boolean;
-  /** Trailing control instead of the chevron (e.g. a switch). */
-  right?: React.ReactNode;
-  disabled?: boolean;
-  last?: boolean;
-}
 
 const Row: React.FC<RowProps> = ({ icon, color = colors.primary, title, subtitle, onPress, loading, right, disabled, last }) => (
   <Pressable

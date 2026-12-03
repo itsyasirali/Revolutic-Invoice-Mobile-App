@@ -20,12 +20,9 @@ import {
   TIMEZONES,
 } from '@/data/organizationSetupData';
 import { colors } from '@/lib/colors';
+import type { LabelProps } from '@/features/organization/types/props';
 
 
-interface LabelProps {
-  text: string;
-  required?: boolean;
-}
 
 const FieldLabel: React.FC<LabelProps> = ({ text, required }) => (
   <Text className="text-[12px] font-semibold text-slate-600 mb-1.5">

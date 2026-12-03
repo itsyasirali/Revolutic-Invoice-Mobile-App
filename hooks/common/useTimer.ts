@@ -1,14 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { TimerState } from '@/types/hooks';
 
-interface TimerState {
-  /** ISO time the very first Start happened. */
-  startedAt: string | null;
-  /** Active milliseconds accumulated before the current run. */
-  accumulatedMs: number;
-  /** Epoch ms when the current run began, null while paused or stopped. */
-  runningSince: number | null;
-}
 
 const KEY = 'invoicesmarty:time-tracking:timer';
 const EMPTY: TimerState = { startedAt: null, accumulatedMs: 0, runningSince: null };

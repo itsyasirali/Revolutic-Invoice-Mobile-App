@@ -8,17 +8,13 @@ import InputField from '@/components/ui/InputField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { FormShell, ChipSelect, ToggleRow } from '@/components/records/FormParts';
 import { colors } from '@/lib/colors';
+import type { ProjectFormProps } from '@/features/projects/types/props';
 
 const STATUSES = ['Active', 'On Hold', 'Completed'] as const;
 const BILLING = ['Hourly', 'Fixed'] as const;
 
-interface Props {
-  project?: any | null;
-  onCancel: () => void;
-  onSuccess: () => void;
-}
 
-const ProjectForm: React.FC<Props> = ({ project, onCancel, onSuccess }) => {
+const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess }) => {
   const isEditing = !!project?.id;
   const { options } = useCustomerOptions();
   const [name, setName] = useState(project?.name || '');

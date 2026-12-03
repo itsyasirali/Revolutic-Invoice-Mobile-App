@@ -12,7 +12,6 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import type { OrganizationData } from '@/features/organization/types/organization';
 import { useOrganizationForm } from '@/features/organization/hooks/useOrganizationForm';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import {
@@ -22,12 +21,8 @@ import {
   TIMEZONES,
 } from '@/data/organizationSetupData';
 import { colors } from '@/lib/colors';
+import type { OrganizationFormProps } from '@/features/organization/types/props';
 
-interface OrganizationFormProps {
-  onCancel: () => void;
-  onSuccess?: (() => void) | undefined;
-  organization?: OrganizationData | null;
-}
 
 export const OrganizationForm: React.FC<OrganizationFormProps> = ({
   onCancel,

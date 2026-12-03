@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRecord } from '@/hooks/common/useRecord';
 import { getStatusStyle } from '@/features/invoices/utils/invoiceStatus';
 import { formatMoney, formatDate, formatDuration } from '@/lib/money';
 import StandardModal from '@/components/ui/StandardModal';
-import RecordDetails, { DetailAction } from '@/components/records/RecordDetails';
+import RecordDetails from '@/components/records/RecordDetails';
+import type { DetailAction } from '@/types/components';
 import TimeEntryForm from '@/features/time-tracking/components/TimeEntryForm';
 import useDeleteRecord from '@/hooks/common/useDeleteRecord';
 

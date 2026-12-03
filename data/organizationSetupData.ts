@@ -1,9 +1,5 @@
+import type { CountryEntry } from '@/types/data';
 
-interface CountryEntry {
-  name: string;
-  currency: string;
-  currencyLabel: string;
-}
 
 // Core countries used for location + currency auto-fill
 const COUNTRIES: CountryEntry[] = [

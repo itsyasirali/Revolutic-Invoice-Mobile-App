@@ -1,15 +1,8 @@
 import { useState } from 'react';
 import { useInvoiceList } from '@/features/invoices/hooks/useInvoiceList';
 import { usePaymentList } from '@/features/payments/hooks/usePaymentList';
+import type { QuickActionModalType, QuickActionsOptions } from '@/features/dashboard/types/hooks';
 
-export type QuickActionModalType = 'customer' | 'item' | 'invoice' | 'payment' | null;
-
-interface QuickActionsOptions {
-  onCreateInvoice?: () => void;
-  onAddCustomer?: () => void;
-  onAddItem?: () => void;
-  onRecordPayment?: () => void;
-}
 
 const useQuickActions = (options?: QuickActionsOptions) => {
   const [activeModal, setActiveModal] = useState<QuickActionModalType>(null);

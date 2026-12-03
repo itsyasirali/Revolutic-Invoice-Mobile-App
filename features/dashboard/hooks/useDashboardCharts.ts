@@ -1,28 +1,7 @@
 import useSWR, { mutate as globalMutate } from 'swr';
 import axios from '@/lib/api';
+import type { DashboardCharts } from '@/features/dashboard/types/hooks';
 
-export interface RevenuePoint {
-  month: string;
-  income: number;
-  expenses: number;
-}
-
-export interface SalesSegment {
-  label: string;
-  amount: number;
-  percentage: number;
-  color: string;
-}
-
-export interface DashboardCharts {
-  revenueOverview: RevenuePoint[];
-  revenueOverviewWeekly: RevenuePoint[];
-  salesOverview: {
-    totalSales: number;
-    currency: string;
-    segments: { paid: SalesSegment; partial: SalesSegment; unpaid: SalesSegment };
-  };
-}
 
 export const DASHBOARD_KEY = '/api/dashboard';
 

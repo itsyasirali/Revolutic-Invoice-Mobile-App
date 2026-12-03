@@ -4,9 +4,11 @@ import axios from '@/lib/api';
 import { showToast } from '@/lib/toast';
 import { useProjectOptions } from '@/hooks/common/useLookups';
 import InputField from '@/components/ui/InputField';
-import SearchableDropdown, { DropdownOption } from '@/components/ui/SearchableDropdown';
+import SearchableDropdown from '@/components/ui/SearchableDropdown';
+import type { DropdownOption } from '@/types/components';
 import { FormShell, ToggleRow } from '@/components/records/FormParts';
 import { colors } from '@/lib/colors';
+import type { TimeEntryFormProps } from '@/features/time-tracking/types/props';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -38,16 +40,9 @@ export const parseHours = (text: string): number | null => {
 
 const formatHours = (minutes: number | null) => (minutes ? `${Math.floor(minutes / 60)}:${pad(minutes % 60)}` : '');
 
-interface Props {
-  entry?: any | null;
-  /** Prefill when a task timer is stopped. */
-  preset?: { date?: string; startTime?: string; endTime?: string; projectId?: number | string; taskId?: number | string } | null;
-  onCancel: () => void;
-  onSuccess: () => void;
-}
 
 /** Manual time entry: pick the project, then the task, enter the hours and add. */
-const TimeEntryForm: React.FC<Props> = ({ entry, preset, onCancel, onSuccess }) => {
+const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, onSuccess }) => {
   const isEditing = !!entry?.id;
   const { options: projectOptions, projects } = useProjectOptions();
 

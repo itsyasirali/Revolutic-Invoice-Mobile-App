@@ -3,16 +3,8 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Alert } from 'react-native';
 import axios from '@/lib/api';
 import { useProfile } from '@/features/auth/hooks/useProfile';
+import type { EmailData } from '@/features/invoices/types/hooks';
 
-export interface EmailData {
-    from: string;
-    to: string[];
-    cc: string[];
-    bcc: string[];
-    subject: string;
-    message: string;
-    attachPDF: boolean;
-}
 
 export const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
     const router = useRouter();

@@ -9,16 +9,12 @@ import InputField from '@/components/ui/InputField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { FormShell, ToggleRow } from '@/components/records/FormParts';
 import { colors } from '@/lib/colors';
+import type { ExpenseFormProps } from '@/features/expenses/types/props';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-interface Props {
-  expense?: any | null;
-  onCancel: () => void;
-  onSuccess: () => void;
-}
 
-const ExpenseForm: React.FC<Props> = ({ expense, onCancel, onSuccess }) => {
+const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess }) => {
   const isEditing = !!expense?.id;
   const { options: customerOptions, customers } = useCustomerOptions();
   const { options: categoryOptions } = useExpenseCategoryOptions();

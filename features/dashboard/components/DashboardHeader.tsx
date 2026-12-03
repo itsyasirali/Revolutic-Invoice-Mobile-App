@@ -7,10 +7,8 @@ import useNotifications from "@/features/notifications/hooks/useNotifications";
 import { useDashboardHeader } from "@/features/dashboard/hooks/useDashboardHeader";
 import OrganizationSwitcher from "@/features/organization/components/OrganizationSwitcher";
 import { colors } from '@/lib/colors';
+import type { DashboardHeaderProps } from '@/features/dashboard/types/props';
 
-interface DashboardHeaderProps {
-  userName?: string;
-}
 
 const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   userName: customUserName,

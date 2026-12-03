@@ -3,18 +3,10 @@ import { View, Text, Pressable } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useSidebar } from "@/components/providers/SidebarContext";
 import ListMenu from "@/components/ui/ListMenu";
-import type { ListMenuProps } from "@/hooks/common/useListMenu";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
+import type { ListPageHeaderProps } from '@/types/components';
 
-interface ListPageHeaderProps {
-  title: string;
-  onAddPress: () => void;
-  /** The "..." menu (sort, import, export, refresh), shown next to the add button. */
-  menu?: ListMenuProps;
-  showBackButton?: boolean;
-  onBackPress?: () => void;
-}
 
 const ListPageHeader: React.FC<ListPageHeaderProps> = ({
   title,

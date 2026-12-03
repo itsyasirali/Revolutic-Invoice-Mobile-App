@@ -8,45 +8,8 @@ import { showToast } from '@/lib/toast';
 import type { OrganizationData } from '@/features/organization/types/organization';
 import { CURRENCIES } from '@/data/organizationSetupData';
 import { useOrganizationFields } from '@/features/organization/hooks/useOrganizationFields';
+import type { ActivePickerType, UseOrganizationFormReturn } from '@/features/organization/types/hooks';
 
-export type ActivePickerType =
-  | 'industry'
-  | 'location'
-  | 'province'
-  | 'currency'
-  | 'timezone'
-  | null;
-
-export interface UseOrganizationFormReturn {
-  organizationName: string;
-  setOrganizationName: (val: string) => void;
-  industry: string;
-  setIndustry: (val: string) => void;
-  location: string;
-  handleLocationChange: (val: string) => void;
-  province: string;
-  setProvince: (val: string) => void;
-  provincesList: string[];
-  currency: string;
-  setCurrency: (val: string) => void;
-  currencyLabel: string;
-  timeZone: string;
-  setTimeZone: (val: string) => void;
-  showAddress: boolean;
-  setShowAddress: (val: boolean) => void;
-  streetAddress: string;
-  setStreetAddress: (val: string) => void;
-  city: string;
-  setCity: (val: string) => void;
-  zipCode: string;
-  setZipCode: (val: string) => void;
-  loading: boolean;
-  error: string | null;
-  activePicker: ActivePickerType;
-  setActivePicker: (val: ActivePickerType) => void;
-  handleSubmit: () => Promise<void>;
-  isEditing: boolean;
-}
 
 export const useOrganizationForm = (
   onCancel?: () => void,

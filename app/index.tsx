@@ -1,17 +1,12 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Animated, FlatList, Pressable, Text, View, useWindowDimensions, ViewToken } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIntroSeen } from "@/hooks/common/useIntroSeen";
 import { colors } from '@/lib/colors';
+import type { Slide } from '@/types/app';
 
-interface Slide {
-  key: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  title: string;
-  text: string;
-}
 
 const SLIDES: Slide[] = [
   {

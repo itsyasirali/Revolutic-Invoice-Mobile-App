@@ -1,18 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from '@/lib/api';
+import type { RecordListOptions } from '@/types/hooks';
 
-interface Options<T> {
-  url: string;
-  listKey: string;
-  searchText: (item: T) => string;
-  matchFilter?: (item: T, filter: string) => boolean;
-}
 
 // Per-url in-memory cache so revisiting a list never flashes a loader.
 const cache = new Map<string, any[]>();
 
 /** Generic list loader: fetch, pull-to-refresh, search and status filter. */
-export function useRecordList<T extends { id: number | string }>({ url, listKey, searchText, matchFilter }: Options<T>) {
+export function useRecordList<T extends { id: number | string }>({ url, listKey, searchText, matchFilter }: RecordListOptions<T>) {
   const [items, setItems] = useState<T[]>((cache.get(url) as T[]) ?? []);
   const [loading, setLoading] = useState(!cache.has(url));
   const [refreshing, setRefreshing] = useState(false);

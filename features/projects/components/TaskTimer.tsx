@@ -3,15 +3,11 @@ import { View, Text, Pressable, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTimer } from '@/hooks/common/useTimer';
 import { colors } from '@/lib/colors';
+import type { TimerPreset } from '@/features/projects/types/props';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
-export interface TimerPreset {
-  date: string;
-  startTime: string;
-  endTime: string;
-}
 
 /**
  * Timer for one task. It only exists inside a task, so every tracked entry

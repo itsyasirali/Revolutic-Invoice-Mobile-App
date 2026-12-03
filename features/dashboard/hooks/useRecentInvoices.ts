@@ -3,19 +3,8 @@ import { getInvoiceStatusStyle } from '@/features/invoices/utils/invoiceStatus';
 import { useRouter } from 'expo-router';
 import { useInvoiceList } from '@/features/invoices/hooks/useInvoiceList';
 import { useOrgCurrency } from '@/hooks/common/useCurrencyExchange';
+import type { InvoiceDisplayItem } from '@/features/dashboard/types/hooks';
 
-export interface InvoiceDisplayItem {
-  id: string;
-  invoiceNumber: string;
-  customer: string;
-  amount: string;
-  status: string;
-  date: string;
-  badgeBg: string;
-  badgeText: string;
-  badgeBorder?: string;
-  raw?: any;
-}
 
 const getStatusStyle = (status: string) => {
   const { bg, text, border } = getInvoiceStatusStyle(status);

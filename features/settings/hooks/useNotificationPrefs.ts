@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { NotificationPrefs } from '@/features/settings/types/hooks';
 
-export interface NotificationPrefs {
-  /** Master switch: off hides the badge and the notification list. */
-  enabled: boolean;
-  invoices: boolean;
-  payments: boolean;
-}
 
 const KEY = 'notification_prefs_v1';
 const DEFAULTS: NotificationPrefs = { enabled: true, invoices: true, payments: true };

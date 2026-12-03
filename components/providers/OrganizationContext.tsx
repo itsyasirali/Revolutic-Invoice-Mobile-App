@@ -12,19 +12,8 @@ import { OrganizationData } from '@/features/organization/types/organization';
 import { showToast } from '@/lib/toast';
 import { getStoredToken } from '@/lib/authToken';
 import { setStoredActiveOrgId, clearStoredActiveOrgId } from '@/lib/activeOrg';
+import type { OrganizationContextType } from '@/types/components';
 
-interface OrganizationContextType {
-  organization: OrganizationData | null;
-  organizations: OrganizationData[];
-  loading: boolean;
-  isSwitching: boolean;
-  hasOrganization: boolean;
-  fetchOrganization: () => Promise<OrganizationData | null>;
-  switchOrganization: (orgId: number) => Promise<boolean>;
-  refreshOrganizations: () => Promise<void>;
-  setOrganization: React.Dispatch<React.SetStateAction<OrganizationData | null>>;
-  setOrganizations: React.Dispatch<React.SetStateAction<OrganizationData[]>>;
-}
 
 const OrganizationContext = createContext<OrganizationContextType | undefined>(
   undefined

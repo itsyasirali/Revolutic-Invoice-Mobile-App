@@ -3,26 +3,8 @@ import { DeviceEventEmitter } from 'react-native';
 import axios from '@/lib/api';
 import { updateCachedOrganization } from '@/components/providers/OrganizationContext';
 import { setStoredActiveOrgId } from '@/lib/activeOrg';
+import type { User, UseProfileReturn } from '@/features/auth/types/hooks';
 
-interface User {
-    id: string | number;
-    name?: string;
-    firstName?: string;
-    lastName?: string;
-    email: string;
-    companyName?: string;
-    organizationId?: number | null;
-    organization?: any;
-    /** Profile picture: an https URL or a path on the server. */
-    image?: string | null;
-}
-
-interface UseProfileReturn {
-    user: User | null;
-    loading: boolean;
-    error: string | null;
-    refetch: () => Promise<void>;
-}
 
 // In-memory module cache for instant zero-loader profile and settings opening
 let cachedUser: User | null = null;

@@ -3,16 +3,8 @@ import { useRouter } from 'expo-router';
 import { useOrganization, getCachedOrganization } from '@/components/providers/OrganizationContext';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { OrganizationData } from '@/features/organization/types/organization';
+import type { UseOrganizationSwitcherReturn } from '@/features/organization/types/hooks';
 
-export interface UseOrganizationSwitcherReturn {
-  organization: OrganizationData | null;
-  organizations: OrganizationData[];
-  isSwitching: boolean;
-  isOpen: boolean;
-  setIsOpen: (val: boolean) => void;
-  handleSelectOrg: (orgId: number) => Promise<void>;
-  handleAddNewOrg: () => void;
-}
 
 const useOrganizationSwitcher = (): UseOrganizationSwitcherReturn => {
   const router = useRouter();

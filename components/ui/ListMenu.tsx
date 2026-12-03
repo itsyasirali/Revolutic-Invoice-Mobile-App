@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { ListMenuProps } from '@/hooks/common/useListMenu';
+import type { ListMenuProps } from '@/types/hooks';
 import ImportSheet from '@/features/import/components/ImportSheet';
 import { colors } from '@/lib/colors';
 

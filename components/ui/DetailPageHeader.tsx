@@ -3,14 +3,8 @@ import { View, Text, Pressable } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
+import type { DetailPageHeaderProps } from '@/types/components';
 
-interface DetailPageHeaderProps {
-  title?: string;
-  onBack: () => void;
-  onEdit?: () => void;
-  onMenu?: () => void;
-  rightAction?: React.ReactNode;
-}
 
 const DetailPageHeader: React.FC<DetailPageHeaderProps> = ({
   title = "",

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, Text, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import axios from '@/lib/api';
@@ -6,7 +6,8 @@ import { useRecord } from '@/hooks/common/useRecord';
 import { getStatusStyle } from '@/features/invoices/utils/invoiceStatus';
 import { formatMoney, formatDate } from '@/lib/money';
 import StandardModal from '@/components/ui/StandardModal';
-import RecordDetails, { DetailAction } from '@/components/records/RecordDetails';
+import RecordDetails from '@/components/records/RecordDetails';
+import type { DetailAction } from '@/types/components';
 import QuoteForm from '@/features/quotes/components/QuoteForm';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
 import * as Print from 'expo-print';

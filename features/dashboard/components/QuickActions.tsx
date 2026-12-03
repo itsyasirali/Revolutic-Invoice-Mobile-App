@@ -8,13 +8,8 @@ import ItemForm from "@/features/items/components/ItemForm";
 import InvoiceForm from "@/features/invoices/components/InvoiceForm";
 import PaymentForm from "@/features/payments/components/PaymentForm";
 import { colors } from '@/lib/colors';
+import type { QuickActionsProps } from '@/features/dashboard/types/props';
 
-interface QuickActionsProps {
-  onCreateInvoice?: () => void;
-  onAddCustomer?: () => void;
-  onAddItem?: () => void;
-  onRecordPayment?: () => void;
-}
 
 const QuickActions: React.FC<QuickActionsProps> = (props) => {
   const {

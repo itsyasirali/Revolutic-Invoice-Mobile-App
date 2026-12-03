@@ -9,21 +9,13 @@ import Svg, {
   Stop,
   Circle,
 } from "react-native-svg";
-import useRevenueHero, {
-  PeriodSummary,
-  PeriodType,
-} from "@/features/dashboard/hooks/useRevenueHero";
+import useRevenueHero from '@/features/dashboard/hooks/useRevenueHero';
+import type { PeriodSummary, PeriodType } from '@/features/dashboard/types/hooks';
 import { colors as palette } from '@/lib/colors';
+import type { RevenueHeroCardProps } from '@/features/dashboard/types/props';
 
 export type { PeriodSummary, PeriodType };
 
-interface RevenueHeroCardProps {
-  userName?: string;
-  userAvatar?: string;
-  companyName?: string;
-  periodData?: Record<PeriodType, PeriodSummary>;
-  unreadCount?: number;
-}
 
 const RevenueHeroCard: React.FC<RevenueHeroCardProps> = (props) => {
   const {

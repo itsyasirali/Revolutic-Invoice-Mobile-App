@@ -1,15 +1,7 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
+import type { UpdateProfileInput, ChangePasswordInput } from '@/features/settings/types/hooks';
 
-interface UpdateProfileInput {
-  name?: string;
-  email?: string;
-}
-
-interface ChangePasswordInput {
-  currentPassword: string;
-  newPassword: string;
-}
 
 const useProfileSettings = () => {
   const [saving, setSaving] = useState(false);

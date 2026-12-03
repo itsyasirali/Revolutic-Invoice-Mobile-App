@@ -8,16 +8,10 @@ import { useProfile } from '@/features/auth/hooks/useProfile';
 import Avatar from '@/components/ui/Avatar';
 import { useOrganization } from '@/components/providers/OrganizationContext';
 import { colors } from '@/lib/colors';
+import type { NavItem } from '@/types/components';
 
 const WIDTH = Math.min(245, Dimensions.get('window').width * 0.66);
 
-interface NavItem {
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  path: string;
-  /** Highlight this item for every screen under this prefix (e.g. details screens). */
-  matches?: string;
-}
 
 const MAIN: NavItem[] = [
   { label: 'Home', icon: 'home-outline', path: '/home' },

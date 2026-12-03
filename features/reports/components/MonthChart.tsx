@@ -2,19 +2,8 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
 import Svg, { Line, Rect, Text as SvgText, G, Path } from 'react-native-svg';
 import { colors } from '@/lib/colors';
+import type { Bar, MonthChartProps } from '@/features/reports/types/props';
 
-export interface Bar {
-  key: string;
-  name: string;
-  color: string;
-}
-
-interface Props {
-  months: Record<string, any>[];
-  bars: Bar[];
-  currency: string;
-  hideLegend?: boolean;
-}
 
 // Same compact formatter the web chart uses for axis ticks.
 const compact = (value: number) => {
@@ -39,7 +28,7 @@ const roundedTop = (x: number, y: number, w: number, h: number, r: number) => {
 };
 
 /** Bar chart matching the web Reports chart: grid, y-axis, rounded bars, tap for values. */
-const MonthChart: React.FC<Props> = ({ months, bars, currency, hideLegend }) => {
+const MonthChart: React.FC<MonthChartProps> = ({ months, bars, currency, hideLegend }) => {
   const [boxW, setBoxW] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
 

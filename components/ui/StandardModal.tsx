@@ -2,14 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Modal, View, Pressable, Keyboard, Platform, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/lib/colors';
+import type { StandardModalProps } from '@/types/components';
 
-interface StandardModalProps {
-    visible: boolean;
-    onClose: () => void;
-    children: React.ReactNode;
-    animationType?: 'slide' | 'fade' | 'none';
-    height?: string | number;
-}
 
 const StandardModal: React.FC<StandardModalProps> = ({
     visible,

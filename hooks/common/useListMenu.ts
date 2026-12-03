@@ -1,32 +1,18 @@
 import { useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 import { exportCsv } from '@/lib/csv';
-import type { ImportKind } from '@/features/import/hooks/useImport';
-import { nextSort, sortRows, type SortField } from '@/lib/sortRows';
+import { nextSort, sortRows } from '@/lib/sortRows';
+import type { SortField } from '@/types/lib';
+import type { ListMenuOptions } from '@/types/hooks';
 
 export type { SortField };
 
-export interface ExportColumn<T> {
-  header: string;
-  get: (row: T) => unknown;
-}
-
-interface Options<T> {
-  rows: T[];
-  sortFields: SortField<T>[];
-  exportColumns: ExportColumn<T>[];
-  /** Base name of the exported file, e.g. "customers". */
-  filename: string;
-  importKind?: ImportKind;
-  importLabel?: string;
-  onRefresh: () => unknown;
-}
 
 /**
  * Shared "..." menu behaviour for list screens (same as the web): sorted rows
  * (client side), CSV export of what is shown, import and refresh.
  */
-export function useListMenu<T>({ rows, sortFields, exportColumns, filename, importKind, importLabel, onRefresh }: Options<T>) {
+export function useListMenu<T>({ rows, sortFields, exportColumns, filename, importKind, importLabel, onRefresh }: ListMenuOptions<T>) {
   const [sort, setSort] = useState<{ value: string; dir: 'asc' | 'desc' } | null>(null);
 
   const sorted = useMemo(
@@ -59,5 +45,3 @@ export function useListMenu<T>({ rows, sortFields, exportColumns, filename, impo
     },
   };
 }
-
-export type ListMenuProps = ReturnType<typeof useListMenu>['menu'];

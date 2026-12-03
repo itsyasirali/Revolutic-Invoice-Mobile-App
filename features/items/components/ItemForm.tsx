@@ -8,15 +8,8 @@ import {
 import { Item } from "@/features/items/types/items";
 import { useItemForm } from "@/features/items/hooks/useItemForm";
 import InputField from "@/components/ui/InputField";
+import type { ItemFormProps } from '@/features/items/types/props';
 
-interface ItemFormProps {
-  item?: Item | null;
-  onSave?: (itemData: Partial<Item>) => Promise<{ success: boolean; error?: string }>;
-  onCancel: () => void;
-  onSuccess?: (item?: any) => void;
-  onSaveSuccess?: () => void;
-  loading?: boolean;
-}
 
 const ItemForm: React.FC<ItemFormProps> = ({
   item,

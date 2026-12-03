@@ -1,12 +1,8 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, Text, Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import type { DownloadPopInProps } from '@/types/components';
 
-interface DownloadPopInProps {
-    visible: boolean;
-    fileName: string;
-    onHide: () => void;
-}
 
 const DownloadPopIn: React.FC<DownloadPopInProps> = ({ visible, fileName, onHide }) => {
     const translateY = useRef(new Animated.Value(100)).current;
