@@ -1,8 +1,8 @@
 import { View, Text, Pressable, ActivityIndicator, SafeAreaView } from "react-native";
-import { WebView } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
 import usePaymentPreview from "@/features/payments/hooks/usePaymentPreview";
 import { colors } from '@/lib/colors';
+import DocumentPreview from '@/features/templates/components/DocumentPreview';
 
 const PaymentPreview = () => {
     const {
@@ -56,14 +56,7 @@ const PaymentPreview = () => {
             </View>
 
             <View className="flex-1 bg-slate-100 relative">
-                <WebView
-                    originWhitelist={['*']}
-                    source={{ html: paymentHTML }}
-                    style={{ flex: 1, backgroundColor: 'transparent' }}
-                    scalesPageToFit={true}
-                    javaScriptEnabled={true}
-                    domStorageEnabled={true}
-                />
+                <DocumentPreview html={paymentHTML} />
             </View>
 
             {/* Footer Actions */}

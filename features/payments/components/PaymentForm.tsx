@@ -7,6 +7,7 @@ import StandardButton from '@/components/ui/StandardButton';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { colors } from '@/lib/colors';
 import type { PaymentFormProps } from '@/features/payments/types/props';
+import TemplatePicker from '@/features/templates/components/TemplatePicker';
 
 
 const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, loading }) => {
@@ -51,7 +52,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
           {isActionLoading ? (
             <ActivityIndicator size="small" color={colors.primary} />
           ) : (
-            <Text className="text-primary font-bold">Save</Text>
+            <Text className="text-primary font-bold">{isEditMode ? 'Update' : 'Create'}</Text>
           )}
         </Pressable>
       </View>
@@ -67,8 +68,6 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
         <View className="bg-white p-4 rounded-md mb-4 shadow-sm">
           <SearchableDropdown
             label="Customer *"
-            placeholder="Select Customer..."
-            searchPlaceholder="Search customers by name, company, email..."
             value={paymentData.customerId}
             options={customerOptions}
             onSelect={handleSelectCustomerOption}
@@ -222,16 +221,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
 
           {/* 5. Template */}
           <View style={{ opacity: paymentData.customerId ? 1 : 0.3 }} className="bg-white p-4 rounded-md mb-4 shadow-sm">
-            <SearchableDropdown
-              label="Template"
-              placeholder="Select Template..."
-              searchPlaceholder="Search templates..."
-              value={paymentData.templateId}
-              options={templateOptions}
-              onSelect={handleSelectTemplateOption}
-              leftIcon={<Ionicons name="document-text-outline" size={18} color={colors.primary} />}
-              containerStyle="mb-0"
-            />
+            <TemplatePicker label="Template" value={paymentData.templateId} options={templateOptions} onSelect={handleSelectTemplateOption} />
           </View>
 
 

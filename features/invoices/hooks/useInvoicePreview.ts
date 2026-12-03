@@ -5,7 +5,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Print from "expo-print";
 import { savePDFToDevice } from "@/lib/fileSystem";
 import axios from "@/lib/api";
-import { generateInvoiceHTML } from "@/features/invoices/utils/generateInvoiceHTML";
+import { renderPrint, renderDocument } from '@/features/templates/utils/render';
 
 export const useInvoicePreview = () => {
     const { id, invoiceData, template: templateParam } = useLocalSearchParams();
@@ -93,8 +93,7 @@ export const useInvoicePreview = () => {
     const handleGeneratePDF = async () => {
         if (!displayInvoice) return;
         try {
-            const html = generateInvoiceHTML(displayInvoice, template);
-            const { uri } = await Print.printToFileAsync({ html });
+            const { uri } = await Print.printToFileAsync(renderPrint(displayInvoice, template));
             const fileName = `Invoice-${displayInvoice.invoiceNumber || 'preview'}.pdf`;
             const result = await savePDFToDevice(uri, fileName);
             if (result) {
@@ -182,7 +181,7 @@ export const useInvoicePreview = () => {
         router.back();
     };
 
-    const invoiceHTML = displayInvoice ? generateInvoiceHTML(displayInvoice, template) : '';
+    const invoiceHTML = displayInvoice ? renderDocument(displayInvoice, template) : '';
 
     return {
         displayInvoice,

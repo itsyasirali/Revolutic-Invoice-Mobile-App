@@ -164,3 +164,13 @@ export interface StandardModalProps {
     animationType?: 'slide' | 'fade' | 'none';
     height?: string | number;
 }
+
+export interface FormShellProps {
+  title: string;
+  saving: boolean;
+  isEditing?: boolean;
+  onCancel: () => void;
+  onSave: () => void;
+  error?: string | null;
+  children: React.ReactNode;
+}

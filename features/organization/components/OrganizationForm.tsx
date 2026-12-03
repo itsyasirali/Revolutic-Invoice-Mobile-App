@@ -6,7 +6,6 @@ import {
   TextInput,
   TouchableOpacity,
   Pressable,
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
@@ -85,7 +84,7 @@ export const OrganizationForm: React.FC<OrganizationFormProps> = ({
               loading ? 'text-icon' : 'text-primary'
             }`}
           >
-            {loading ? (isEditing ? 'Saving...' : 'Creating...') : isEditing ? 'Save' : 'Create'}
+            {loading ? (isEditing ? 'Updating...' : 'Creating...') : isEditing ? 'Update' : 'Create'}
           </Text>
         </Pressable>
       </View>
@@ -136,9 +135,7 @@ export const OrganizationForm: React.FC<OrganizationFormProps> = ({
           {/* 2. Industry */}
           <SearchableDropdown
             label="Industry *"
-            placeholder="Select Industry..."
             modalTitle="Select Industry"
-            searchPlaceholder="Search industry..."
             value={industry}
             options={industryOptions}
             onSelect={(o) => setIndustry(String(o.value))}
@@ -148,9 +145,7 @@ export const OrganizationForm: React.FC<OrganizationFormProps> = ({
           {/* 3. Location (Country) */}
           <SearchableDropdown
             label="Organization Location *"
-            placeholder="Select Organization Location..."
             modalTitle="Select Organization Location"
-            searchPlaceholder="Search organization location..."
             value={location}
             options={locationOptions}
             onSelect={(o) => handleLocationChange(String(o.value))}
@@ -161,9 +156,7 @@ export const OrganizationForm: React.FC<OrganizationFormProps> = ({
           {provincesList.length > 0 && (
             <SearchableDropdown
             label="State / Province"
-            placeholder="Select State / Province..."
             modalTitle="Select State / Province"
-            searchPlaceholder="Search state / province..."
             value={province}
             options={provinceOptions}
             onSelect={(o) => setProvince(String(o.value))}
@@ -235,9 +228,7 @@ export const OrganizationForm: React.FC<OrganizationFormProps> = ({
           {/* 6. Currency */}
           <SearchableDropdown
             label="Currency *"
-            placeholder="Select Currency..."
             modalTitle="Select Currency"
-            searchPlaceholder="Search currency..."
             value={currency}
             options={currencyOptions}
             onSelect={(o) => setCurrency(String(o.value))}
@@ -247,41 +238,13 @@ export const OrganizationForm: React.FC<OrganizationFormProps> = ({
           {/* 7. Time Zone */}
           <SearchableDropdown
             label="Time Zone *"
-            placeholder="Select Time Zone..."
             modalTitle="Select Time Zone"
-            searchPlaceholder="Search time zone..."
             value={timeZone}
             options={timezoneOptions}
             onSelect={(o) => setTimeZone(String(o.value))}
             containerStyle="mb-0"
           />
 
-          {/* ── Submit Button: "Create Organization" ── */}
-          <View className="pt-2 gap-3">
-            <TouchableOpacity
-              onPress={handleSubmit}
-              disabled={loading}
-              className="h-12 rounded-xl bg-primary items-center justify-center flex-row gap-2 shadow-sm active:bg-primary/90 disabled:opacity-60"
-            >
-              {loading ? (
-                <ActivityIndicator size="small" color="white" />
-              ) : (
-                <Text className="text-white text-sm font-bold">
-                  Create Organization
-                </Text>
-              )}
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={onCancel}
-              disabled={loading}
-              className="h-12 rounded-md bg-white border border-slate-200 items-center justify-center active:bg-slate-50 disabled:opacity-50"
-            >
-              <Text className="text-slate-700 text-sm font-semibold">
-                Cancel
-              </Text>
-            </TouchableOpacity>
-          </View>
         </View>
       </ScrollView>
 

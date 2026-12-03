@@ -55,12 +55,10 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess 
   };
 
   return (
-    <FormShell title={isEditing ? 'Edit Project' : 'Add Project'} saving={saving} onCancel={onCancel} onSave={handleSave} error={error}>
+    <FormShell title={isEditing ? 'Edit Project' : 'Add Project'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
       <InputField label="Project Name *" value={name} onChangeText={setName} placeholder="Enter project name" />
       <SearchableDropdown
         label="Customer *"
-        placeholder="Select Customer..."
-        searchPlaceholder="Search customers..."
         value={customerId}
         options={options}
         onSelect={(o) => setCustomerId(o.value)}
@@ -85,12 +83,21 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess 
         <InputField label="Fixed Amount" value={fixedAmount} onChangeText={setFixedAmount} placeholder="0.00" keyboardType="numeric" />
       )}
       {!isEditing && (
-        <View>
+        <View className="mb-2">
+          <Text className="text-sm font-semibold mb-2 text-ink">Task Details</Text>
           {tasks.map((task, index) => {
             const update = (patch: Partial<typeof task>) =>
               setTasks((rows) => rows.map((r, i) => (i === index ? { ...r, ...patch } : r)));
             return (
-              <View key={index}>
+              <View key={index} className="bg-white rounded-md border border-slate-200 p-4 mb-3">
+                <View className="flex-row items-center justify-between mb-3">
+                  <Text className="text-sm font-bold text-slate-600">Task {index + 1}</Text>
+                  {tasks.length > 1 && (
+                    <Pressable onPress={() => setTasks((rows) => rows.filter((_, i) => i !== index))} hitSlop={8}>
+                      <Ionicons name="close" size={20} color={colors.icon} />
+                    </Pressable>
+                  )}
+                </View>
                 <InputField label="Task Name" value={task.name} onChangeText={(v: string) => update({ name: v })} placeholder="Task name" />
                 <InputField label="Description" value={task.description} onChangeText={(v: string) => update({ description: v })} placeholder="Optional" />
                 <ToggleRow label="Billable" value={task.billable} onChange={(v) => update({ billable: v })} />
@@ -99,9 +106,10 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess 
           })}
           <Pressable
             onPress={() => setTasks((rows) => [...rows, { name: '', description: '', billable: true }])}
-            className="bg-primary rounded-md py-3 items-center"
+            className="flex-row items-center justify-center bg-primary/10 border border-primary/30 rounded-md py-3"
           >
-            <Text className="text-white font-semibold">Add New Row</Text>
+            <Ionicons name="add" size={18} color={colors.primary} />
+            <Text className="text-primary font-semibold ml-1">Add Task</Text>
           </Pressable>
         </View>
       )}

@@ -3,4 +3,5 @@
   <color name="iconBackground">#1AA3FF</color>
   <color name="colorPrimary">#023c69</color>
   <color name="colorPrimaryDark">#FFFFFF</color>
+  <color name="colorAccent">#1AA3FF</color>
 </resources>

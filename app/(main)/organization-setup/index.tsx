@@ -141,9 +141,7 @@ export default function OrganizationSetupScreen() {
             {/* ── Industry ── */}
             <SearchableDropdown
             label="Industry *"
-            placeholder="Select Industry..."
             modalTitle="Select Industry"
-            searchPlaceholder="Search industry..."
             value={industry}
             options={industryOptions}
             onSelect={(o) => setIndustry(String(o.value))}
@@ -155,9 +153,7 @@ export default function OrganizationSetupScreen() {
               <View className="flex-1">
                 <SearchableDropdown
             label="Location *"
-            placeholder="Select Location..."
             modalTitle="Select Location"
-            searchPlaceholder="Search location..."
             value={location}
             options={locationOptions}
             onSelect={(o) => handleLocationChange(String(o.value))}
@@ -167,9 +163,7 @@ export default function OrganizationSetupScreen() {
               <View className="flex-1">
                 <SearchableDropdown
             label="State / Province"
-            placeholder="Select State / Province..."
             modalTitle="Select State / Province"
-            searchPlaceholder="Search state / province..."
             value={province}
             options={provinceOptions}
             onSelect={(o) => setProvince(String(o.value))}
@@ -238,9 +232,7 @@ export default function OrganizationSetupScreen() {
               <View className="flex-1">
                 <SearchableDropdown
             label="Currency *"
-            placeholder="Select Currency..."
             modalTitle="Select Currency"
-            searchPlaceholder="Search currency..."
             value={currency}
             options={currencyOptions}
             onSelect={(o) => setCurrency(String(o.value))}
@@ -250,9 +242,7 @@ export default function OrganizationSetupScreen() {
               <View className="flex-1">
                 <SearchableDropdown
             label="Time Zone *"
-            placeholder="Select Time Zone..."
             modalTitle="Select Time Zone"
-            searchPlaceholder="Search time zone..."
             value={timeZone}
             options={timezoneOptions}
             onSelect={(o) => setTimeZone(String(o.value))}

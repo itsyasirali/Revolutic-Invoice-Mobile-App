@@ -17,7 +17,7 @@ const AppSwitch: React.FC<{ value: boolean; onValueChange: (v: boolean) => void;
     disabled={disabled}
     trackColor={{ false: colors.line, true: colors.primarySoft }}
     thumbColor={value ? colors.primary : colors.slate[50]}
-    ios_backgroundColor=colors.line
+    ios_backgroundColor={colors.line}
   />
 );
 

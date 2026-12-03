@@ -14,6 +14,9 @@ import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
+import ItemTransactions from "@/features/items/components/ItemTransactions";
+import { ITEM_DETAIL_TABS } from "@/features/items/utils/constants";
+import { formatDate } from "@/lib/money";
 
 const ItemDetails: React.FC = () => {
   const insets = useSafeAreaInsets();
@@ -23,6 +26,8 @@ const ItemDetails: React.FC = () => {
     showCloneForm,
     showMenu,
     expandMoreInfo,
+    activeTab,
+    setActiveTab,
     statusColor,
     statusTextColor,
     handleStatusToggle,
@@ -75,11 +80,26 @@ const ItemDetails: React.FC = () => {
         </View>
       </View>
 
+      {/* Tabs */}
+      <View className="flex-row bg-white border-b border-slate-200">
+        {ITEM_DETAIL_TABS.map((tab) => (
+          <Pressable
+            key={tab}
+            onPress={() => setActiveTab(tab)}
+            className={`flex-1 py-3 items-center border-b-2 ${activeTab === tab ? "border-primary" : "border-transparent"}`}
+          >
+            <Text className={`text-sm font-semibold ${activeTab === tab ? "text-primary" : "text-muted"}`}>{tab}</Text>
+          </Pressable>
+        ))}
+      </View>
+
       {/* Details tab content */}
       <ScrollView
         className="flex-1 bg-slate-100"
         contentContainerStyle={{ padding: 16 }}
       >
+        {activeTab === "Overview" && (
+        <>
         {/* Profile Card */}
         <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
           <View className="flex-row items-center mb-1">
@@ -123,7 +143,7 @@ const ItemDetails: React.FC = () => {
               <View className="flex-row py-2 border-b border-slate-50">
                 <Text className="text-muted text-base flex-1">Item Type</Text>
                 <Text className="text-ink text-base flex-1 text-right">
-                  Sales Item
+                  Sales Items ({itemData.type === "Service" ? "Service" : "Goods"})
                 </Text>
               </View>
               <View className="flex-row py-2 border-b border-slate-50">
@@ -141,12 +161,35 @@ const ItemDetails: React.FC = () => {
               <View className="flex-row py-2">
                 <Text className="text-muted flex-1">Status</Text>
                 <Text className="text-ink text-base flex-1 text-right">
-                  {itemData.status || "Active"}
+                  {itemData.status === "inActive" ? "Inactive" : "Active"}
                 </Text>
               </View>
             </View>
           )}
         </View>
+        </>
+        )}
+
+        {activeTab === "Transactions" && <ItemTransactions itemId={itemData.id} />}
+
+        {activeTab === "History" && (
+          <View className="bg-white p-4 rounded-md shadow-sm border border-slate-100">
+            <View className="flex-row py-2 border-b border-slate-50">
+              <Text className="text-muted flex-1">Created</Text>
+              <Text className="text-ink text-base flex-1 text-right">{formatDate(itemData.createdAt) || "-"}</Text>
+            </View>
+            <View className="flex-row py-2 border-b border-slate-50">
+              <Text className="text-muted flex-1">Last modified</Text>
+              <Text className="text-ink text-base flex-1 text-right">{formatDate(itemData.updatedAt) || "-"}</Text>
+            </View>
+            <View className="flex-row py-2">
+              <Text className="text-muted flex-1">Status</Text>
+              <Text className="text-ink text-base flex-1 text-right">
+                {itemData.status === "inActive" ? "Inactive" : "Active"}
+              </Text>
+            </View>
+          </View>
+        )}
       </ScrollView>
 
       {/* Edit Modal */}

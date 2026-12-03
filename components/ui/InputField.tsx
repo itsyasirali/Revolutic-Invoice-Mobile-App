@@ -25,7 +25,7 @@ const InputField: React.FC<InputFieldProps> = ({
                     {label}
                 </Text>
             )}
-            <View className={`flex-row items-center px-4 py-1.5 rounded-md border bg-slate-50 border-slate-200 ${error ? 'border-danger' : ''}`}>
+            <View className={`flex-row items-center px-4 ${props.multiline ? 'py-1.5' : 'h-14'} rounded-md border bg-slate-50 border-slate-200 ${error ? 'border-danger' : ''}`}>
                 {leftIcon && <View className="mr-3">{leftIcon}</View>}
                 <TextInput
                     className={inputStyle}

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, View, Pressable, Keyboard, Platform, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/lib/colors';
 import type { StandardModalProps } from '@/types/components';
 
@@ -12,7 +11,6 @@ const StandardModal: React.FC<StandardModalProps> = ({
     animationType = 'slide',
     height = '94%',
 }) => {
-    const insets = useSafeAreaInsets();
     const [keyboardHeight, setKeyboardHeight] = useState(0);
 
     useEffect(() => {
@@ -32,10 +30,10 @@ const StandardModal: React.FC<StandardModalProps> = ({
         };
     }, []);
 
-    // When keyboard is open, lift content above the keyboard so fields are never overlapped
-    const activeBottomPadding = keyboardHeight > 0
-        ? keyboardHeight
-        : Math.max(insets.bottom, 12);
+    // When keyboard is open, lift content above the keyboard so fields are never overlapped.
+    // With no keyboard the content runs to the bottom edge (no white strip under the screen);
+    // scrolling screens already keep their own bottom padding.
+    const activeBottomPadding = keyboardHeight > 0 ? keyboardHeight : 0;
 
     return (
         <Modal

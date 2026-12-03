@@ -345,6 +345,9 @@ const usePaymentForm = (
     const templateOptions = templates.map((t: any) => ({
         label: t.name || 'Unnamed Template',
         value: t.id,
+        sublabel: t.paperSize ? `${t.paperSize} • ${t.orientation || 'Portrait'}` : undefined,
+        badge: t.isDefault ? 'Default' : undefined,
+        swatch: t.raw?.primaryColor,
     }));
 
     const paymentMethods = ['Cash', 'Bank Transfer', 'Credit Card', 'Check', 'Other'];

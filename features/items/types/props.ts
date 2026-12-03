@@ -8,3 +8,7 @@ export interface ItemFormProps {
   onSaveSuccess?: () => void;
   loading?: boolean;
 }
+
+export interface ItemTransactionsProps {
+  itemId: string | number;
+}

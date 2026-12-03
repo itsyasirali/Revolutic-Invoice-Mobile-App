@@ -7,6 +7,7 @@ import { useItemDelete } from '@/features/items/hooks/useItemDelete';
 import axios from '@/lib/api';
 import { updateItemInCache, useItemList } from '@/features/items/hooks/useItemList';
 import { confirmDelete } from '@/lib/confirmDelete';
+import type { ItemDetailTab } from '@/features/items/types/items';
 
 export const useItemDetails = () => {
     const { id, item } = useLocalSearchParams();
@@ -15,6 +16,7 @@ export const useItemDetails = () => {
     const { deleteItem } = useItemDelete();
 
     const [itemData, setItemData] = useState<Item | null>(null);
+    const [activeTab, setActiveTab] = useState<ItemDetailTab>('Overview');
     const [showEditForm, setShowEditForm] = useState(false);
     const [showCloneForm, setShowCloneForm] = useState(false);
     const [showMenu, setShowMenu] = useState(false);
@@ -123,6 +125,8 @@ export const useItemDetails = () => {
         showCloneForm,
         showMenu,
         expandMoreInfo,
+        activeTab,
+        setActiveTab,
         statusColor,
         statusTextColor,
 

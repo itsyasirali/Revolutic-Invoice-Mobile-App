@@ -6,7 +6,7 @@ import { Alert, useWindowDimensions } from 'react-native';
 import { savePDFToDevice } from "@/lib/fileSystem";
 import { useInvoiceDelete } from '@/features/invoices/hooks/useInvoiceDelete';
 import * as Print from "expo-print";
-import { generateInvoiceHTML } from "@/features/invoices/utils/generateInvoiceHTML";
+import { renderPrint, renderDocument } from '@/features/templates/utils/render';
 import { confirmDelete } from '@/lib/confirmDelete';
 
 const useInvoiceDetails = () => {
@@ -116,8 +116,7 @@ const useInvoiceDetails = () => {
 
             // With the API call removed, strictly local usage implies we must have the object.
 
-            const html = generateInvoiceHTML(invoiceData, templateData);
-            const { uri } = await Print.printToFileAsync({ html });
+            const { uri } = await Print.printToFileAsync(renderPrint(invoiceData, templateData));
             const fileName = `Invoice-${invoiceData.invoiceNumber || 'draft'}.pdf`;
             const result = await savePDFToDevice(uri, fileName);
             if (result) {

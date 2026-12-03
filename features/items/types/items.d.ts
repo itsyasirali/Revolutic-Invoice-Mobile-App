@@ -1,7 +1,9 @@
+export type ItemType = "Goods" | "Service";
+
 export interface Item {
   id: string;
   userId?: string;
-  type: "Service";
+  type: ItemType;
   name: string;
   unit?: string;
   sellingPrice?: number;
@@ -18,3 +20,19 @@ export interface ItemFormData {
   description?: string;
   status?: "Active" | "inActive";
 }
+
+export interface ItemTransaction {
+  key: string;
+  type: "Invoice" | "Quote";
+  id: number;
+  number: string;
+  date: string;
+  status: string;
+  currency: string;
+  customer: string;
+  quantity: number;
+  rate: number;
+  amount: number;
+}
+
+export type ItemDetailTab = "Overview" | "Transactions" | "History";

@@ -126,11 +126,9 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, 
   };
 
   return (
-    <FormShell title={isEditing ? 'Edit Time Entry' : 'Add Time Entry'} saving={saving} onCancel={onCancel} onSave={handleSave} error={error}>
+    <FormShell title={isEditing ? 'Edit Time Entry' : 'Add Time Entry'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
       <SearchableDropdown
         label="Project *"
-        placeholder="Select Project..."
-        searchPlaceholder="Search projects..."
         value={projectId}
         options={projectOptions}
         onSelect={pickProject}
@@ -140,7 +138,6 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, 
       <SearchableDropdown
         label={`Task${tasksLoaded && taskOptions.length > 0 ? ' *' : ''}`}
         placeholder={projectId ? 'Select Task...' : 'Select a project first'}
-        searchPlaceholder="Search tasks..."
         value={taskId}
         options={taskOptions}
         onSelect={(o) => setTaskId(o.value)}

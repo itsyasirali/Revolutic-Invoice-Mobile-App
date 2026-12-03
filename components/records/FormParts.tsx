@@ -1,16 +1,10 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import AppSwitch from '@/components/ui/AppSwitch';
+import type { FormShellProps } from '@/types/components';
 
 /** Pinned Cancel / Title / Save header + scrolling body, same as ItemForm. */
-export const FormShell: React.FC<{
-  title: string;
-  saving: boolean;
-  onCancel: () => void;
-  onSave: () => void;
-  error?: string | null;
-  children: React.ReactNode;
-}> = ({ title, saving, onCancel, onSave, error, children }) => (
+export const FormShell: React.FC<FormShellProps> = ({ title, saving, isEditing, onCancel, onSave, error, children }) => (
   <View className="flex-1 bg-slate-100">
     <View className="flex-row justify-between items-center px-4 py-5 border-b border-slate-200 bg-white z-10">
       <Pressable onPress={onCancel}>
@@ -19,7 +13,7 @@ export const FormShell: React.FC<{
       <Text className="font-bold text-lg text-ink">{title}</Text>
       <Pressable onPress={onSave} disabled={saving}>
         <Text className={`font-semibold text-base ${saving ? 'text-icon' : 'text-primary'}`}>
-          {saving ? 'Saving...' : 'Save'}
+          {isEditing ? (saving ? 'Updating...' : 'Update') : saving ? 'Creating...' : 'Create'}
         </Text>
       </Pressable>
     </View>

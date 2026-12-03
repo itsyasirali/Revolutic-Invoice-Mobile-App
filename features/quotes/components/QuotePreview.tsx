@@ -1,16 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, Pressable, ActivityIndicator, Alert } from 'react-native';
-import { WebView } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Print from 'expo-print';
 import axios from '@/lib/api';
 import { savePDFToDevice } from '@/lib/fileSystem';
-import { generateInvoiceHTML } from '@/features/invoices/utils/generateInvoiceHTML';
+import { renderPrint } from '@/features/templates/utils/render';
 import { quoteToInvoiceDocument, quoteTemplate } from '@/features/quotes/utils/quoteDocument';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
 import { colors } from '@/lib/colors';
+import DocumentPreview from '@/features/templates/components/DocumentPreview';
 
 const QuotePreview = () => {
   const router = useRouter();
@@ -51,14 +51,15 @@ const QuotePreview = () => {
     };
   }, [quoteId]);
 
-  const html = useMemo(
-    () => (quote ? generateInvoiceHTML(quoteToInvoiceDocument(quote), quoteTemplate(template)) : ''),
+  const print = useMemo(
+    () => (quote ? renderPrint(quoteToInvoiceDocument(quote), quoteTemplate(template)) : null),
     [quote, template]
   );
+  const html = print?.html ?? '';
 
   const handlePDF = async () => {
     try {
-      const { uri } = await Print.printToFileAsync({ html });
+      const { uri } = await Print.printToFileAsync(print ?? { html });
       const name = `Quote-${quote.quoteNumber || 'preview'}.pdf`;
       if (await savePDFToDevice(uri, name)) {
         setFileName(name);
@@ -105,7 +106,7 @@ const QuotePreview = () => {
       </View>
 
       <View className="flex-1">
-        <WebView originWhitelist={['*']} source={{ html }} style={{ flex: 1, backgroundColor: 'transparent' }} scalesPageToFit javaScriptEnabled domStorageEnabled />
+        <DocumentPreview html={html} />
       </View>
 
       <View className="flex-row gap-3 p-4 bg-slate-100" style={{ paddingBottom: insets.bottom + 12 }}>

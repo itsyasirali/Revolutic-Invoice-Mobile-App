@@ -1,10 +1,10 @@
 import React from "react";
 import { View, Text, Pressable, ActivityIndicator, SafeAreaView } from "react-native";
-import { WebView } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
 import { useInvoicePreview } from "@/features/invoices/hooks/useInvoicePreview";
 import DownloadPopIn from "@/components/ui/DownloadPopIn";
 import { colors } from '@/lib/colors';
+import DocumentPreview from '@/features/templates/components/DocumentPreview';
 
 const PreviewScreen = () => {
   const {
@@ -55,14 +55,7 @@ const PreviewScreen = () => {
 
       <View className="flex-1 bg-slate-100 relative pb-24">
         <View className="flex-1">
-          <WebView
-            originWhitelist={['*']}
-            source={{ html: invoiceHTML }}
-            style={{ flex: 1, backgroundColor: 'transparent' }}
-            scalesPageToFit={true}
-            javaScriptEnabled={true}
-            domStorageEnabled={true}
-          />
+          <DocumentPreview html={invoiceHTML} />
         </View>
       </View>
 

@@ -114,11 +114,9 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
   };
 
   return (
-    <FormShell title={isEditing ? 'Edit Quote' : 'Add Quote'} saving={saving} onCancel={onCancel} onSave={handleSave} error={error}>
+    <FormShell title={isEditing ? 'Edit Quote' : 'Add Quote'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
       <SearchableDropdown
         label="Customer *"
-        placeholder="Select Customer..."
-        searchPlaceholder="Search customers by name, company..."
         value={customerId}
         options={customerOptions}
         onSelect={(o) => setCustomerId(o.value)}
@@ -139,8 +137,6 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
       {lines.map((l, i) => (
         <View key={i} className="bg-white rounded-md border border-slate-100 p-3 mb-3">
           <SearchableDropdown
-            placeholder="Select Item..."
-            searchPlaceholder="Search items..."
             value={l.itemId}
             options={itemOptions}
             onSelect={(o) => pickItem(i, o.value)}

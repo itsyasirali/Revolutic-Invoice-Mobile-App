@@ -7,6 +7,7 @@ import InputField from '@/components/ui/InputField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { InvoiceFormProps } from '@/features/invoices/types/invoice';
 import { colors } from '@/lib/colors';
+import TemplatePicker from '@/features/templates/components/TemplatePicker';
 
 const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSaveSuccess }) => {
   const {
@@ -60,7 +61,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
           {loading ? (
             <ActivityIndicator size="small" color={colors.primary} />
           ) : (
-            <Text className="text-primary font-bold text-base">Save</Text>
+            <Text className="text-primary font-bold text-base">{isEditing ? 'Update' : 'Create'}</Text>
           )}
         </Pressable>
       </View>
@@ -114,8 +115,6 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
         <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-100">
           <SearchableDropdown
             label="Customer *"
-            placeholder="Select Customer..."
-            searchPlaceholder="Search customers by name, company..."
             value={customer?.id || ''}
             options={customerOptions}
             onSelect={handleCustomerSelect}
@@ -136,8 +135,6 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
 
               <Text className="text-xs font-semibold text-muted mb-1">Item</Text>
               <SearchableDropdown
-                placeholder="Select Item..."
-                searchPlaceholder="Search items..."
                 value={item.itemId || ''}
                 options={itemDropdownOptions}
                 onSelect={(opt) => handleItemSelect(item.id, String(opt.value))}
@@ -205,16 +202,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
         </View>
 
         <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-100">
-          <SearchableDropdown
-            label="Template"
-            placeholder="Select Template..."
-            searchPlaceholder="Search templates..."
-            value={templateId || ''}
-            options={templateOptions}
-            onSelect={handleTemplateSelect}
-            leftIcon={<Ionicons name="document-text-outline" size={18} color={colors.primary} />}
-            containerStyle="mb-0"
-          />
+          <TemplatePicker label="Template" value={templateId || ''} options={templateOptions} onSelect={handleTemplateSelect} />
         </View>
 
         <View className="mb-20 px-2">

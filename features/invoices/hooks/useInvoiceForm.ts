@@ -58,7 +58,9 @@ export const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) 
         return templates.map(t => ({
             label: t.name || 'Unnamed Template',
             value: t.id,
-            sublabel: t.paperSize ? `Paper: ${t.paperSize} | ${t.orientation || 'portrait'}` : undefined,
+            sublabel: t.paperSize ? `${t.paperSize} • ${t.orientation || 'Portrait'}` : undefined,
+            badge: t.isDefault ? 'Default' : undefined,
+            swatch: t.raw?.primaryColor,
         }));
     }, [templates]);
 

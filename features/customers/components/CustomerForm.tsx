@@ -65,7 +65,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
           <Text
             className={`font-semibold text-base ${loading ? "text-icon" : "text-primary"}`}
           >
-            {loading ? "Saving..." : "Save"}
+            {isEditing ? (loading ? "Updating..." : "Update") : loading ? "Creating..." : "Create"}
           </Text>
         </Pressable>
       </View>
@@ -172,8 +172,6 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
 
           <SearchableDropdown
             label="Currency"
-            placeholder="Select currency..."
-            searchPlaceholder="Search currency by code or name..."
             value={currency}
             options={currencyOptions}
             onSelect={(opt) => handleCurrencySelect(String(opt.value))}

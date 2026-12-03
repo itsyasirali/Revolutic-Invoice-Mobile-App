@@ -81,14 +81,14 @@ DropdownItemRow.displayName = "DropdownItemRow";
 
 const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   label,
-  placeholder = "Select option...",
+  placeholder = "Select",
   value,
   options = [],
   onSelect,
   error,
   containerStyle = "mb-4",
   disabled = false,
-  searchPlaceholder = "Search options...",
+  searchPlaceholder = "Search",
   emptyMessage = "No matches found",
   modalTitle,
   leftIcon,
@@ -247,7 +247,7 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel={label || placeholder}
-        className={`flex-row items-center justify-between px-4 py-3 rounded-md border bg-slate-50 ${
+        className={`flex-row items-center justify-between px-4 h-14 rounded-md border bg-slate-50 ${
           error
             ? "border-danger"
             : isOpen

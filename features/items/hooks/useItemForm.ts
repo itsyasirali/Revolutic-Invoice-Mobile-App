@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
-import { Item } from '@/features/items/types/items';
+import { Item, ItemType } from '@/features/items/types/items';
 import axios from '@/lib/api';
 import { updateItemInCache } from '@/features/items/hooks/useItemList';
-
-export const ITEM_UNITS = ["Hour", "Daily", "Monthly", "Project Base", "Contract"];
+import { unitOptions } from '@/features/items/utils/units';
 
 export const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: any) => void) => {
     const isEditing = !!(item && item.id);
 
+    const [type, setTypeState] = useState<ItemType>('Goods');
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [unit, setUnit] = useState('');
@@ -19,17 +19,25 @@ export const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: any) => 
     // Initialize form
     useEffect(() => {
         if (item) {
+            setTypeState(item.type || 'Goods');
             setName(item.name || '');
             setDescription(item.description || '');
             setUnit(item.unit || '');
             setSellingPrice(item.sellingPrice?.toString() || '');
         } else {
+            setTypeState('Goods');
             setName('');
             setDescription('');
             setUnit('');
             setSellingPrice('');
         }
     }, [item]);
+
+    // The unit list depends on the type; a unit from the other list is cleared.
+    const setType = (next: ItemType) => {
+        setTypeState(next);
+        if (!unitOptions(next === item?.type ? item?.unit : null, next).includes(unit)) setUnit('');
+    };
 
     const handleRequest = async (
         method: 'post' | 'put',
@@ -53,15 +61,18 @@ export const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: any) => 
     const updateItem = (id: string, data: Partial<Item>) => handleRequest('put', `/api/items/${id}`, data, true);
 
     const handleSubmit = async () => {
-        if (!name.trim()) return Alert.alert('Error', 'Item name is required');
-        if (!unit.trim()) return Alert.alert('Error', 'Unit is required');
-        if (!sellingPrice.trim() || parseFloat(sellingPrice) <= 0) return Alert.alert('Error', 'Valid selling price is required');
+        // Same rules as the web app and the API: only the name is required, the price must not be negative.
+        if (!name.trim()) return Alert.alert('Error', 'Item name should not be empty');
+        const price = sellingPrice.trim() ? Number(sellingPrice) : undefined;
+        if (price !== undefined && Number.isNaN(price)) return Alert.alert('Error', 'Selling price must be a valid number');
+        if (price !== undefined && price < 0) return Alert.alert('Error', 'Selling price must not be less than 0');
 
         const payload: Partial<Item> = {
+            type,
             name,
             description,
             unit,
-            sellingPrice: parseFloat(sellingPrice),
+            sellingPrice: price,
         };
 
         let result;
@@ -84,13 +95,15 @@ export const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: any) => 
 
     return {
         isEditing,
+        type,
         name,
         description,
         unit,
         sellingPrice,
         loading,
-        units: ITEM_UNITS,
+        units: unitOptions(type === item?.type ? item?.unit : null, type),
 
+        setType,
         setName,
         setDescription,
         setUnit,

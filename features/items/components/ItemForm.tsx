@@ -8,6 +8,7 @@ import {
 import { Item } from "@/features/items/types/items";
 import { useItemForm } from "@/features/items/hooks/useItemForm";
 import InputField from "@/components/ui/InputField";
+import { ITEM_TYPES } from '@/features/items/utils/constants';
 import type { ItemFormProps } from '@/features/items/types/props';
 
 
@@ -19,6 +20,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
 }) => {
   const {
     isEditing,
+    type,
     name,
     description,
     unit,
@@ -26,6 +28,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
     loading,
     units,
 
+    setType,
     setName,
     setDescription,
     setUnit,
@@ -50,7 +53,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
           <Text
             className={`font-semibold text-base ${loading ? "text-icon" : "text-primary"}`}
           >
-            {loading ? "Saving..." : "Save"}
+            {isEditing ? (loading ? "Updating..." : "Update") : loading ? "Creating..." : "Create"}
           </Text>
         </Pressable>
       </View>
@@ -62,6 +65,22 @@ const ItemForm: React.FC<ItemFormProps> = ({
         contentContainerStyle={{ paddingBottom: 32 }}
       >
         <View className="px-4 py-6">
+          {/* Item Type */}
+          <View className="mb-5">
+            <Text className="text-sm font-semibold mb-2 text-ink">Item Type</Text>
+            <View className="flex-row">
+              {ITEM_TYPES.map((t) => (
+                <Pressable
+                  key={t}
+                  onPress={() => setType(t)}
+                  className={`px-4 py-2.5 rounded-lg mr-2 border ${type === t ? "bg-primary border-primary" : "bg-white border-slate-200"}`}
+                >
+                  <Text className={`font-semibold ${type === t ? "text-white" : "text-slate-600"}`}>{t}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+
           {/* Item Name */}
           <InputField
             label="Item Name *"
@@ -85,7 +104,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
         {/* Unit Selection */}
         <View className="mb-5">
           <Text className="text-sm font-semibold mb-2 text-ink">
-            Unit *
+            Unit
           </Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View className="flex-row">
@@ -110,7 +129,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
 
         {/* Selling Price */}
         <InputField
-          label="Selling Price *"
+          label="Selling Price"
           value={sellingPrice}
           onChangeText={setSellingPrice}
           placeholder="0.00"

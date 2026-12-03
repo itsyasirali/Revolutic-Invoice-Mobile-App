@@ -12,7 +12,7 @@ import QuoteForm from '@/features/quotes/components/QuoteForm';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
 import * as Print from 'expo-print';
 import { savePDFToDevice } from '@/lib/fileSystem';
-import { buildQuoteHtml } from '@/features/quotes/utils/quoteDocument';
+import { buildQuotePrint } from '@/features/quotes/utils/quoteDocument';
 import { confirmDelete } from '@/lib/confirmDelete';
 
 const QuoteDetails = () => {
@@ -45,8 +45,7 @@ const QuoteDetails = () => {
 
   const handleDownload = () =>
     run(async () => {
-      const html = await buildQuoteHtml(quote);
-      const { uri } = await Print.printToFileAsync({ html });
+      const { uri } = await Print.printToFileAsync(await buildQuotePrint(quote));
       const name = `Quote-${quote.quoteNumber}.pdf`;
       if (await savePDFToDevice(uri, name)) {
         setSavedName(name);

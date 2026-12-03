@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Alert } from 'react-native';
 import * as Print from 'expo-print';
 import usePaymentDelete from '@/features/payments/hooks/usePaymentDelete';
-import { generatePaymentHTML } from '@/features/payments/utils/generatePaymentHTML';
+import { renderReceipt } from '@/features/templates/utils/render/receipt';
 import { savePDFToDevice } from '@/lib/fileSystem';
 import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 import { colors } from '@/lib/colors';
@@ -73,8 +73,7 @@ const usePaymentDetails = () => {
                 ? (templateObj.design || templateObj.config || templateObj)
                 : templateObj;
 
-            const html = generatePaymentHTML(paymentData, templateConfig);
-            const { uri } = await Print.printToFileAsync({ html });
+            const { uri } = await Print.printToFileAsync(renderReceipt(paymentData, templateConfig));
             const fileName = `Receipt-${paymentData.paymentNumber || 'draft'}.pdf`;
             await savePDFToDevice(uri, fileName);
         } catch (error) {

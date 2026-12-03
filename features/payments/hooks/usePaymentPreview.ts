@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Print from 'expo-print';
 import { Alert } from 'react-native';
 import { savePDFToDevice } from '@/lib/fileSystem';
-import { generatePaymentHTML } from '@/features/payments/utils/generatePaymentHTML';
+import { renderReceipt } from '@/features/templates/utils/render/receipt';
 import axios from '@/lib/api';
 
 const usePaymentPreview = () => {
@@ -44,8 +44,7 @@ const usePaymentPreview = () => {
     const handleGeneratePDF = async () => {
         if (!payment) return;
         try {
-            const html = generatePaymentHTML(payment, template);
-            const { uri } = await Print.printToFileAsync({ html });
+            const { uri } = await Print.printToFileAsync(renderReceipt(payment, template));
             const fileName = `Receipt-${payment.paymentNumber || 'preview'}.pdf`;
             await savePDFToDevice(uri, fileName);
         } catch (e) {
@@ -109,7 +108,7 @@ const usePaymentPreview = () => {
 
     const paymentHTML = useMemo(() => {
         if (!payment) return "";
-        return generatePaymentHTML(payment, template);
+        return renderReceipt(payment, template).html;
     }, [payment, template]);
 
     const isDraft = !payment?.id || payment.id === 'preview';

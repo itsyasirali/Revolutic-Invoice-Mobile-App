@@ -91,38 +91,27 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess 
   };
 
   return (
-    <FormShell title={isEditing ? 'Edit Expense' : 'Add Expense'} saving={saving} onCancel={onCancel} onSave={handleSave} error={error}>
+    <FormShell title={isEditing ? 'Edit Expense' : 'Add Expense'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
       <InputField label="Date *" value={expenseDate} onChangeText={setExpenseDate} placeholder="YYYY-MM-DD" />
-      <View className="flex-row gap-3">
-        <View className="flex-[1.4]">
-          <SearchableDropdown
-            label="Category"
-            placeholder="Select Category..."
-            searchPlaceholder="Search or type a new category"
-            value={categoryName}
-            options={
-              categoryName && !categoryOptions.some((o) => o.value === categoryName)
-                ? [{ label: String(categoryName), value: categoryName }, ...categoryOptions]
-                : categoryOptions
-            }
-            onCreate={setCategoryName}
-            onSelect={(o) => setCategoryName(o.value)}
-            clearable
-            onClear={() => setCategoryName('')}
-            containerStyle="mb-5"
-          />
-        </View>
-        <View className="flex-1">
-          <InputField label="Amount *" value={amount} onChangeText={setAmount} placeholder="0.00" keyboardType="numeric" />
-        </View>
-        <View className="flex-1">
-          <InputField label="Tax %" value={taxPercent} onChangeText={setTaxPercent} placeholder="0" keyboardType="numeric" />
-        </View>
-      </View>
+      <SearchableDropdown
+        label="Category"
+        searchPlaceholder="Search or type a new category"
+        value={categoryName}
+        options={
+          categoryName && !categoryOptions.some((o) => o.value === categoryName)
+            ? [{ label: String(categoryName), value: categoryName }, ...categoryOptions]
+            : categoryOptions
+        }
+        onCreate={setCategoryName}
+        onSelect={(o) => setCategoryName(o.value)}
+        clearable
+        onClear={() => setCategoryName('')}
+        containerStyle="mb-5"
+      />
+      <InputField label="Amount *" value={amount} onChangeText={setAmount} placeholder="0.00" keyboardType="numeric" />
+      <InputField label="Tax %" value={taxPercent} onChangeText={setTaxPercent} placeholder="0" keyboardType="numeric" />
       <SearchableDropdown
         label="Customer"
-        placeholder="Select Customer..."
-        searchPlaceholder="Search customers..."
         value={customerId}
         options={customerOptions}
         onSelect={(o) => setCustomerId(o.value)}
