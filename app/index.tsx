@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIntroSeen } from "@/hooks/common/useIntroSeen";
+import { colors } from '@/lib/colors';
 
 interface Slide {
   key: string;
@@ -66,13 +67,13 @@ const IntroScreen = () => {
       <View className="flex-row justify-between items-center px-6 pt-2 h-12">
         <View className="flex-row items-center">
           <View className="w-8 h-8 rounded-md bg-primary items-center justify-center">
-            <Ionicons name="receipt-outline" size={16} color="#fff" />
+            <Ionicons name="receipt-outline" size={16} color={colors.white} />
           </View>
-          <Text className="ml-2 text-base font-bold text-slate-800">InvoiceSmarty</Text>
+          <Text className="ml-2 text-base font-bold text-ink">InvoiceSmarty</Text>
         </View>
         {!isLast && (
           <Pressable onPress={finish} hitSlop={10}>
-            <Text className="text-slate-500 font-semibold text-base">Skip</Text>
+            <Text className="text-muted font-semibold text-base">Skip</Text>
           </Pressable>
         )}
       </View>
@@ -95,12 +96,12 @@ const IntroScreen = () => {
             <View className="w-64 h-64 rounded-full bg-primary/10 items-center justify-center">
               <View className="w-48 h-48 rounded-full bg-primary/15 items-center justify-center">
                 <View className="w-32 h-32 rounded-full bg-primary items-center justify-center shadow-lg">
-                  <Ionicons name={item.icon} size={60} color="#fff" />
+                  <Ionicons name={item.icon} size={60} color={colors.white} />
                 </View>
               </View>
             </View>
             <Text className="text-3xl font-extrabold text-center text-slate-900 mt-12 leading-9">{item.title}</Text>
-            <Text className="text-base text-center text-slate-500 mt-3 leading-6">{item.text}</Text>
+            <Text className="text-base text-center text-muted mt-3 leading-6">{item.text}</Text>
           </View>
         )}
       />
@@ -125,7 +126,7 @@ const IntroScreen = () => {
 
         <Pressable onPress={next} className="w-full h-14 rounded-md bg-primary items-center justify-center flex-row active:bg-primary/90">
           <Text className="text-white font-bold text-base tracking-wide">{isLast ? "Get Started" : "Next"}</Text>
-          <Ionicons name={isLast ? "checkmark" : "arrow-forward"} size={18} color="#fff" style={{ marginLeft: 8 }} />
+          <Ionicons name={isLast ? "checkmark" : "arrow-forward"} size={18} color={colors.white} style={{ marginLeft: 8 }} />
         </Pressable>
       </View>
     </SafeAreaView>

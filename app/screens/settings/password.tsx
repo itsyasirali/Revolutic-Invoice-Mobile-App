@@ -1,5 +1,5 @@
 import React from 'react';
-import ChangePassword from '../../components/settings/ChangePassword';
+import ChangePassword from '@/features/settings/components/ChangePassword';
 
 const ChangePasswordScreen = () => {
   return <ChangePassword />;

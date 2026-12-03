@@ -1,4 +1,4 @@
-import TimeEntryList from '../../components/timetracking/TimeEntryList';
+import TimeEntryList from '@/features/time-tracking/components/TimeEntryList';
 
 export default function Screen() {
   return <TimeEntryList />;

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, SafeAreaView } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import PaymentForm from '../../components/payments/PaymentForm';
+import PaymentForm from '@/features/payments/components/PaymentForm';
+import { colors } from '@/lib/colors';
 
 // We don't need usePayments hook here anymore because PaymentForm handles the API call internally.
 // We just need to handle the success navigation.
@@ -59,7 +60,7 @@ const PaymentEditScreen = () => {
     if (!payment) {
         return (
             <SafeAreaView className="flex-1 bg-white justify-center items-center">
-                <ActivityIndicator size="large" color="#2563eb" />
+                <ActivityIndicator size="large" color={colors.blue[600]} />
             </SafeAreaView>
         );
     }

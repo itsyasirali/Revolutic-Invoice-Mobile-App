@@ -1,5 +1,5 @@
 import React from 'react'
-import InvoiceList from '../../components/invoices/InvoiceList'
+import InvoiceList from '@/features/invoices/components/InvoiceList'
 
 type Props = Record<string, never>
 

@@ -1,4 +1,4 @@
-import QuoteEmail from '../../components/quotes/QuoteEmail';
+import QuoteEmail from '@/features/quotes/components/QuoteEmail';
 
 export default function Screen() {
   return <QuoteEmail />;

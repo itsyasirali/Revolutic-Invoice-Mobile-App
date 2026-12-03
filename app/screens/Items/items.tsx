@@ -1,5 +1,5 @@
 import React from 'react'
-import ItemList from '../../components/items/ItemList'
+import ItemList from '@/features/items/components/ItemList'
 
 type Props = Record<string, never>
 

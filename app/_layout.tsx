@@ -3,10 +3,10 @@ import { LogBox } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
 import '../global.css';
-import CustomSplashScreen from './components/CustomSplashScreen';
-import { useAuth } from '../hooks/auth/useAuth';
+import CustomSplashScreen from '@/components/layout/CustomSplashScreen';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useIntroSeen } from '../hooks/common/useIntroSeen';
-import { OrganizationProvider, useOrganization } from '../context/OrganizationContext';
+import { OrganizationProvider, useOrganization } from '@/components/providers/OrganizationContext';
 import {
   useFonts,
   Roboto_400Regular,

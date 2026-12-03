@@ -1,3 +1,3 @@
-import PreviewScreen from "@/app/components/invoices/InvoicePreview";
+import PreviewScreen from "@/features/invoices/components/InvoicePreview";
 
 export default PreviewScreen

@@ -1,4 +1,4 @@
-import OrganizationDetails from '../../components/organization/OrganizationDetails';
+import OrganizationDetails from '@/features/organization/components/OrganizationDetails';
 
 export default function OrganizationDetailsScreen() {
   return <OrganizationDetails />;

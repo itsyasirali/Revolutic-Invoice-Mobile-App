@@ -1,4 +1,4 @@
-import ProjectDetails from '../../components/projects/ProjectDetails';
+import ProjectDetails from '@/features/projects/components/ProjectDetails';
 
 export default function Screen() {
   return <ProjectDetails />;

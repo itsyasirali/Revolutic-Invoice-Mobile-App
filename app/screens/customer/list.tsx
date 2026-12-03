@@ -1,5 +1,5 @@
 import React from 'react'
-import CustomerList from '../../components/customers/customers'
+import CustomerList from '@/features/customers/components/customers'
 
 const Customer: React.FC = () => {
   return <CustomerList />;

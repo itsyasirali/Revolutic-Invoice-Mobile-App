@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import { useOrganization } from "@/context/OrganizationContext";
+import { useOrganization } from "@/components/providers/OrganizationContext";
 
 export const CURRENCY_SYMBOLS: Record<string, string> = {
   PKR: "₨",

@@ -11,16 +11,16 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import SearchableDropdown from '../../components/ui/SearchableDropdown';
-import { useOrganizationSetup } from '@/hooks/organization/useOrganizationSetup';
+import SearchableDropdown from '@/components/ui/SearchableDropdown';
+import { useOrganizationSetup } from '@/features/organization/hooks/useOrganizationSetup';
 import {
   INDUSTRIES,
   LOCATIONS,
   CURRENCIES,
   TIMEZONES,
 } from '@/data/organizationSetupData';
+import { colors } from '@/lib/colors';
 
-// ─── Field Components ─────────────────────────────────────────────────────────
 
 interface LabelProps {
   text: string;
@@ -30,11 +30,10 @@ interface LabelProps {
 const FieldLabel: React.FC<LabelProps> = ({ text, required }) => (
   <Text className="text-[12px] font-semibold text-slate-600 mb-1.5">
     {text}
-    {required && <Text className="text-red-500"> *</Text>}
+    {required && <Text className="text-danger"> *</Text>}
   </Text>
 );
 
-// ─── Main Screen ──────────────────────────────────────────────────────────────
 
 export default function OrganizationSetupScreen() {
   const insets = useSafeAreaInsets();
@@ -77,8 +76,8 @@ export default function OrganizationSetupScreen() {
             <Text className="text-white font-extrabold text-base">IS</Text>
           </View>
           <View>
-            <Text className="text-[11px] font-medium text-slate-400 uppercase tracking-wide">InvoiceSmarty</Text>
-            <Text className="text-[14px] font-bold text-slate-800 leading-tight">
+            <Text className="text-[11px] font-medium text-icon uppercase tracking-wide">InvoiceSmarty</Text>
+            <Text className="text-[14px] font-bold text-ink leading-tight">
               {isAddingNewOrg ? 'New Organization' : 'Organization Setup'}
             </Text>
           </View>
@@ -88,7 +87,7 @@ export default function OrganizationSetupScreen() {
           onPress={handleBack}
           className="w-9 h-9 rounded-full bg-slate-100 items-center justify-center active:bg-slate-200"
         >
-          <Ionicons name="close" size={18} color="#64748b" />
+          <Ionicons name="close" size={18} color={colors.muted} />
         </TouchableOpacity>
       </View>
 
@@ -110,7 +109,7 @@ export default function OrganizationSetupScreen() {
               <Text className="text-[22px] font-bold text-slate-900 tracking-tight">
                 {isAddingNewOrg ? 'Create a New Organization' : 'Welcome aboard! 👋'}
               </Text>
-              <Text className="text-sm text-slate-500">
+              <Text className="text-sm text-muted">
                 {isAddingNewOrg
                   ? 'Set up a separate business profile, currency, and address for this workspace.'
                   : 'Enter your organization details to get started with InvoiceSmarty.'}
@@ -120,8 +119,8 @@ export default function OrganizationSetupScreen() {
             {/* ── Error ── */}
             {error && (
               <View className="p-3.5 rounded-md bg-red-50 border border-red-200 flex-row items-start gap-2.5">
-                <Ionicons name="alert-circle" size={16} color="#ef4444" style={{ marginTop: 1 }} />
-                <Text className="text-red-600 text-xs font-medium flex-1">{error}</Text>
+                <Ionicons name="alert-circle" size={16} color={colors.danger} style={{ marginTop: 1 }} />
+                <Text className="text-danger-dark text-xs font-medium flex-1">{error}</Text>
               </View>
             )}
 
@@ -129,16 +128,16 @@ export default function OrganizationSetupScreen() {
             <View>
               <FieldLabel text="Organization Name" required />
               <TextInput
-                className="bg-white border border-slate-200 rounded-md px-4 py-3.5 text-slate-800 text-sm font-medium"
+                className="bg-white border border-slate-200 rounded-md px-4 py-3.5 text-ink text-sm font-medium"
                 placeholder="e.g. My Business Ltd."
-                placeholderTextColor="#94a3b8"
+                placeholderTextColor={colors.icon}
                 value={organizationName}
                 onChangeText={setOrganizationName}
                 autoFocus
                 returnKeyType="next"
               />
               {error && !organizationName.trim() && (
-                <Text className="text-red-500 text-xs mt-1 ml-1">Organization name is required</Text>
+                <Text className="text-danger text-xs mt-1 ml-1">Organization name is required</Text>
               )}
             </View>
 
@@ -191,7 +190,7 @@ export default function OrganizationSetupScreen() {
                 <Ionicons
                   name={showAddress ? 'chevron-up-circle' : 'add-circle'}
                   size={18}
-                  color="#1AA3FF"
+                  color={colors.primary}
                 />
                 <Text className="text-primary text-sm font-semibold">
                   {showAddress ? 'Hide Organization Address' : 'Add Organization Address'}
@@ -203,9 +202,9 @@ export default function OrganizationSetupScreen() {
                   <View>
                     <FieldLabel text="Street Address" />
                     <TextInput
-                      className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-slate-800 text-sm"
+                      className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
                       placeholder="e.g. Office 402, Business Bay"
-                      placeholderTextColor="#94a3b8"
+                      placeholderTextColor={colors.icon}
                       value={streetAddress}
                       onChangeText={setStreetAddress}
                     />
@@ -214,9 +213,9 @@ export default function OrganizationSetupScreen() {
                     <View className="flex-1">
                       <FieldLabel text="City" />
                       <TextInput
-                        className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-slate-800 text-sm"
+                        className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
                         placeholder="e.g. Lahore"
-                        placeholderTextColor="#94a3b8"
+                        placeholderTextColor={colors.icon}
                         value={city}
                         onChangeText={setCity}
                       />
@@ -224,9 +223,9 @@ export default function OrganizationSetupScreen() {
                     <View className="flex-1">
                       <FieldLabel text="Zip / Postal" />
                       <TextInput
-                        className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-slate-800 text-sm"
+                        className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
                         placeholder="e.g. 54000"
-                        placeholderTextColor="#94a3b8"
+                        placeholderTextColor={colors.icon}
                         value={zipCode}
                         onChangeText={setZipCode}
                         keyboardType="numeric"
@@ -270,15 +269,15 @@ export default function OrganizationSetupScreen() {
 
             {/* ── Note Section ── */}
             <View className="gap-2">
-              <Text className="text-sm font-bold text-slate-800">Note:</Text>
-              <Text className="text-xs text-slate-500 leading-relaxed">
+              <Text className="text-sm font-bold text-ink">Note:</Text>
+              <Text className="text-xs text-muted leading-relaxed">
                 • You can update these preferences from Settings anytime.{'\n'}
                 • Default preferences will be applied for:
               </Text>
               <View className="flex-row flex-wrap gap-x-4 gap-y-2 pl-2 pt-1">
                 {['Email Templates', 'Template Customizations', 'Payment Modes'].map((tag) => (
                   <View key={tag} className="flex-row items-center gap-1">
-                    <Ionicons name="star" size={12} color="#f59e0b" />
+                    <Ionicons name="star" size={12} color={colors.warning} />
                     <Text className="text-xs font-medium text-slate-700">{tag}</Text>
                   </View>
                 ))}

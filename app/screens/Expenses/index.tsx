@@ -1,4 +1,4 @@
-import ExpenseList from '../../components/expenses/ExpenseList';
+import ExpenseList from '@/features/expenses/components/ExpenseList';
 
 export default function Screen() {
   return <ExpenseList />;

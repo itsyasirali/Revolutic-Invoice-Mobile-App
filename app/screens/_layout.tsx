@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { Stack, usePathname, useRouter } from 'expo-router';
 import { View, BackHandler } from 'react-native';
-import Sidebar from '../components/layout/Sidebar';
-import { SidebarProvider } from '@/context/SidebarContext';
+import Sidebar from '@/components/layout/Sidebar';
+import { SidebarProvider } from '@/components/providers/SidebarContext';
 
 const TAB_LIST_PATHS = [
   '/screens/customer/list',

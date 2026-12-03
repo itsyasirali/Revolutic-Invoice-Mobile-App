@@ -1,11 +1,12 @@
 import React from "react";
 import { View, ScrollView, RefreshControl } from "react-native";
-import useDashboard from "@/hooks/dashboard/useDashboard";
-import DashboardHeader from "../components/home/DashboardHeader";
-import RevenueHeroCard from "../components/home/RevenueHeroCard";
-import IncomeExpenseCard from "../components/home/IncomeExpenseCard";
-import QuickActions from "../components/home/QuickActions";
-import RecentInvoicesList from "../components/home/RecentInvoicesList";
+import useDashboard from "@/features/dashboard/hooks/useDashboard";
+import DashboardHeader from "@/features/dashboard/components/DashboardHeader";
+import RevenueHeroCard from "@/features/dashboard/components/RevenueHeroCard";
+import IncomeExpenseCard from "@/features/dashboard/components/IncomeExpenseCard";
+import QuickActions from "@/features/dashboard/components/QuickActions";
+import RecentInvoicesList from "@/features/dashboard/components/RecentInvoicesList";
+import { colors as palette } from '@/lib/colors';
 
 const Home: React.FC = () => {
   const { isRefreshing, handleRefresh } = useDashboard();
@@ -22,8 +23,8 @@ const Home: React.FC = () => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor="#1AA3FF"
-            colors={["#1AA3FF"]}
+            tintColor={palette.primary}
+            colors={[palette.primary]}
           />
         }
       >

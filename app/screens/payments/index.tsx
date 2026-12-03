@@ -1,4 +1,4 @@
-import PaymentList from '../../components/payments/PaymentList';
+import PaymentList from '@/features/payments/components/PaymentList';
 
 export default function Payments() {
     return <PaymentList />;

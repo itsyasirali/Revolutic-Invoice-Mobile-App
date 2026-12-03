@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import PaymentDetail from '../../components/payments/PaymentDetail';
+import PaymentDetail from '@/features/payments/components/PaymentDetail';
 
 export default function Detail() {
     return (

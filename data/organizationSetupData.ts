@@ -1,4 +1,3 @@
-// ─── Countries compact dataset ───────────────────────────────────────────────
 
 interface CountryEntry {
   name: string;
@@ -63,7 +62,6 @@ const COUNTRIES: CountryEntry[] = [
   { name: 'Other', currency: 'USD', currencyLabel: 'USD - US Dollar' },
 ];
 
-// ─── Static Lists ─────────────────────────────────────────────────────────────
 
 export const INDUSTRIES: string[] = [
   'Web Development',
@@ -117,7 +115,6 @@ export const GLOBAL_TIMEZONES: string[] = [
 
 export const TIMEZONES: string[] = GLOBAL_TIMEZONES;
 
-// ─── Country-specific States / Provinces ─────────────────────────────────────
 
 const COUNTRY_STATES: Record<string, string[]> = {
   Pakistan: ['Punjab', 'Sindh', 'Khyber Pakhtunkhwa', 'Balochistan', 'Islamabad Capital Territory', 'Gilgit-Baltistan', 'Azad Kashmir', 'Other'],
@@ -202,7 +199,6 @@ const COUNTRY_TIMEZONES: Record<string, string> = {
   Kenya: '(GMT +3:00) East Africa Time (Africa/Nairobi)',
 };
 
-// ─── Helper Functions ─────────────────────────────────────────────────────────
 
 export const getStatesForCountry = (countryName: string): string[] => {
   if (!countryName) return DEFAULT_STATES;

@@ -16,8 +16,8 @@
     "nativewind-env.d.ts"
   ],
   "exclude": [
-    "hooks/templates/useCloneTemplate.ts",
-    "hooks/templates/useTemplateActions.ts",
-    "hooks/templates/useTemplateForm.ts"
+    "features/templates/hooks/useCloneTemplate.ts",
+    "features/templates/hooks/useTemplateActions.ts",
+    "features/templates/hooks/useTemplateForm.ts"
   ]
 }

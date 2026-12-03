@@ -1,3 +1,3 @@
-import CustomerDetails from '../../components/customers/CustomerDetails';
+import CustomerDetails from '@/features/customers/components/CustomerDetails';
 
 export default CustomerDetails;
