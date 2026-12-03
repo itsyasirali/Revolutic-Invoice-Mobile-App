@@ -152,7 +152,7 @@ export const useInvoicePreview = () => {
                 await axios.post('/api/invoices', payload);
             }
 
-            router.push('/screens/Invoice/invoices');
+            router.push('/invoices');
 
         } catch (error: any) {
             console.error("Error saving draft:", error);
@@ -165,7 +165,7 @@ export const useInvoicePreview = () => {
     const handleSendEmail = () => {
         if (!displayInvoice) return;
         router.push({
-            pathname: '/screens/Invoice/email',
+            pathname: '/invoices/email',
             params: {
                 invoiceId: displayInvoice.id || 'preview',
                 invoiceData: JSON.stringify(displayInvoice),

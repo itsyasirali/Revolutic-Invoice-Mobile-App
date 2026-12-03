@@ -48,7 +48,7 @@ export const useOrganizationSetup = (): UseOrganizationSetupReturn => {
   // If user already has an active organization and didn't explicitly request to add a new one, go to Home
   useEffect(() => {
     if (hasOrganization && mode !== 'new') {
-      router.replace('/screens/home');
+      router.replace('/home');
     }
   }, [hasOrganization, mode, router]);
 
@@ -128,7 +128,7 @@ export const useOrganizationSetup = (): UseOrganizationSetupReturn => {
           : `${organizationName} setup complete!`
       );
 
-      router.replace('/screens/home');
+      router.replace('/home');
     } catch (err: any) {
       setError(
         err?.response?.data?.message || 'Failed to set up organization. Please try again.'
@@ -160,7 +160,7 @@ export const useOrganizationSetup = (): UseOrganizationSetupReturn => {
       if (router.canGoBack()) {
         router.back();
       } else {
-        router.replace('/screens/home');
+        router.replace('/home');
       }
     } else {
       // First-time setup — logout

@@ -136,8 +136,8 @@ export const usePaymentList = () => {
 
     const handlePaymentPress = (payment: Payment) => {
         router.push({
-            pathname: "/screens/payments/detail",
-            params: { payment: JSON.stringify(payment) }
+            pathname: "/payments/[id]",
+            params: { id: String(payment.id), payment: JSON.stringify(payment) }
         });
     };
 

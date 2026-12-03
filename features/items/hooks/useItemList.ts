@@ -83,8 +83,8 @@ export const useItemList = () => {
 
     const handleItemPress = (item: Item) => {
         router.push({
-            pathname: '/screens/Items/ItemDetails',
-            params: { item: JSON.stringify(item) },
+            pathname: '/items/[id]',
+            params: { id: String(item.id), item: JSON.stringify(item) },
         });
     };
 

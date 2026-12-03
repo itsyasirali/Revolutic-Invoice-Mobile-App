@@ -19,7 +19,7 @@ const Row: React.FC<{ label: string; value?: string | null; last?: boolean }> = 
 
 const OrganizationDetails: React.FC = () => {
   const router = useRouter();
-  const { org } = useLocalSearchParams();
+  const { id, org } = useLocalSearchParams();
   const { organization, organizations, isSwitching, switchOrganization } = useOrganization();
   const [expandMoreInfo, setExpandMoreInfo] = useState(true);
   const [showEditForm, setShowEditForm] = useState(false);
@@ -32,7 +32,12 @@ const OrganizationDetails: React.FC = () => {
     parsed = null;
   }
   // Prefer the freshest copy from context.
-  const data = (parsed && organizations.find((o) => o.id === parsed!.id)) || parsed;
+  const routeId = Array.isArray(id) ? id[0] : id;
+  const data =
+    (parsed && organizations.find((o) => o.id === parsed!.id)) ||
+    parsed ||
+    organizations.find((o) => String(o.id) === routeId) ||
+    null;
 
   if (!data) {
     return (
@@ -48,14 +53,14 @@ const OrganizationDetails: React.FC = () => {
     .filter(Boolean)
     .join(', ');
 
-  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/screens/organization' as any));
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/organization' as any));
 
   const handleOpenOrg = async () => {
     if (!isCurrent) {
       const ok = await switchOrganization(data.id);
       if (!ok) return;
     }
-    router.replace('/screens/home');
+    router.replace('/home');
   };
 
   return (

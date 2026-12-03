@@ -230,7 +230,7 @@ ${companyName}`;
             });
 
             Alert.alert('Success', 'Invoice saved and email sent successfully', [
-                { text: 'OK', onPress: () => router.push('/screens/Invoice/invoices') } // Go to list or detail
+                { text: 'OK', onPress: () => router.push('/invoices') } // Go to list or detail
             ]);
         } catch (error: any) {
             console.error(error);

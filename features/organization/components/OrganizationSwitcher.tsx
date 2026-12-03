@@ -28,7 +28,7 @@ const OrganizationSwitcher: React.FC = () => {
   // Opens the full Organizations screen (view details, edit, add).
   const handleManage = () => {
     setIsOpen(false);
-    router.push('/screens/organization' as any);
+    router.push('/organization' as any);
   };
 
   const orgName = organization?.name || 'Select Organization';

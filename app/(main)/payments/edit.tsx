@@ -24,7 +24,7 @@ const PaymentEditScreen = () => {
                 if (router.canGoBack()) {
                     router.back();
                 } else {
-                    router.replace("/screens/payments");
+                    router.replace("/payments");
                 }
             }
         } else {
@@ -32,7 +32,7 @@ const PaymentEditScreen = () => {
             if (router.canGoBack()) {
                 router.back();
             } else {
-                router.replace("/screens/payments");
+                router.replace("/payments");
             }
         }
     }, [paymentData, router]);
@@ -45,7 +45,7 @@ const PaymentEditScreen = () => {
                 {
                     text: "OK",
                     onPress: () => router.replace({
-                        pathname: "/screens/payments/preview",
+                        pathname: "/payments/preview",
                         params: {
                             id: updatedPayment.id,
                             paymentData: JSON.stringify(updatedPayment)
@@ -74,7 +74,7 @@ const PaymentEditScreen = () => {
                     if (router.canGoBack()) {
                         router.back();
                     } else {
-                        router.replace("/screens/payments");
+                        router.replace("/payments");
                     }
                 }}
             />

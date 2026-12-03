@@ -23,8 +23,8 @@ const CustomerInvoicesTab: React.FC<CustomerInvoicesTabProps> = ({
                     <Pressable
                         onPress={() => {
                             router.push({
-                                pathname: "/screens/Invoice/detail",
-                                params: { invoice: JSON.stringify(item) }
+                                pathname: "/invoices/[id]",
+                                params: { id: String(item.id), invoice: JSON.stringify(item) }
                             });
                         }}
                         className="p-4 mb-3 border-b border-slate-100 flex-row justify-between items-center"

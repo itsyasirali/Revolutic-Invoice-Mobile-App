@@ -134,7 +134,7 @@ ${companyName}`;
             });
 
             Alert.alert('Success', 'Payment receipt sent successfully', [
-                { text: 'OK', onPress: () => router.replace("/screens/payments") }
+                { text: 'OK', onPress: () => router.replace("/payments") }
             ]);
         } catch (error: any) {
             Alert.alert('Error', error.response?.data?.message || 'Failed to send email');

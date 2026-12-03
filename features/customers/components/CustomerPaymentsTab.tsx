@@ -26,8 +26,9 @@ const CustomerPaymentsTab: React.FC<CustomerPaymentsTabProps> = ({
                     <Pressable
                         onPress={() => {
                             router.push({
-                                pathname: "/screens/payments/detail",
+                                pathname: "/payments/[id]",
                                 params: {
+                                    id: String(item.id),
                                     payment: JSON.stringify({
                                         ...item,
                                         customerDisplayName: customerData.displayName || customerData.companyName

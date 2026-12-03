@@ -17,7 +17,7 @@ const ExpenseDetails = () => {
   const [showEdit, setShowEdit] = useState(false);
   const expense = payload?.expense;
 
-  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/screens/Expenses' as any));
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/expenses' as any));
 
   const { remove } = useDeleteRecord('/api/expenses', handleBack);
   const handleDelete = () => remove(expense.id);

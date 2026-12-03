@@ -24,7 +24,7 @@ const ProjectDetails = () => {
   const project = payload?.project;
   const tasks: any[] = payload?.tasks ?? [];
 
-  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/screens/Projects' as any));
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/projects' as any));
 
   const applyStatus = async (status: 'Completed' | 'Active') => {
     try {

@@ -118,8 +118,9 @@ export const useInvoiceList = () => {
         const invoice = item as any;
         const templateData = (invoice.raw?.templateId && typeof invoice.raw.templateId === 'object') ? invoice.raw.templateId : null;
         router.push({
-            pathname: "/screens/Invoice/detail",
+            pathname: "/invoices/[id]",
             params: {
+                id: String((invoice.raw || invoice).id),
                 invoiceData: JSON.stringify(invoice.raw || invoice),
                 template: templateData ? JSON.stringify(templateData) : undefined
             }

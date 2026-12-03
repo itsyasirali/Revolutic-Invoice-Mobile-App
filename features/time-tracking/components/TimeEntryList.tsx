@@ -57,7 +57,7 @@ const TimeEntryList = () => {
       keyOf={(t) => String(t.id)}
       renderItem={(t) => (
         <RecordCard
-          onPress={() => router.push({ pathname: '/screens/TimeTracking/details' as any, params: { id: String(t.id), record: JSON.stringify(t) } })}
+          onPress={() => router.push({ pathname: '/time-tracking/[id]' as any, params: { id: String(t.id), record: JSON.stringify(t) } })}
           initial={(t.project?.[0] || t.customer?.displayName?.[0] || 'T').toUpperCase()}
           title={t.project || t.description || t.entryNumber}
           subtitle={[t.entryNumber, formatDate(t.date), t.customer?.displayName].filter(Boolean).join(' • ')}

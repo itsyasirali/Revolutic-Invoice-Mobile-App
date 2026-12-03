@@ -23,17 +23,17 @@ const NotificationsScreen: React.FC = () => {
     }
   }, [loading, enabled, markAllRead]);
 
-  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/screens/home'));
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/home'));
 
   const open = (n: NotificationItem) => {
     if (n.kind === 'invoice') {
       const template = n.raw?.templateId && typeof n.raw.templateId === 'object' ? n.raw.templateId : undefined;
       router.push({
-        pathname: '/screens/Invoice/detail' as any,
+        pathname: '/invoices/[id]' as any,
         params: { invoiceData: JSON.stringify(n.raw), id: String(n.raw.id), template: template ? JSON.stringify(template) : undefined },
       });
     } else {
-      router.push({ pathname: '/screens/payments/detail' as any, params: { payment: JSON.stringify(n.raw) } });
+      router.push({ pathname: '/payments/[id]' as any, params: { id: String(n.raw.id), payment: JSON.stringify(n.raw) } });
     }
   };
 

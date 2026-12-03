@@ -5,18 +5,18 @@ import Sidebar from '@/components/layout/Sidebar';
 import { SidebarProvider } from '@/components/providers/SidebarContext';
 
 const TAB_LIST_PATHS = [
-  '/screens/customer/list',
-  '/screens/customer',
-  '/screens/Items/items',
-  '/screens/Items',
-  '/screens/Projects',
-  '/screens/Expenses',
-  '/screens/TimeTracking',
-  '/screens/Quotes',
-  '/screens/Reports',
-  '/screens/Invoice/invoices',
-  '/screens/Invoice',
-  '/screens/payments',
+  '/customers',
+  '/customers',
+  '/items',
+  '/items',
+  '/projects',
+  '/expenses',
+  '/time-tracking',
+  '/quotes',
+  '/reports',
+  '/invoices',
+  '/invoices',
+  '/payments',
 ];
 
 export default function ScreensLayout() {
@@ -26,13 +26,13 @@ export default function ScreensLayout() {
   useEffect(() => {
     const onBackPress = () => {
       // 1. If we are on Home/Dashboard, allow default Android back behavior (exit app)
-      if (pathname === '/screens/home') {
+      if (pathname === '/home') {
         return false;
       }
 
       // 2. If on any main tab list screen, return to Home/Dashboard
       if (TAB_LIST_PATHS.some((p) => pathname === p || pathname.startsWith(p + '?'))) {
-        router.replace('/screens/home');
+        router.replace('/home');
         return true;
       }
 
@@ -52,7 +52,7 @@ export default function ScreensLayout() {
       }
 
       // 5. Fallback: navigate to Home
-      router.replace('/screens/home');
+      router.replace('/home');
       return true;
     };
 
@@ -65,22 +65,7 @@ export default function ScreensLayout() {
   return (
     <SidebarProvider>
       <View style={{ flex: 1 }}>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="home" />
-          <Stack.Screen name="payments" />
-          <Stack.Screen name="Invoice" />
-          <Stack.Screen name="Items" />
-          <Stack.Screen name="customer" />
-          <Stack.Screen name="settings" />
-          <Stack.Screen name="organization" />
-          <Stack.Screen name="Projects" />
-          <Stack.Screen name="Expenses" />
-          <Stack.Screen name="TimeTracking" />
-          <Stack.Screen name="Quotes" />
-          <Stack.Screen name="Reports" />
-          <Stack.Screen name="Notifications" />
-          <Stack.Screen name="organization-setup" />
-        </Stack>
+        <Stack screenOptions={{ headerShown: false }} />
         {!hideSidebar && <Sidebar />}
       </View>
     </SidebarProvider>

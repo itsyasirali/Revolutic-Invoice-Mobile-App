@@ -51,7 +51,7 @@ const useOrganizationSwitcher = (): UseOrganizationSwitcherReturn => {
   const handleAddNewOrg = useCallback(() => {
     setIsOpen(false);
     router.push({
-      pathname: '/screens/organization-setup' as any,
+      pathname: '/organization-setup' as any,
       params: { mode: 'new' },
     });
   }, [router]);

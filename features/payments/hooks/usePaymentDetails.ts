@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from '@/lib/api';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Alert } from 'react-native';
 import * as Print from 'expo-print';
@@ -10,7 +11,7 @@ import { colors } from '@/lib/colors';
 import { confirmDelete } from '@/lib/confirmDelete';
 
 const usePaymentDetails = () => {
-    const { payment } = useLocalSearchParams();
+    const { id, payment } = useLocalSearchParams();
     const router = useRouter();
     const { deletePayment } = usePaymentDelete();
     const { templates } = useTemplatesList();
@@ -24,6 +25,17 @@ const usePaymentDetails = () => {
             return null;
         }
     });
+
+    // The route id is the source of truth: refresh (or load, on a deep link) from the API.
+    useEffect(() => {
+        const paymentId = Array.isArray(id) ? id[0] : id;
+        if (!paymentId) return;
+        axios.get(`/api/payments/${paymentId}`)
+            .then((res) => {
+                if (res.data?.payment) setPaymentData((prev: any) => ({ ...prev, ...res.data.payment }));
+            })
+            .catch((err) => console.error('Failed to load payment:', err));
+    }, [id]);
 
     // 2. UI State
     const [showEditForm, setShowEditForm] = useState(false);
@@ -92,7 +104,7 @@ const usePaymentDetails = () => {
         }
 
         router.push({
-            pathname: "/screens/payments/preview",
+            pathname: "/payments/preview",
             params: { paymentData: JSON.stringify(dataToPass) }
         });
     };
@@ -110,7 +122,7 @@ const usePaymentDetails = () => {
         }
 
         router.push({
-            pathname: "/screens/payments/email",
+            pathname: "/payments/email",
             params: {
                 paymentId: paymentData.id,
                 paymentData: JSON.stringify(dataToPass)

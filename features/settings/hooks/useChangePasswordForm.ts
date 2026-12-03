@@ -27,7 +27,7 @@ export const useChangePasswordForm = () => {
         if (router.canGoBack()) {
             router.back();
         } else {
-            router.replace('/screens/settings');
+            router.replace('/settings');
         }
     };
 
@@ -54,7 +54,7 @@ export const useChangePasswordForm = () => {
             if (router.canGoBack()) {
                 router.back();
             } else {
-                router.replace('/screens/settings');
+                router.replace('/settings');
             }
         } else {
             Alert.alert('Error', result.message || 'Failed to change password');

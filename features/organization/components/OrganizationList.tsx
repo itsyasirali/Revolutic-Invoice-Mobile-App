@@ -37,8 +37,8 @@ const OrganizationList = () => {
 
   const handleOpen = (org: OrganizationData) => {
     router.push({
-      pathname: '/screens/organization/details' as any,
-      params: { org: JSON.stringify(org) },
+      pathname: '/organization/[id]' as any,
+      params: { id: String(org.id), org: JSON.stringify(org) },
     });
   };
 
@@ -47,7 +47,7 @@ const OrganizationList = () => {
       <ListPageHeader
         title="Organizations"
         onAddPress={() => setShowAddForm(true)}
-        onBackPress={() => (router.canGoBack() ? router.back() : router.replace('/screens/settings' as any))}
+        onBackPress={() => (router.canGoBack() ? router.back() : router.replace('/settings' as any))}
       />
 
       {/* Search Bar */}

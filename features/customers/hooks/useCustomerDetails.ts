@@ -8,7 +8,7 @@ import { updateCustomerInCache } from '@/features/customers/hooks/useCustomerLis
 import { confirmDelete } from '@/lib/confirmDelete';
 
 const useCustomerDetails = () => {
-    const { customer } = useLocalSearchParams();
+    const { id, customer } = useLocalSearchParams();
     const router = useRouter();
 
     const [customerData, setCustomerData] = useState<Customer | null>(null);
@@ -29,6 +29,17 @@ const useCustomerDetails = () => {
             console.error('Error parsing customer data:', err);
         }
     }, [customer]);
+
+    // The route id is the source of truth: refresh (or load, on a deep link) from the API.
+    useEffect(() => {
+        const customerId = Array.isArray(id) ? id[0] : id;
+        if (!customerId) return;
+        axios.get(`/api/customers/${customerId}`)
+            .then((res) => {
+                if (res.data?.customer) setCustomerData((prev) => ({ ...prev, ...res.data.customer }) as Customer);
+            })
+            .catch((err) => console.error('Failed to load customer:', err));
+    }, [id]);
 
     const currency = customerData?.currency || 'PKR';
     const firstContact = customerData?.contacts?.[0];

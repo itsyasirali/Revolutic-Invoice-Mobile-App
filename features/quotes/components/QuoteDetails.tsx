@@ -23,7 +23,7 @@ const QuoteDetails = () => {
   const [savedName, setSavedName] = useState('');
   const quote = payload?.quote;
 
-  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/screens/Quotes' as any));
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/quotes' as any));
 
   const run = async (fn: () => Promise<void>, fallback: string) => {
     try {
@@ -40,7 +40,7 @@ const QuoteDetails = () => {
     }, `Could not mark quote ${label}`);
 
   const handleSend = () =>
-    router.push({ pathname: '/screens/Quotes/email' as any, params: { id: String(quote.id), record: JSON.stringify(quote) } });
+    router.push({ pathname: '/quotes/email' as any, params: { id: String(quote.id), record: JSON.stringify(quote) } });
 
   const handleDownload = () =>
     run(async () => {
@@ -54,7 +54,7 @@ const QuoteDetails = () => {
     }, 'Failed to download quote');
 
   const handlePreview = () =>
-    router.push({ pathname: '/screens/Quotes/preview' as any, params: { id: String(quote.id) } });
+    router.push({ pathname: '/quotes/preview' as any, params: { id: String(quote.id) } });
 
   const handleConvert = () =>
     Alert.alert('Convert', 'Create an invoice from this quote?', [
@@ -74,7 +74,7 @@ const QuoteDetails = () => {
     run(async () => {
       const res = await axios.post(`/api/quotes/${quote.id}/clone`);
       const clone = res.data?.quote;
-      if (clone?.id) router.replace({ pathname: '/screens/Quotes/details' as any, params: { id: String(clone.id) } });
+      if (clone?.id) router.replace({ pathname: '/quotes/[id]' as any, params: { id: String(clone.id) } });
     }, 'Failed to clone quote');
 
   const handleDelete = () =>

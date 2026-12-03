@@ -136,7 +136,7 @@ const Settings: React.FC = () => {
               color={colors.sky[500]}
               title="Organizations"
               subtitle={organization?.name ? `Current: ${organization.name}` : 'Switch, view or add organizations'}
-              onPress={() => router.push('/screens/organization' as any)}
+              onPress={() => router.push('/organization' as any)}
               last
             />
           </Section>

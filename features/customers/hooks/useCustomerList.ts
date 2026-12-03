@@ -87,8 +87,8 @@ const useCustomerList = () => {
 
     const handleCustomerPress = useCallback((customer: Customer) => {
         router.push({
-            pathname: '/screens/customer/customer-details',
-            params: { customer: JSON.stringify(customer) },
+            pathname: '/customers/[id]',
+            params: { id: String(customer.id), customer: JSON.stringify(customer) },
         });
     }, [router]);
 

@@ -269,7 +269,7 @@ export const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) 
         };
 
         router.push({
-            pathname: "/screens/Invoice/preview",
+            pathname: "/invoices/preview",
             params: {
                 invoiceData: JSON.stringify(previewInvoiceData),
                 template: templateId || undefined,

@@ -86,7 +86,7 @@ const useRecentInvoices = (overrides?: {
         : null;
 
     router.push({
-      pathname: "/screens/Invoice/detail",
+      pathname: "/invoices/[id]",
       params: {
         invoiceData: JSON.stringify(rawData),
         id: inv.id,
@@ -96,7 +96,7 @@ const useRecentInvoices = (overrides?: {
   };
 
   const handleViewAll = () => {
-    router.push("/screens/Invoice/invoices" as any);
+    router.push("/invoices" as any);
   };
 
   return {

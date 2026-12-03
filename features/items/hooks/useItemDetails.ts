@@ -5,11 +5,12 @@ import { Alert } from 'react-native';
 import { Item } from '@/features/items/types/items';
 import { useItemDelete } from '@/features/items/hooks/useItemDelete';
 import axios from '@/lib/api';
-import { updateItemInCache } from '@/features/items/hooks/useItemList';
+import { updateItemInCache, useItemList } from '@/features/items/hooks/useItemList';
 import { confirmDelete } from '@/lib/confirmDelete';
 
 export const useItemDetails = () => {
-    const { item } = useLocalSearchParams();
+    const { id, item } = useLocalSearchParams();
+    const { items } = useItemList();
     const router = useRouter();
     const { deleteItem } = useItemDelete();
 
@@ -29,6 +30,14 @@ export const useItemDetails = () => {
             console.error('Error parsing item data:', err);
         }
     }, [item]);
+
+    // Deep link without data: find the item by its route id in the list.
+    useEffect(() => {
+        if (item) return;
+        const itemId = Array.isArray(id) ? id[0] : id;
+        const found = items.find((i) => String(i.id) === itemId);
+        if (found) setItemData(found);
+    }, [id, item, items]);
 
     const handleStatusToggle = async () => {
         if (!itemData) return;

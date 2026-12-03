@@ -71,7 +71,7 @@ const QuotePreview = () => {
   };
 
   const handleSend = () =>
-    router.push({ pathname: '/screens/Quotes/email' as any, params: { id: String(quote.id), record: JSON.stringify(quote) } });
+    router.push({ pathname: '/quotes/email' as any, params: { id: String(quote.id), record: JSON.stringify(quote) } });
 
   if (loading) {
     return (

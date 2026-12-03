@@ -57,7 +57,7 @@ const ProjectList = () => {
         const rate = p.billingMethod === 'Fixed' ? p.fixedAmount : p.hourlyRate;
         return (
           <RecordCard
-            onPress={() => router.push({ pathname: '/screens/Projects/details' as any, params: { id: String(p.id), record: JSON.stringify(p) } })}
+            onPress={() => router.push({ pathname: '/projects/[id]' as any, params: { id: String(p.id), record: JSON.stringify(p) } })}
             initial={(p.name?.[0] || 'P').toUpperCase()}
             title={p.name}
             subtitle={[p.projectNumber, p.customer?.displayName || p.customer?.companyName].filter(Boolean).join(' • ')}

@@ -16,16 +16,16 @@ export const useSettingsScreen = () => {
         if (router.canGoBack()) {
             router.back();
         } else {
-            router.replace('/screens/home');
+            router.replace('/home');
         }
     };
 
     const handleGoProfile = () => {
-        router.push('/screens/settings/profile');
+        router.push('/settings/profile');
     };
 
     const handleGoPassword = () => {
-        router.push('/screens/settings/password');
+        router.push('/settings/password');
     };
 
     const handleLogout = () => {

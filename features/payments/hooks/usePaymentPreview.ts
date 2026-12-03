@@ -57,7 +57,7 @@ const usePaymentPreview = () => {
     const handleEdit = () => {
         if (!payment?.id || payment.id === 'preview') return;
         router.push({
-            pathname: "/screens/payments/edit",
+            pathname: "/payments/edit",
             params: { paymentData: JSON.stringify(payment) }
         });
     };
@@ -80,7 +80,7 @@ const usePaymentPreview = () => {
             const savedPayment = response.data.payment || response.data;
             setPayment(savedPayment);
             Alert.alert("Success", "Payment saved successfully", [
-                { text: "OK", onPress: () => router.replace("/screens/payments") }
+                { text: "OK", onPress: () => router.replace("/payments") }
             ]);
             if (onSuccess) onSuccess();
         } catch (error: any) {
@@ -97,7 +97,7 @@ const usePaymentPreview = () => {
 
         // Always pass complete payment data to avoid fetching by ID
         router.push({
-            pathname: "/screens/payments/email",
+            pathname: "/payments/email",
             params: {
                 paymentId: payment.id || 'preview',
                 paymentData: JSON.stringify(payment)

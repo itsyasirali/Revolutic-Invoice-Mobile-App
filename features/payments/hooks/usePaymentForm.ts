@@ -331,7 +331,7 @@ const usePaymentForm = (
         // eslint-disable-next-line @typescript-eslint/no-var-requires
         const { router } = require('expo-router');
         router.push({
-            pathname: "/screens/payments/preview",
+            pathname: "/payments/preview",
             params: { paymentData: JSON.stringify(previewData) }
         });
     };

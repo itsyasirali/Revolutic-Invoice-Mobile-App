@@ -13,7 +13,7 @@ const useInvoiceDetails = () => {
     const [downloadSuccess, setDownloadSuccess] = useState(false);
     const [downloadFileName, setDownloadFileName] = useState('');
 
-    const { invoice, invoiceData: invoiceDataParam, template } = useLocalSearchParams();
+    const { id, invoice, invoiceData: invoiceDataParam, template } = useLocalSearchParams();
     const router = useRouter();
     const { deleteInvoice } = useInvoiceDelete();
 
@@ -51,9 +51,19 @@ const useInvoiceDetails = () => {
                     // ignore malformed param
                 }
             }
+
+            // Deep link without data: load the invoice by its route id.
+            const invoiceId = Array.isArray(id) ? id[0] : id;
+            if (!invoiceId) return;
+            try {
+                const res = await axios.get(`/api/invoices/${invoiceId}`);
+                if (res.data?.invoice) setInvoiceData(res.data.invoice);
+            } catch (err) {
+                console.error('Failed to load invoice:', err);
+            }
         };
         loadData();
-    }, [invoice, invoiceDataParam]);
+    }, [id, invoice, invoiceDataParam]);
 
     const handleSaveSuccess = (updatedInvoice: any) => {
         setInvoiceData((prev: any) => ({ ...prev, ...updatedInvoice }));
@@ -151,7 +161,7 @@ const useInvoiceDetails = () => {
         if (!invoiceData) return;
         setShowMenu(false);
         router.push({
-            pathname: "/screens/Invoice/email",
+            pathname: "/invoices/email",
             params: {
                 invoiceId: invoiceData.id,
                 invoiceData: JSON.stringify(invoiceData),
@@ -167,7 +177,7 @@ const useInvoiceDetails = () => {
                 ? invoiceData.templateId
                 : undefined;
         router.push({
-            pathname: "/screens/Invoice/preview",
+            pathname: "/invoices/preview",
             params: {
                 invoiceId: invoiceData.id,
                 invoiceData: JSON.stringify(invoiceData),

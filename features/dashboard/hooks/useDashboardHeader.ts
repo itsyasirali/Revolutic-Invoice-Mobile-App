@@ -15,7 +15,7 @@ export const useDashboardHeader = (customUserName?: string) => {
     const greeting = 'Welcome,';
 
     const handleGoSettings = () => {
-        router.push('/screens/settings');
+        router.push('/settings');
     };
 
     return {

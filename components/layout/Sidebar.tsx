@@ -20,17 +20,17 @@ interface NavItem {
 }
 
 const MAIN: NavItem[] = [
-  { label: 'Home', icon: 'home-outline', path: '/screens/home' },
-  { label: 'Customers', icon: 'people-outline', path: '/screens/customer/list', matches: '/screens/customer' },
-  { label: 'Items', icon: 'cube-outline', path: '/screens/Items/items' },
-  { label: 'Quotes', icon: 'document-text-outline', path: '/screens/Quotes' },
-  { label: 'Invoices', icon: 'receipt-outline', path: '/screens/Invoice/invoices' },
-  { label: 'Payments', icon: 'card-outline', path: '/screens/payments' },
-  { label: 'Projects', icon: 'briefcase-outline', path: '/screens/Projects' },
-  { label: 'Expenses', icon: 'wallet-outline', path: '/screens/Expenses' },
-  { label: 'Time Tracking', icon: 'time-outline', path: '/screens/TimeTracking' },
-  { label: 'Reports', icon: 'bar-chart-outline', path: '/screens/Reports' },
-  { label: 'Settings', icon: 'settings-outline', path: '/screens/settings', matches: '/screens/settings' },
+  { label: 'Home', icon: 'home-outline', path: '/home' },
+  { label: 'Customers', icon: 'people-outline', path: '/customers', matches: '/customers' },
+  { label: 'Items', icon: 'cube-outline', path: '/items' },
+  { label: 'Quotes', icon: 'document-text-outline', path: '/quotes' },
+  { label: 'Invoices', icon: 'receipt-outline', path: '/invoices' },
+  { label: 'Payments', icon: 'card-outline', path: '/payments' },
+  { label: 'Projects', icon: 'briefcase-outline', path: '/projects' },
+  { label: 'Expenses', icon: 'wallet-outline', path: '/expenses' },
+  { label: 'Time Tracking', icon: 'time-outline', path: '/time-tracking' },
+  { label: 'Reports', icon: 'bar-chart-outline', path: '/reports' },
+  { label: 'Settings', icon: 'settings-outline', path: '/settings', matches: '/settings' },
 ];
 
 const Sidebar: React.FC = () => {
@@ -67,10 +67,10 @@ const Sidebar: React.FC = () => {
   }, [open, closeSidebar]);
 
   const isActive = (path: string) =>
-    path === '/screens/home'
+    path === '/home'
       ? pathname === path
-      : path === '/screens/settings'
-        ? pathname.startsWith('/screens/settings') || pathname.startsWith('/screens/organization')
+      : path === '/settings'
+        ? pathname.startsWith('/settings') || pathname.startsWith('/organization')
         : pathname === path || pathname.startsWith(path);
 
   const go = (path: string) => {

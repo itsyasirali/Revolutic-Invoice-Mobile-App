@@ -25,7 +25,7 @@ export const useProfileSettingsForm = () => {
         if (router.canGoBack()) {
             router.back();
         } else {
-            router.replace('/screens/settings');
+            router.replace('/settings');
         }
     };
 
@@ -41,7 +41,7 @@ export const useProfileSettingsForm = () => {
             if (router.canGoBack()) {
                 router.back();
             } else {
-                router.replace('/screens/settings');
+                router.replace('/settings');
             }
         } else {
             Alert.alert('Error', result.message || 'Failed to update profile');

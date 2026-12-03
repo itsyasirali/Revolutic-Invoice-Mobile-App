@@ -15,7 +15,7 @@ const TimeEntryDetails = () => {
   const [showEdit, setShowEdit] = useState(false);
   const entry = payload?.timeEntry;
 
-  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/screens/TimeTracking' as any));
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/time-tracking' as any));
 
   const { remove } = useDeleteRecord('/api/time-tracking', handleBack);
   const handleDelete = () => remove(entry.id);

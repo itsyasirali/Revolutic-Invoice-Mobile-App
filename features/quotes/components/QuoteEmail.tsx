@@ -91,7 +91,7 @@ const QuoteEmail = () => {
         attachPDF,
       });
       showToast('success', 'Quote sent');
-      router.replace({ pathname: '/screens/Quotes/details' as any, params: { id: String(quoteId) } });
+      router.replace({ pathname: '/quotes/[id]' as any, params: { id: String(quoteId) } });
     } catch (e: any) {
       Alert.alert('Error', e?.response?.data?.message || 'Failed to send quote');
     } finally {

@@ -53,9 +53,9 @@ function RootLayoutNav() {
       setIsReady(true);
 
       const inAuthGroup = segments[0] === 'auth';
-      const inScreensGroup = segments[0] === 'screens';
+      const inScreensGroup = (segments[0] as string) === '(main)';
       const isOrgSetup =
-        segments[0] === 'screens' && segments[1] === 'organization-setup';
+        (segments[0] as string) === '(main)' && (segments[1] as string) === 'organization-setup';
       const atOnboarding =
         segments[0] === undefined || (segments[0] as string) === 'index';
       const isExplicitlyAddingNewOrg = isOrgSetup && params?.mode === 'new';
@@ -73,13 +73,13 @@ function RootLayoutNav() {
         if (!activeOrg) {
           // Authenticated but no organization set up yet
           if (!isOrgSetup) {
-            router.replace('/screens/organization-setup' as any);
+            router.replace('/organization-setup' as any);
           }
         } else {
           // Authenticated and has organization
           // If on onboarding, auth, or org-setup without mode=new -> go to Dashboard
           if (!inScreensGroup || inAuthGroup || (isOrgSetup && !isExplicitlyAddingNewOrg)) {
-            router.replace('/screens/home');
+            router.replace('/home');
           }
         }
       }
@@ -100,11 +100,7 @@ function RootLayoutNav() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-      <Stack.Screen name="auth" />
-      <Stack.Screen name="screens" />
-    </Stack>
+    <Stack screenOptions={{ headerShown: false }} />
   );
 }
 
