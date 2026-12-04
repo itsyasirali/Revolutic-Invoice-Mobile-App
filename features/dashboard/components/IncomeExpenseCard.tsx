@@ -35,16 +35,16 @@ const IncomeExpenseCard: React.FC = () => {
         <View className="flex-1 pr-2">
           <Text className="text-slate-900 font-bold text-[16px]">Income vs Expenses</Text>
         </View>
-        <View className="flex-row items-center bg-slate-50 rounded-md p-0.5 border border-slate-200">
+        <View className="flex-row items-center bg-slate-100 rounded-full p-[3px] border border-slate-200">
           {PERIODS.map((p) => {
             const active = p.months === period;
             return (
               <Pressable
                 key={p.label}
                 onPress={() => setPeriod(p.months)}
-                className={`px-2.5 py-1 rounded-md ${active ? "bg-white" : ""}`}
+                className={`px-3 py-[5px] rounded-full ${active ? "bg-primary" : ""}`}
               >
-                <Text className={`text-[11px] font-semibold ${active ? "text-primary" : "text-muted"}`}>{p.label}</Text>
+                <Text className={`text-xs ${active ? "font-bold text-white" : "font-medium text-muted"}`}>{p.label}</Text>
               </Pressable>
             );
           })}

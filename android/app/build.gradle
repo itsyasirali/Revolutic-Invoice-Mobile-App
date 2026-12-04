@@ -88,6 +88,13 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace 'com.invoicesmarty'
+
+    // Windows limits file paths to 260 chars; build native C++ in a short folder
+    externalNativeBuild {
+        cmake {
+            buildStagingDirectory = file("C:/rnb/invoicesmarty")
+        }
+    }
     defaultConfig {
         applicationId 'com.invoicesmarty'
         minSdkVersion rootProject.ext.minSdkVersion

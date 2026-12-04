@@ -32,6 +32,8 @@ export interface DropdownOption {
   value: string | number;
   sublabel?: string;
   badge?: string;
+  /** Letter shown in a round avatar before the label */
+  initials?: string;
 }
 
 export interface SearchableDropdownProps {

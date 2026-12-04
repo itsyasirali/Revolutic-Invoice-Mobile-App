@@ -10,6 +10,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import CustomerForm from "@/features/customers/components/form/CustomerForm";
 import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useCustomerDetails from "@/features/customers/hooks/details/useCustomerDetails";
+import DetailTabs from "@/components/ui/DetailTabs";
 import CustomerInfoTab from "@/features/customers/components/details/CustomerInfoTab";
 import CustomerInvoicesTab from "@/features/customers/components/details/CustomerInvoicesTab";
 import CustomerPaymentsTab from "@/features/customers/components/details/CustomerPaymentsTab";
@@ -79,25 +80,15 @@ const CustomerDetails: React.FC = () => {
   );
 
   const renderTabs = () => (
-    <View className="flex-row gap-x-4 bg-white border-b border-slate-200">
-      {[
-        { key: "details", label: "details" },
-        { key: "invoices", label: "invoices" },
-        { key: "payments", label: "payments" },
-      ].map((tab) => (
-        <Pressable
-          key={tab.key}
-          onPress={() => setActiveTab(tab.key as any)}
-          className={`px-4 py-5 border-b-2 ${activeTab === tab.key ? "border-primary" : "border-transparent"}`}
-        >
-          <Text
-            className={`font-bold text-base uppercase ${activeTab === tab.key ? "text-primary" : "text-muted"}`}
-          >
-            {tab.label}
-          </Text>
-        </Pressable>
-      ))}
-    </View>
+    <DetailTabs
+      tabs={[
+        { key: "details", label: "Details" },
+        { key: "invoices", label: "Invoices" },
+        { key: "payments", label: "Payments" },
+      ]}
+      active={activeTab}
+      onChange={(k) => setActiveTab(k as any)}
+    />
   );
 
   return (

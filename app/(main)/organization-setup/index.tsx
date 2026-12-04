@@ -1,16 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
-  ScrollView,
   TextInput,
   TouchableOpacity,
-  KeyboardAvoidingView,
-  Platform,
   ActivityIndicator,
+  BackHandler,
+  Alert,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import useOrganizationSetup from '@/features/organization/hooks/form/useOrganizationSetup';
 import {
@@ -25,7 +25,7 @@ import type { LabelProps } from '@/features/organization/types/props';
 
 
 const FieldLabel: React.FC<LabelProps> = ({ text, required }) => (
-  <Text className="text-[12px] font-semibold text-slate-600 mb-1.5">
+  <Text className="text-[12px] font-semibold text-ink mb-1.5">
     {text}
     {required && <Text className="text-danger"> *</Text>}
   </Text>
@@ -53,6 +53,20 @@ const OrganizationSetupScreen = () => {
     handleBack,
   } = useOrganizationSetup();
 
+  // First-time setup has no screen behind it: hardware back asks to exit the app.
+  // The login token stays saved, so the next launch opens straight on this screen.
+  useEffect(() => {
+    if (isAddingNewOrg) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      Alert.alert('Exit app', 'Do you want to exit the app?', [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'OK', onPress: () => BackHandler.exitApp() },
+      ]);
+      return true;
+    });
+    return () => sub.remove();
+  }, [isAddingNewOrg]);
+
   const toOptions = (list: string[]) => list.map((v) => ({ label: v, value: v }));
   const industryOptions = toOptions(INDUSTRIES);
   const locationOptions = toOptions(LOCATIONS);
@@ -64,12 +78,21 @@ const OrganizationSetupScreen = () => {
     <View className="flex-1 bg-slate-100">
       {/* ── Header ── */}
       <View
-        className="bg-white border-b border-slate-100 px-5 flex-row items-center justify-between shadow-sm"
-        style={{ paddingTop: insets.top + 10, paddingBottom: 14 }}
+        className="px-4 pb-2 flex-row items-center"
+        style={{ paddingTop: insets.top + 12 }}
       >
         <View className="flex-row items-center gap-3">
+          {isAddingNewOrg && (
+            <TouchableOpacity
+              onPress={handleBack}
+              className="w-9 h-9 rounded-full items-center justify-center active:bg-slate-200 -ml-2"
+              hitSlop={8}
+            >
+              <Ionicons name="arrow-back" size={22} color={colors.ink} />
+            </TouchableOpacity>
+          )}
           {/* Logo badge */}
-          <View className="w-9 h-9 rounded-xl bg-primary items-center justify-center shadow-sm">
+          <View className="w-9 h-9 rounded-md bg-primary items-center justify-center">
             <Text className="text-white font-extrabold text-base">IS</Text>
           </View>
           <View>
@@ -80,33 +103,24 @@ const OrganizationSetupScreen = () => {
           </View>
         </View>
 
-        <TouchableOpacity
-          onPress={handleBack}
-          className="w-9 h-9 rounded-full bg-slate-100 items-center justify-center active:bg-slate-200"
-        >
-          <Ionicons name="close" size={18} color={colors.muted} />
-        </TouchableOpacity>
       </View>
 
       {/* ── Form Body ── */}
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      <KeyboardAwareScrollView
         className="flex-1"
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        bottomOffset={24}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
       >
-        <ScrollView
-          className="flex-1"
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
-        >
           <View className="px-5 pt-6 gap-5">
 
             {/* ── Greeting ── */}
             <View className="gap-1">
-              <Text className="text-[22px] font-bold text-slate-900 tracking-tight">
-                {isAddingNewOrg ? 'Create a New Organization' : 'Welcome aboard! 👋'}
+              <Text className="text-ink text-2xl font-bold tracking-tight">
+                {isAddingNewOrg ? 'Create a New Organization' : 'Welcome aboard!'}
               </Text>
-              <Text className="text-sm text-muted">
+              <Text className="text-icon text-xs font-normal">
                 {isAddingNewOrg
                   ? 'Set up a separate business profile, currency, and address for this workspace.'
                   : 'Enter your organization details to get started with InvoiceSmarty.'}
@@ -125,7 +139,7 @@ const OrganizationSetupScreen = () => {
             <View>
               <FieldLabel text="Organization Name" required />
               <TextInput
-                className="bg-white border border-slate-200 rounded-md px-4 py-3.5 text-ink text-sm font-medium"
+                className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
                 placeholder="e.g. My Business Ltd."
                 placeholderTextColor={colors.icon}
                 value={organizationName}
@@ -193,7 +207,7 @@ const OrganizationSetupScreen = () => {
                   <View>
                     <FieldLabel text="Street Address" />
                     <TextInput
-                      className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
+                      className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
                       placeholder="e.g. Office 402, Business Bay"
                       placeholderTextColor={colors.icon}
                       value={streetAddress}
@@ -204,7 +218,7 @@ const OrganizationSetupScreen = () => {
                     <View className="flex-1">
                       <FieldLabel text="City" />
                       <TextInput
-                        className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
+                        className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
                         placeholder="e.g. Lahore"
                         placeholderTextColor={colors.icon}
                         value={city}
@@ -214,7 +228,7 @@ const OrganizationSetupScreen = () => {
                     <View className="flex-1">
                       <FieldLabel text="Zip / Postal" />
                       <TextInput
-                        className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
+                        className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
                         placeholder="e.g. 54000"
                         placeholderTextColor={colors.icon}
                         value={zipCode}
@@ -257,7 +271,7 @@ const OrganizationSetupScreen = () => {
             {/* ── Note Section ── */}
             <View className="gap-2">
               <Text className="text-sm font-bold text-ink">Note:</Text>
-              <Text className="text-xs text-muted leading-relaxed">
+              <Text className="text-xs text-icon leading-relaxed">
                 • You can update these preferences from Settings anytime.{'\n'}
                 • Default preferences will be applied for:
               </Text>
@@ -265,7 +279,7 @@ const OrganizationSetupScreen = () => {
                 {['Email Templates', 'Template Customizations', 'Payment Modes'].map((tag) => (
                   <View key={tag} className="flex-row items-center gap-1">
                     <Ionicons name="star" size={12} color={colors.warning} />
-                    <Text className="text-xs font-medium text-slate-700">{tag}</Text>
+                    <Text className="text-xs font-medium text-ink">{tag}</Text>
                   </View>
                 ))}
               </View>
@@ -279,7 +293,7 @@ const OrganizationSetupScreen = () => {
               <TouchableOpacity
                 onPress={handleSubmit}
                 disabled={loading}
-                className="h-12 rounded-xl bg-primary items-center justify-center flex-row gap-2 shadow-sm active:bg-primary/90 disabled:opacity-60"
+                className="h-12 rounded-md bg-primary items-center justify-center flex-row gap-2 shadow-sm active:bg-primary/90 disabled:opacity-60"
               >
                 {loading ? (
                   <ActivityIndicator size="small" color="white" />
@@ -290,20 +304,10 @@ const OrganizationSetupScreen = () => {
                 )}
               </TouchableOpacity>
 
-              <TouchableOpacity
-                onPress={handleBack}
-                disabled={loading}
-                className="h-12 rounded-md bg-white border border-slate-200 items-center justify-center active:bg-slate-50 disabled:opacity-50"
-              >
-                <Text className="text-slate-700 text-sm font-semibold">
-                  {isAddingNewOrg ? 'Back to Dashboard' : 'Go Back'}
-                </Text>
-              </TouchableOpacity>
             </View>
 
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
 
     </View>
   );

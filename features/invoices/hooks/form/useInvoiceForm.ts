@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
+import toCustomerOption from '@/lib/utils/customerOption';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import axios from '@/lib/api';
@@ -39,11 +40,7 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
     const customerOptions = useMemo(() => {
         // Only Active customers can be picked (the already-selected one stays visible when editing).
         const isSelected = (c: any) => customer && String(c.id) === String(customer.id);
-        return customers.filter((c: any) => isActive(c.status) || isSelected(c)).map(c => ({
-            label: c.displayName || c.companyName || 'Unknown Customer',
-            value: c.id,
-            sublabel: [c.companyName, c.email].filter(Boolean).join(' • ') || undefined,
-        }));
+        return customers.filter((c: any) => isActive(c.status) || isSelected(c)).map(toCustomerOption);
     }, [customers, customer]);
 
     const itemDropdownOptions = useMemo(() => {

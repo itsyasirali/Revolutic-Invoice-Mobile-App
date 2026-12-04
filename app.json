@@ -6,9 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "splash": {
-      "image": "./assets/images/adaptive-icon.png",
+      "image": "./assets/images/logo-blue.png",
       "resizeMode": "contain",
-      "backgroundColor": "#1AA3FF"
+      "backgroundColor": "#FFFFFF"
     },
     "scheme": [
       "invoicesmarty"

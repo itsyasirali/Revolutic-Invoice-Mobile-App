@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toCustomerOption from '@/lib/utils/customerOption';
 import { Alert } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import axios from '@/lib/api'; // Use configured axios instance
@@ -336,11 +337,7 @@ const usePaymentForm = (
         });
     };
 
-    const customerOptions = activeCustomers.map((c: any) => ({
-        label: c.displayName || c.companyName || 'Unknown Customer',
-        value: c.id,
-        sublabel: [c.companyName, c.email].filter(Boolean).join(' • ') || undefined,
-    }));
+    const customerOptions = activeCustomers.map(toCustomerOption);
 
     const templateOptions = templates.map((t: any) => ({
         label: t.name || 'Unnamed Template',

@@ -41,6 +41,11 @@ const DropdownItemRow = React.memo(
           isSelected ? "bg-primary/5" : "bg-white"
         }`}
       >
+        {item.initials ? (
+          <View className="w-10 h-10 rounded-full bg-primary/10 items-center justify-center mr-3">
+            <Text className="text-base font-bold text-primary">{item.initials}</Text>
+          </View>
+        ) : null}
         <View className="flex-1 mr-3">
           <View className="flex-row items-center">
             <Text
@@ -257,16 +262,26 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
       >
         <View className="flex-row items-center flex-1 mr-2">
           {leftIcon && <View className="mr-3">{leftIcon}</View>}
-          <Text
-            className={`text-base flex-1 ${
-              selectedOption
-                ? "text-ink font-medium"
-                : "text-icon font-normal"
-            }`}
-            numberOfLines={1}
-          >
-            {selectedOption ? selectedOption.label : placeholder}
-          </Text>
+          {selectedOption?.initials ? (
+            <View className="w-8 h-8 rounded-full bg-primary/10 items-center justify-center mr-3">
+              <Text className="text-sm font-bold text-primary">{selectedOption.initials}</Text>
+            </View>
+          ) : null}
+          <View className="flex-1">
+            <Text
+              className={`text-base ${
+                selectedOption
+                  ? "text-ink font-medium"
+                  : "text-icon font-normal"
+              }`}
+              numberOfLines={1}
+            >
+              {selectedOption ? selectedOption.label : placeholder}
+            </Text>
+            {selectedOption?.initials && selectedOption.sublabel ? (
+              <Text className="text-xs text-icon" numberOfLines={1}>{selectedOption.sublabel}</Text>
+            ) : null}
+          </View>
         </View>
 
         <View className="flex-row items-center">

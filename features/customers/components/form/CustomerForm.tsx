@@ -204,48 +204,46 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
           </Text>
 
           <View className="mb-4">
-            <View className="flex-row mb-3">
-              <View className="flex-1 mr-2">
-                <InputField
-                  label=""
-                  value={contactFirstName}
-                  onChangeText={setContactFirstName}
-                  placeholder="First Name"
-                  containerStyle="mb-0"
-                />
-              </View>
-              <View className="flex-1 ml-2">
-                <InputField
-                  label=""
-                  value={contactLastName}
-                  onChangeText={setContactLastName}
-                  placeholder="Last Name"
-                  containerStyle="mb-0"
-                />
-              </View>
+            <View className="mb-3">
+              <InputField
+                label=""
+                value={contactFirstName}
+                onChangeText={setContactFirstName}
+                placeholder="First Name"
+                containerStyle="mb-0"
+              />
             </View>
 
-            <View className="flex-row mb-3">
-              <View className="flex-1 mr-2">
-                <InputField
-                  label=""
-                  value={contactEmail}
-                  onChangeText={setContactEmail}
-                  placeholder="Email"
-                  keyboardType="email-address"
-                  containerStyle="mb-0"
-                />
-              </View>
-              <View className="flex-1 ml-2">
-                <InputField
-                  label=""
-                  value={contactPhone}
-                  onChangeText={setContactPhone}
-                  placeholder="Phone"
-                  keyboardType="phone-pad"
-                  containerStyle="mb-0"
-                />
-              </View>
+            <View className="mb-3">
+              <InputField
+                label=""
+                value={contactLastName}
+                onChangeText={setContactLastName}
+                placeholder="Last Name"
+                containerStyle="mb-0"
+              />
+            </View>
+
+            <View className="mb-3">
+              <InputField
+                label=""
+                value={contactEmail}
+                onChangeText={setContactEmail}
+                placeholder="Email"
+                keyboardType="email-address"
+                containerStyle="mb-0"
+              />
+            </View>
+
+            <View className="mb-3">
+              <InputField
+                label=""
+                value={contactPhone}
+                onChangeText={setContactPhone}
+                placeholder="Phone"
+                keyboardType="phone-pad"
+                containerStyle="mb-0"
+              />
             </View>
 
             <StandardButton title="Add Contact" onPress={addContact} />

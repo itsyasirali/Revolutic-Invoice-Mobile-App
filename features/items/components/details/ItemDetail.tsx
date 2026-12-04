@@ -14,6 +14,7 @@ import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
+import DetailTabs from "@/components/ui/DetailTabs";
 import ItemTransactions from "@/features/items/components/details/ItemTransactions";
 import { ITEM_DETAIL_TABS } from "@/features/items/helpers/constants";
 import formatDate from "@/lib/utils/money/formatDate";
@@ -81,17 +82,11 @@ const ItemDetails: React.FC = () => {
       </View>
 
       {/* Tabs */}
-      <View className="flex-row bg-white border-b border-slate-200">
-        {ITEM_DETAIL_TABS.map((tab) => (
-          <Pressable
-            key={tab}
-            onPress={() => setActiveTab(tab)}
-            className={`flex-1 py-3 items-center border-b-2 ${activeTab === tab ? "border-primary" : "border-transparent"}`}
-          >
-            <Text className={`text-sm font-semibold ${activeTab === tab ? "text-primary" : "text-muted"}`}>{tab}</Text>
-          </Pressable>
-        ))}
-      </View>
+      <DetailTabs
+        tabs={ITEM_DETAIL_TABS.map((t) => ({ key: t, label: t }))}
+        active={activeTab}
+        onChange={(k) => setActiveTab(k as any)}
+      />
 
       {/* Details tab content */}
       <ScrollView

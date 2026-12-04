@@ -123,7 +123,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
               Organization Name <Text className="text-danger">*</Text>
             </Text>
             <TextInput
-              className="bg-white border border-slate-200 rounded-md px-4 py-3 text-ink text-sm font-medium"
+              className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
               placeholder="e.g. Acme Corp"
               placeholderTextColor={colors.icon}
               value={organizationName}
@@ -187,7 +187,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
                     Street Address
                   </Text>
                   <TextInput
-                    className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
+                    className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
                     placeholder="123 Main St, Suite 100"
                     placeholderTextColor={colors.icon}
                     value={streetAddress}
@@ -201,7 +201,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
                       City
                     </Text>
                     <TextInput
-                      className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
+                      className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
                       placeholder="City"
                       placeholderTextColor={colors.icon}
                       value={city}
@@ -213,7 +213,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
                       Postal / ZIP
                     </Text>
                     <TextInput
-                      className="bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-ink text-sm"
+                      className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
                       placeholder="ZIP Code"
                       placeholderTextColor={colors.icon}
                       value={zipCode}

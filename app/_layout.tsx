@@ -1,9 +1,9 @@
 import { Stack, router, useSegments, useGlobalSearchParams, SplashScreen } from 'expo-router';
 import { LogBox } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { useEffect, useState } from 'react';
 import '../global.css';
-import CustomSplashScreen from '@/components/layout/CustomSplashScreen';
 import useAuth from '@/features/auth/hooks/session/useAuth';
 import useIntroSeen from '@/hooks/common/ui/useIntroSeen';
 import OrganizationProvider from '@/components/providers/OrganizationContext/OrganizationProvider';
@@ -42,7 +42,10 @@ const RootLayoutNav = () => {
 
   const loading = authLoading || (user ? orgLoading : false) || !fontsLoaded || !introReady;
 
-  // The native splash is hidden by CustomSplashScreen once it has drawn, so the two overlap.
+  // Only the native splash is used: it stays up until the session, fonts and routing are ready.
+  useEffect(() => {
+    if (!loading && isReady) SplashScreen.hideAsync().catch(() => {});
+  }, [loading, isReady]);
 
   useEffect(() => {
     if (loading) return;
@@ -86,9 +89,9 @@ const RootLayoutNav = () => {
     performRouting();
   }, [user, organization, loading, segments, isReady, params?.mode, introSeen]);
 
-  // Show custom splash screen while checking authentication and loading fonts
+  // Native splash is still visible while loading, so render nothing yet
   if (loading || !isReady) {
-    return <CustomSplashScreen />;
+    return null;
   }
 
   return (
@@ -98,11 +101,13 @@ const RootLayoutNav = () => {
 
 const RootLayout = () => {
   return (
-    <SafeAreaProvider>
-      <OrganizationProvider>
-        <RootLayoutNav />
-      </OrganizationProvider>
-    </SafeAreaProvider>
+    <KeyboardProvider>
+      <SafeAreaProvider>
+        <OrganizationProvider>
+          <RootLayoutNav />
+        </OrganizationProvider>
+      </SafeAreaProvider>
+    </KeyboardProvider>
   );
 };
 
