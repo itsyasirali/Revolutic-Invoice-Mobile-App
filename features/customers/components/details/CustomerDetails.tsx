@@ -187,6 +187,16 @@ const CustomerDetails: React.FC = () => {
             <Pressable
               onPress={() => {
                 handleCloseMenu();
+                router.push({ pathname: '/customers/statement' as any, params: { id: String(customerData.id) } });
+              }}
+              className="px-4 py-3.5"
+            >
+              <Text className="text-base text-ink">Statement</Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => {
+                handleCloseMenu();
                 handleEmail(firstContact?.email);
               }}
               className="px-4 py-3.5"
