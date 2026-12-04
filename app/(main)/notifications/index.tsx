@@ -1,5 +1,7 @@
 import NotificationsScreen from '@/features/notifications/components/NotificationsScreen';
 
-export default function Screen() {
+const Screen = () => {
   return <NotificationsScreen />;
-}
+};
+
+export default Screen;

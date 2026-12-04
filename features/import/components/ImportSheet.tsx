@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import useImport from '@/features/import/hooks/useImport';
+import useImport from '@/features/import/hooks/useImport/useImport';
 import type { RowStatus } from '@/features/import/types/hooks';
 import StandardModal from '@/components/ui/StandardModal';
 import { colors } from '@/lib/colors';

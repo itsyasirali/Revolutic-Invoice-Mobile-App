@@ -1,5 +1,7 @@
-import OrganizationList from '@/features/organization/components/OrganizationList';
+import OrganizationList from '@/features/organization/components/list/OrganizationList';
 
-export default function OrganizationsScreen() {
+const OrganizationsScreen = () => {
   return <OrganizationList />;
-}
+};
+
+export default OrganizationsScreen;

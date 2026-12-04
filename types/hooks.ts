@@ -1,4 +1,4 @@
-import type { useListMenu } from '@/hooks/common/useListMenu';
+import type useListMenu from '@/hooks/common/ui/useListMenu';
 import type { SortField } from '@/types/lib';
 import type { ImportKind } from '@/features/import/types/hooks';
 

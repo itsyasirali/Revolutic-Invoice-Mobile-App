@@ -1,5 +1,7 @@
-import ExpenseDetails from '@/features/expenses/components/ExpenseDetails';
+import ExpenseDetails from '@/features/expenses/components/details/ExpenseDetails';
 
-export default function Screen() {
+const Screen = () => {
   return <ExpenseDetails />;
-}
+};
+
+export default Screen;

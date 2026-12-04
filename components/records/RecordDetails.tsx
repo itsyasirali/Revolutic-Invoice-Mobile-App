@@ -4,7 +4,7 @@ import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { colors } from '@/lib/colors';
-import type { RecordDetailsProps } from '@/types/components';
+import type { RecordDetailsProps } from '@/types/components/records';
 
 
 /** Same layout as the Item details: header, stats strip, profile card, More Information. */

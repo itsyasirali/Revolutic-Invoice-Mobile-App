@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useProfile } from '@/features/auth/hooks/useProfile';
+import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 
-export const useDashboardHeader = (customUserName?: string) => {
+const useDashboardHeader = (customUserName?: string) => {
     const router = useRouter();
     const insets = useSafeAreaInsets();
     const { user } = useProfile();
@@ -25,3 +25,5 @@ export const useDashboardHeader = (customUserName?: string) => {
         handleGoSettings,
     };
 };
+
+export default useDashboardHeader;

@@ -1,6 +1,6 @@
-import { useInvoiceList } from '@/features/invoices/hooks/useInvoiceList';
-import { usePaymentList } from '@/features/payments/hooks/usePaymentList';
-import { useDashboardCharts } from '@/features/dashboard/hooks/useDashboardCharts';
+import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
+import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePaymentList';
+import useDashboardCharts from '@/features/dashboard/hooks/useDashboardCharts/useDashboardCharts';
 
 const useDashboard = () => {
   const { refreshing: invoiceRefreshing, refreshInvoices } = useInvoiceList();

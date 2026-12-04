@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { Alert, DeviceEventEmitter } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import axios from '@/lib/api';
-import { getCachedUser, updateCachedUser } from '@/features/auth/hooks/useProfile';
-import { showToast } from '@/lib/toast';
+import getCachedUser from '@/features/auth/hooks/session/useProfile/getCachedUser';
+import updateCachedUser from '@/features/auth/hooks/session/useProfile/updateCachedUser';
+import showToast from '@/lib/utils/toast';
 
 const MAX_BYTES = 2 * 1024 * 1024; // same limit as the server
 
 /** Pick a photo from the phone and upload it as the profile picture. */
-export const useAvatarUpload = () => {
+const useAvatarUpload = () => {
   const [uploading, setUploading] = useState(false);
 
   const pickAndUpload = async () => {
@@ -43,3 +44,5 @@ export const useAvatarUpload = () => {
 
   return { uploading, pickAndUpload };
 };
+
+export default useAvatarUpload;

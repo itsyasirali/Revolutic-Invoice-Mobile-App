@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { useSidebar } from "@/components/providers/SidebarContext";
 import useNotifications from "@/features/notifications/hooks/useNotifications";
 import { useDashboardHeader } from "@/features/dashboard/hooks/useDashboardHeader";
-import OrganizationSwitcher from "@/features/organization/components/OrganizationSwitcher";
+import OrganizationSwitcher from "@/features/organization/components/list/OrganizationSwitcher";
 import { colors } from '@/lib/colors';
 import type { DashboardHeaderProps } from '@/features/dashboard/types/props';
 

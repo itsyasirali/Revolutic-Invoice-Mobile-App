@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
 import Otp from '@/features/auth/components/Otp';
 import type { FormProps } from '@/features/auth/types';
-import { ICON } from '@/features/auth/utils/constants';
+import { ICON } from '@/features/auth/helpers/constants';
 import { colors } from '@/lib/colors';
 
 const Signup = ({ form }: FormProps) => {

@@ -1,5 +1,7 @@
-import PaymentPreview from '@/features/payments/components/PaymentPreview';
+import PaymentPreview from '@/features/payments/components/preview/PaymentPreview';
 
-export default function PaymentPreviewScreen() {
+const PaymentPreviewScreen = () => {
     return <PaymentPreview />;
-}
+};
+
+export default PaymentPreviewScreen;

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, SafeAreaView } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import PaymentForm from '@/features/payments/components/PaymentForm';
+import PaymentForm from '@/features/payments/components/form/PaymentForm';
 import { colors } from '@/lib/colors';
 
 // We don't need usePayments hook here anymore because PaymentForm handles the API call internally.

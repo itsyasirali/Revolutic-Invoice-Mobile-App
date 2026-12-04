@@ -1,4 +1,4 @@
-import type { DropdownOption } from '@/types/components';
+import type { DropdownOption } from '@/types/components/ui';
 
 export interface TemplateOption extends DropdownOption {
   /** Main template color, shown as a small swatch. */

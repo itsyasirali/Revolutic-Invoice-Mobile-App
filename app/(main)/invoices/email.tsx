@@ -1,3 +1,3 @@
-import InvoiceEmailCompose from '@/features/invoices/components/InvoiceEmailCompose';
+import InvoiceEmailCompose from '@/features/invoices/components/email/InvoiceEmailCompose';
 
 export default InvoiceEmailCompose;

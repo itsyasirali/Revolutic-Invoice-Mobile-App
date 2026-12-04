@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, View, Pressable, Keyboard, Platform, StyleSheet } from 'react-native';
 import { colors } from '@/lib/colors';
-import type { StandardModalProps } from '@/types/components';
+import type { StandardModalProps } from '@/types/components/ui';
 
 
 const StandardModal: React.FC<StandardModalProps> = ({

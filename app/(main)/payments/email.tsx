@@ -1,5 +1,7 @@
-import PaymentEmailCompose from '@/features/payments/components/PaymentEmailCompose';
+import PaymentEmailCompose from '@/features/payments/components/email/PaymentEmailCompose';
 
-export default function PaymentEmailScreen() {
+const PaymentEmailScreen = () => {
     return <PaymentEmailCompose />;
-}
+};
+
+export default PaymentEmailScreen;

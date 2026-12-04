@@ -2,11 +2,11 @@ import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useSettingsScreen } from '@/features/settings/hooks/useSettingsScreen';
-import { useNotificationPrefs } from '@/features/settings/hooks/useNotificationPrefs';
-import { useOrganization } from '@/components/providers/OrganizationContext';
+import useSettingsScreen from '@/features/settings/hooks/useSettingsScreen';
+import useNotificationPrefs from '@/features/settings/hooks/useNotificationPrefs';
+import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import AppSwitch from '@/components/ui/AppSwitch';
-import Avatar from '@/components/ui/Avatar';
+import Avatar from '@/components/ui/Avatar/Avatar';
 import { colors } from '@/lib/colors';
 import type { IconName, RowProps } from '@/features/settings/types/props';
 

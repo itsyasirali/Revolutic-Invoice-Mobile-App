@@ -6,8 +6,6 @@ import type { InvoiceDisplayItem } from '@/features/dashboard/types/hooks';
 import { colors } from '@/lib/colors';
 import type { RecentInvoicesListProps } from '@/features/dashboard/types/props';
 
-export type { InvoiceDisplayItem };
-
 
 const RecentInvoicesList: React.FC<RecentInvoicesListProps> = (props) => {
   const { invoices, loading, handleInvoicePress } = useRecentInvoices(props);

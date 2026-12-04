@@ -1,5 +1,7 @@
-import ProjectList from '@/features/projects/components/ProjectList';
+import ProjectList from '@/features/projects/components/list/ProjectList';
 
-export default function Screen() {
+const Screen = () => {
   return <ProjectList />;
-}
+};
+
+export default Screen;

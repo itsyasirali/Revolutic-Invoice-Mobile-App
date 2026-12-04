@@ -5,7 +5,7 @@ import { useSidebar } from "@/components/providers/SidebarContext";
 import ListMenu from "@/components/ui/ListMenu";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
-import type { ListPageHeaderProps } from '@/types/components';
+import type { ListPageHeaderProps } from '@/types/components/records';
 
 
 const ListPageHeader: React.FC<ListPageHeaderProps> = ({

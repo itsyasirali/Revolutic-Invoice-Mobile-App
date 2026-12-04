@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useProfile } from '@/features/auth/hooks/useProfile';
+import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 import useProfileSettings from '@/features/settings/hooks/useProfileSettings';
 
-export const useProfileSettingsForm = () => {
+const useProfileSettingsForm = () => {
     const router = useRouter();
     const { user, loading, refetch } = useProfile();
     const { saving, updateProfile } = useProfileSettings();
@@ -61,3 +61,5 @@ export const useProfileSettingsForm = () => {
         handleSave,
     };
 };
+
+export default useProfileSettingsForm;

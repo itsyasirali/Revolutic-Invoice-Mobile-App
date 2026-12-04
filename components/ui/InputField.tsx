@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TextInput } from 'react-native';
 import { colors } from '@/lib/colors';
-import type { InputFieldProps } from '@/types/components';
+import type { InputFieldProps } from '@/types/components/ui';
 
 
 const InputField: React.FC<InputFieldProps> = ({

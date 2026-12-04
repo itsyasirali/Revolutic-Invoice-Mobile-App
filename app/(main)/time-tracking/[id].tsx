@@ -1,5 +1,7 @@
-import TimeEntryDetails from '@/features/time-tracking/components/TimeEntryDetails';
+import TimeEntryDetails from '@/features/time-tracking/components/details/TimeEntryDetails';
 
-export default function Screen() {
+const Screen = () => {
   return <TimeEntryDetails />;
-}
+};
+
+export default Screen;

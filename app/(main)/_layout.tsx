@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Stack, usePathname, useRouter } from 'expo-router';
 import { View, BackHandler } from 'react-native';
 import Sidebar from '@/components/layout/Sidebar';
-import { SidebarProvider } from '@/components/providers/SidebarContext';
+import SidebarProvider from '@/components/providers/SidebarContext/SidebarProvider';
 
 const TAB_LIST_PATHS = [
   '/customers',
@@ -19,7 +19,7 @@ const TAB_LIST_PATHS = [
   '/payments',
 ];
 
-export default function ScreensLayout() {
+const ScreensLayout = () => {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -70,4 +70,6 @@ export default function ScreensLayout() {
       </View>
     </SidebarProvider>
   );
-}
+};
+
+export default ScreensLayout;

@@ -1,5 +1,7 @@
-import OrganizationDetails from '@/features/organization/components/OrganizationDetails';
+import OrganizationDetails from '@/features/organization/components/details/OrganizationDetails';
 
-export default function OrganizationDetailsScreen() {
+const OrganizationDetailsScreen = () => {
   return <OrganizationDetails />;
-}
+};
+
+export default OrganizationDetailsScreen;

@@ -3,7 +3,7 @@ import { View, Text, Pressable } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
-import type { DetailPageHeaderProps } from '@/types/components';
+import type { DetailPageHeaderProps } from '@/types/components/records';
 
 
 const DetailPageHeader: React.FC<DetailPageHeaderProps> = ({

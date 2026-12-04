@@ -30,7 +30,7 @@ const load = () => {
 };
 
 /** Device-local notification preferences (enable / disable and per-type switches). */
-export const useNotificationPrefs = () => {
+const useNotificationPrefs = () => {
   const [state, setState] = useState<NotificationPrefs>(prefs);
   const [ready, setReady] = useState(loaded);
 
@@ -54,3 +54,4 @@ export const useNotificationPrefs = () => {
   return { prefs: state, ready, setPref };
 };
 
+export default useNotificationPrefs;

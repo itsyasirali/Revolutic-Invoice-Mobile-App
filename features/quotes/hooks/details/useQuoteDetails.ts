@@ -1,0 +1,86 @@
+import { useState } from 'react';
+import { Alert } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import useQuoteActions from '@/features/quotes/hooks/actions/useQuoteActions';
+import useRecord from '@/hooks/common/data/useRecord';
+import * as Print from 'expo-print';
+import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
+import buildQuotePrint from '@/features/quotes/helpers/quoteDocument/buildQuotePrint';
+import confirmDelete from '@/lib/utils/confirmDelete';
+
+const useQuoteDetails = () => {
+  const router = useRouter();
+  const { postQuoteAction, convertQuote, cloneQuote, deleteQuote } = useQuoteActions();
+  const { id, record } = useLocalSearchParams();
+  const { payload, loading, reload } = useRecord<any>('/api/quotes', id, record, 'quote');
+  const [showEdit, setShowEdit] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [savedName, setSavedName] = useState('');
+  const quote = payload?.quote;
+
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/quotes' as any));
+
+  const run = async (fn: () => Promise<void>, fallback: string) => {
+    try {
+      await fn();
+    } catch (e: any) {
+      Alert.alert('Error', e?.response?.data?.message || fallback);
+    }
+  };
+
+  const transition = (path: string, label: string) =>
+    run(async () => {
+      await postQuoteAction(quote.id, path);
+      await reload();
+    }, `Could not mark quote ${label}`);
+
+  const handleSend = () =>
+    router.push({ pathname: '/quotes/email' as any, params: { id: String(quote.id), record: JSON.stringify(quote) } });
+
+  const handleDownload = () =>
+    run(async () => {
+      const { uri } = await Print.printToFileAsync(await buildQuotePrint(quote));
+      const name = `Quote-${quote.quoteNumber}.pdf`;
+      if (await savePDFToDevice(uri, name)) {
+        setSavedName(name);
+        setSaved(true);
+      }
+    }, 'Failed to download quote');
+
+  const handlePreview = () =>
+    router.push({ pathname: '/quotes/preview' as any, params: { id: String(quote.id) } });
+
+  const handleConvert = () =>
+    Alert.alert('Convert', 'Create an invoice from this quote?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Convert',
+        onPress: () =>
+          run(async () => {
+            await convertQuote(quote.id);
+            await reload();
+            Alert.alert('Converted', 'An invoice was created from this quote.');
+          }, 'Failed to convert quote'),
+      },
+    ]);
+
+  const handleClone = () =>
+    run(async () => {
+      const res = await cloneQuote(quote.id);
+      const clone = res.data?.quote;
+      if (clone?.id) router.replace({ pathname: '/quotes/[id]' as any, params: { id: String(clone.id) } });
+    }, 'Failed to clone quote');
+
+  const handleDelete = () =>
+    confirmDelete({
+      onConfirm: () =>
+        run(async () => {
+          await deleteQuote(quote.id);
+          handleBack();
+        }, 'Delete failed'),
+    });
+
+  return { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleDelete };
+};
+
+export default useQuoteDetails;

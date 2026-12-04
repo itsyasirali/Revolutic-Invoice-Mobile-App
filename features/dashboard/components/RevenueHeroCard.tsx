@@ -14,8 +14,6 @@ import type { PeriodSummary, PeriodType } from '@/features/dashboard/types/hooks
 import { colors as palette } from '@/lib/colors';
 import type { RevenueHeroCardProps } from '@/features/dashboard/types/props';
 
-export type { PeriodSummary, PeriodType };
-
 
 const RevenueHeroCard: React.FC<RevenueHeroCardProps> = (props) => {
   const {

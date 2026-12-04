@@ -1,5 +1,7 @@
-import ProjectDetails from '@/features/projects/components/ProjectDetails';
+import ProjectDetails from '@/features/projects/components/details/ProjectDetails';
 
-export default function Screen() {
+const Screen = () => {
   return <ProjectDetails />;
-}
+};
+
+export default Screen;

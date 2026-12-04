@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, RefreshControl, Modal } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import axios from '@/lib/api';
-import { useSidebar } from '@/components/providers/SidebarContext';
+import useReports from '@/features/reports/hooks/useReports';
+import useSidebar from '@/components/providers/SidebarContext/useSidebar';
 import MonthChart from '@/features/reports/components/MonthChart';
 import { colors as palette } from '@/lib/colors';
 
@@ -126,31 +126,9 @@ const ReportsScreen: React.FC = () => {
   const { openSidebar } = useSidebar();
   const [range, setRange] = useState('this-year');
   const [tab, setTab] = useState('overview');
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
 
-  const load = useCallback(
-    async (isRefresh = false) => {
-      if (isRefresh) setRefreshing(true);
-      else setLoading(true);
-      try {
-        const res = await axios.get('/api/reports', { params: { range } });
-        setData(res.data?.data ?? null);
-      } catch (e) {
-        console.error('Failed to load reports', e);
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    [range]
-  );
-
-  useEffect(() => {
-    load(false);
-  }, [load]);
+  const { data, loading, refreshing, load } = useReports(range);
 
   const cur: string = data?.currency || '';
   const money = (n: number) => `${cur} ${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`.trim();

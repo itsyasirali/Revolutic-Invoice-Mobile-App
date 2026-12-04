@@ -4,9 +4,10 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
 import '../global.css';
 import CustomSplashScreen from '@/components/layout/CustomSplashScreen';
-import { useAuth } from '@/features/auth/hooks/useAuth';
-import { useIntroSeen } from '../hooks/common/useIntroSeen';
-import { OrganizationProvider, useOrganization } from '@/components/providers/OrganizationContext';
+import useAuth from '@/features/auth/hooks/session/useAuth';
+import useIntroSeen from '@/hooks/common/ui/useIntroSeen';
+import OrganizationProvider from '@/components/providers/OrganizationContext/OrganizationProvider';
+import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import {
   useFonts,
   Roboto_400Regular,
@@ -25,7 +26,7 @@ LogBox.ignoreLogs([
 // Keep native splash screen visible while loading resources
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-function RootLayoutNav() {
+const RootLayoutNav = () => {
   const { user, loading: authLoading } = useAuth();
   const { organization, loading: orgLoading } = useOrganization();
   const segments = useSegments();
@@ -102,9 +103,9 @@ function RootLayoutNav() {
   return (
     <Stack screenOptions={{ headerShown: false }} />
   );
-}
+};
 
-export default function RootLayout() {
+const RootLayout = () => {
   return (
     <SafeAreaProvider>
       <OrganizationProvider>
@@ -112,4 +113,6 @@ export default function RootLayout() {
       </OrganizationProvider>
     </SafeAreaProvider>
   );
-}
+};
+
+export default RootLayout;

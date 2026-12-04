@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useProfileSettings from '@/features/settings/hooks/useProfileSettings';
 
-export const useChangePasswordForm = () => {
+const useChangePasswordForm = () => {
     const router = useRouter();
     const { saving, changePassword } = useProfileSettings();
     const insets = useSafeAreaInsets();
@@ -78,3 +78,5 @@ export const useChangePasswordForm = () => {
         handleSave,
     };
 };
+
+export default useChangePasswordForm;

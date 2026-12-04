@@ -3,10 +3,10 @@ import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import useQuickActions from "@/features/dashboard/hooks/useQuickActions";
 import StandardModal from "@/components/ui/StandardModal";
-import CustomerForm from "@/features/customers/components/CustomerForm";
-import ItemForm from "@/features/items/components/ItemForm";
-import InvoiceForm from "@/features/invoices/components/InvoiceForm";
-import PaymentForm from "@/features/payments/components/PaymentForm";
+import CustomerForm from "@/features/customers/components/form/CustomerForm";
+import ItemForm from "@/features/items/components/form/ItemForm";
+import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
+import PaymentForm from "@/features/payments/components/form/PaymentForm";
 import { colors } from '@/lib/colors';
 import type { QuickActionsProps } from '@/features/dashboard/types/props';
 

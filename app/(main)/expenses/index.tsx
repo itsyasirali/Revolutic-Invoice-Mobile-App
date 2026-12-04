@@ -1,5 +1,7 @@
-import ExpenseList from '@/features/expenses/components/ExpenseList';
+import ExpenseList from '@/features/expenses/components/list/ExpenseList';
 
-export default function Screen() {
+const Screen = () => {
   return <ExpenseList />;
-}
+};
+
+export default Screen;

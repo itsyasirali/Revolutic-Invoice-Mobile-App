@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { FormProps } from '@/features/auth/types';
-import { BRAND } from '@/features/auth/utils/constants';
+import { BRAND } from '@/features/auth/helpers/constants';
 
 const ForgotSent = ({ form }: FormProps) => {
   const { email, busy, resendIn, handleForgotPassword, backToForm } = form;

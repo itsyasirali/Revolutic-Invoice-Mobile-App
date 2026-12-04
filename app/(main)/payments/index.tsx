@@ -1,5 +1,7 @@
-import PaymentList from '@/features/payments/components/PaymentList';
+import PaymentList from '@/features/payments/components/list/PaymentList';
 
-export default function Payments() {
+const Payments = () => {
     return <PaymentList />;
-}
+};
+
+export default Payments;

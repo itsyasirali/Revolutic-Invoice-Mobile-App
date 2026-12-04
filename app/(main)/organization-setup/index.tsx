@@ -12,7 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
-import { useOrganizationSetup } from '@/features/organization/hooks/useOrganizationSetup';
+import useOrganizationSetup from '@/features/organization/hooks/form/useOrganizationSetup';
 import {
   INDUSTRIES,
   LOCATIONS,
@@ -32,7 +32,7 @@ const FieldLabel: React.FC<LabelProps> = ({ text, required }) => (
 );
 
 
-export default function OrganizationSetupScreen() {
+const OrganizationSetupScreen = () => {
   const insets = useSafeAreaInsets();
 
   const {
@@ -307,4 +307,6 @@ export default function OrganizationSetupScreen() {
 
     </View>
   );
-}
+};
+
+export default OrganizationSetupScreen;

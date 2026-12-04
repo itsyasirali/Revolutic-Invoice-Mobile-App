@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useProfileSettingsForm } from '@/features/settings/hooks/useProfileSettingsForm';
+import useProfileSettingsForm from '@/features/settings/hooks/useProfileSettingsForm';
 import InputField from '@/components/ui/InputField';
 import StandardButton from '@/components/ui/StandardButton';
-import Avatar from '@/components/ui/Avatar';
-import { useAvatarUpload } from '@/features/settings/hooks/useAvatarUpload';
+import Avatar from '@/components/ui/Avatar/Avatar';
+import useAvatarUpload from '@/features/settings/hooks/useAvatarUpload';
 import { colors } from '@/lib/colors';
 
 const ProfileSettings: React.FC = () => {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useInvoiceList } from '@/features/invoices/hooks/useInvoiceList';
-import { usePaymentList } from '@/features/payments/hooks/usePaymentList';
+import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
+import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePaymentList';
 import type { QuickActionModalType, QuickActionsOptions } from '@/features/dashboard/types/hooks';
 
 

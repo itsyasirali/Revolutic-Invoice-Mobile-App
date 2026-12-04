@@ -2,9 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, Pressable, FlatList, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import useNotifications, { formatTimeAgo } from '@/features/notifications/hooks/useNotifications';
+import useNotifications from '@/features/notifications/hooks/useNotifications/useNotifications';
+import formatTimeAgo from '@/features/notifications/hooks/useNotifications/formatTimeAgo';
 import type { NotificationItem } from '@/features/notifications/types/hooks';
-import { useNotificationPrefs } from '@/features/settings/hooks/useNotificationPrefs';
+import useNotificationPrefs from '@/features/settings/hooks/useNotificationPrefs';
 import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { colors } from '@/lib/colors';
 

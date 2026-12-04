@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useProfile } from '@/features/auth/hooks/useProfile';
-import { useLogout } from '@/features/auth/hooks/useLogout';
+import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
+import useLogout from '@/features/auth/hooks/session/useLogout';
 
-export const useSettingsScreen = () => {
+const useSettingsScreen = () => {
     const router = useRouter();
     const { user, loading } = useProfile();
     const { logout, loading: loggingOut } = useLogout();
@@ -45,3 +45,5 @@ export const useSettingsScreen = () => {
         handleLogout,
     };
 };
+
+export default useSettingsScreen;

@@ -1,5 +1,7 @@
-import QuoteEmail from '@/features/quotes/components/QuoteEmail';
+import QuoteEmail from '@/features/quotes/components/email/QuoteEmail';
 
-export default function Screen() {
+const Screen = () => {
   return <QuoteEmail />;
-}
+};
+
+export default Screen;

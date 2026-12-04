@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useChangePasswordForm } from '@/features/settings/hooks/useChangePasswordForm';
+import useChangePasswordForm from '@/features/settings/hooks/useChangePasswordForm';
 import InputField from '@/components/ui/InputField';
 import StandardButton from '@/components/ui/StandardButton';
 import { colors } from '@/lib/colors';

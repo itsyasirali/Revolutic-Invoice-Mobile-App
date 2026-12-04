@@ -6,7 +6,7 @@ import { colors } from '@/lib/colors';
  * In-app splash, shown while the session and fonts load. It continues straight
  * from the native splash (same blue background and logo) so there is no flash.
  */
-export default function CustomSplashScreen() {
+const CustomSplashScreen = () => {
   const logo = useRef(new Animated.Value(0)).current;
   const text = useRef(new Animated.Value(0)).current;
 
@@ -48,4 +48,6 @@ export default function CustomSplashScreen() {
       </View>
     </View>
   );
-}
+};
+
+export default CustomSplashScreen;

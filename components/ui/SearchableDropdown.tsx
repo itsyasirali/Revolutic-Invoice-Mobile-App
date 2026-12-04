@@ -21,7 +21,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
-import type { DropdownOption, SearchableDropdownProps } from '@/types/components';
+import type { DropdownOption, SearchableDropdownProps } from '@/types/components/ui';
 
 
 const DropdownItemRow = React.memo(

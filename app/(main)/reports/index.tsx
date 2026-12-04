@@ -1,5 +1,7 @@
 import ReportsScreen from '@/features/reports/components/ReportsScreen';
 
-export default function Screen() {
+const Screen = () => {
   return <ReportsScreen />;
-}
+};
+
+export default Screen;

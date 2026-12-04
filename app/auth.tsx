@@ -1,7 +1,7 @@
 import React from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, View } from 'react-native';
-import { useAuthForm } from '@/features/auth/hooks/useAuthForm';
-import { BRAND } from '@/features/auth/utils/constants';
+import useAuthForm from '@/features/auth/hooks/forms/useAuthForm';
+import { BRAND } from '@/features/auth/helpers/constants';
 import Header from '@/features/auth/components/Header';
 import Login from '@/features/auth/components/Login';
 import Signup from '@/features/auth/components/Signup';

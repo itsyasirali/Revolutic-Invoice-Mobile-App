@@ -1,3 +1,3 @@
-import ItemDetails from "@/features/items/components/ItemDetail";
+import ItemDetails from "@/features/items/components/details/ItemDetail";
 
 export default ItemDetails

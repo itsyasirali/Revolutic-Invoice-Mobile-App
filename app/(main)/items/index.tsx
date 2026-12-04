@@ -1,5 +1,5 @@
 import React from 'react'
-import ItemList from '@/features/items/components/ItemList'
+import ItemList from '@/features/items/components/list/ItemList'
 
 const Items = () => {
   return <ItemList />

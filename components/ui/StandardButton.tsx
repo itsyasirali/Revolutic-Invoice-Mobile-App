@@ -1,7 +1,7 @@
 import React from "react";
 import { Text, Pressable, ActivityIndicator } from "react-native";
 import { colors } from '@/lib/colors';
-import type { StandardButtonProps } from '@/types/components';
+import type { StandardButtonProps } from '@/types/components/ui';
 
 
 const StandardButton: React.FC<StandardButtonProps> = ({

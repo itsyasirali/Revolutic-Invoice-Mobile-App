@@ -1,3 +1,3 @@
-import InvoiceDetail from "@/features/invoices/components/InvoiceDetail";
+import InvoiceDetail from "@/features/invoices/components/details/InvoiceDetail";
 
 export default InvoiceDetail;

@@ -1,5 +1,7 @@
-import QuoteList from '@/features/quotes/components/QuoteList';
+import QuoteList from '@/features/quotes/components/list/QuoteList';
 
-export default function Screen() {
+const Screen = () => {
   return <QuoteList />;
-}
+};
+
+export default Screen;

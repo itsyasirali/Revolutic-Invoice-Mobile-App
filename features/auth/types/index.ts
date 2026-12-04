@@ -1,4 +1,4 @@
-import type { useAuthForm } from '@/features/auth/hooks/useAuthForm';
+import type useAuthForm from '@/features/auth/hooks/forms/useAuthForm';
 
 export type Step = 'form' | 'otp' | 'forgot' | 'forgotSent';
 

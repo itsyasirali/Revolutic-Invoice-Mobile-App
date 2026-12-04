@@ -1,5 +1,7 @@
-import QuotePreview from '@/features/quotes/components/QuotePreview';
+import QuotePreview from '@/features/quotes/components/preview/QuotePreview';
 
-export default function Screen() {
+const Screen = () => {
   return <QuotePreview />;
-}
+};
+
+export default Screen;

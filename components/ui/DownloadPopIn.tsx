@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, Text, Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import type { DownloadPopInProps } from '@/types/components';
+import type { DownloadPopInProps } from '@/types/components/ui';
 
 
 const DownloadPopIn: React.FC<DownloadPopInProps> = ({ visible, fileName, onHide }) => {

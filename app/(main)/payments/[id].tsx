@@ -1,11 +1,13 @@
 import React from 'react';
 import { View } from 'react-native';
-import PaymentDetail from '@/features/payments/components/PaymentDetail';
+import PaymentDetail from '@/features/payments/components/details/PaymentDetail';
 
-export default function Detail() {
+const Detail = () => {
     return (
         <View style={{ flex: 1 }}>
             <PaymentDetail />
         </View>
     );
-}
+};
+
+export default Detail;

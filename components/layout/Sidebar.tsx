@@ -3,12 +3,12 @@ import { View, Text, Pressable, ScrollView, Animated, Dimensions, BackHandler, E
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useSidebar } from '@/components/providers/SidebarContext';
-import { useProfile } from '@/features/auth/hooks/useProfile';
-import Avatar from '@/components/ui/Avatar';
-import { useOrganization } from '@/components/providers/OrganizationContext';
+import useSidebar from '@/components/providers/SidebarContext/useSidebar';
+import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
+import Avatar from '@/components/ui/Avatar/Avatar';
+import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import { colors } from '@/lib/colors';
-import type { NavItem } from '@/types/components';
+import type { NavItem } from '@/types/components/layout';
 
 const WIDTH = Math.min(245, Dimensions.get('window').width * 0.66);
 

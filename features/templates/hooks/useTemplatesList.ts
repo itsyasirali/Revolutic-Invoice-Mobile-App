@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from '@/lib/api';
-import type { Template, TemplateListItem, UseTemplatesListReturn } from '@/features/templates/types/template';
+import type { Template, TemplateListItem } from '@/features/templates/types/template/template';
+import type { UseTemplatesListReturn } from '@/features/templates/types/template/hooks';
 
 const useTemplatesList = (): UseTemplatesListReturn => {
     const [templates, setTemplates] = useState<TemplateListItem[]>([]);

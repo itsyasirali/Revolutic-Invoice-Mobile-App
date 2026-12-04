@@ -1,0 +1,3 @@
+const NOTIFICATION_LIMIT = 30;
+
+export default NOTIFICATION_LIMIT;
