@@ -42,10 +42,7 @@ const RootLayoutNav = () => {
 
   const loading = authLoading || (user ? orgLoading : false) || !fontsLoaded || !introReady;
 
-  useEffect(() => {
-    // Hide native splash screen as soon as component mounts
-    SplashScreen.hideAsync().catch(() => {});
-  }, []);
+  // The native splash is hidden by CustomSplashScreen once it has drawn, so the two overlap.
 
   useEffect(() => {
     if (loading) return;
@@ -86,13 +83,7 @@ const RootLayoutNav = () => {
       }
     };
 
-    if (!isReady) {
-      // Small delay for smooth animated splash experience on first launch
-      const timer = setTimeout(performRouting, 800);
-      return () => clearTimeout(timer);
-    } else {
-      performRouting();
-    }
+    performRouting();
   }, [user, organization, loading, segments, isReady, params?.mode, introSeen]);
 
   // Show custom splash screen while checking authentication and loading fonts

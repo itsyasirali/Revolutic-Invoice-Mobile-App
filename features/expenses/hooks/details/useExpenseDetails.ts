@@ -1,3 +1,4 @@
+import IP from '@/lib/native/IP';
 import { useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import useRecord from '@/hooks/common/data/useRecord';

@@ -3,7 +3,7 @@ import { Animated, FlatList, Pressable, Text, View, useWindowDimensions, ViewTok
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useIntroSeen } from "@/hooks/common/ui/useIntroSeen";
+import useIntroSeen from "@/hooks/common/ui/useIntroSeen";
 import { colors } from '@/lib/colors';
 import type { Slide } from '@/types/app';
 

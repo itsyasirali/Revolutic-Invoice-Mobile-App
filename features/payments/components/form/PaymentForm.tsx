@@ -221,7 +221,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
 
           {/* 5. Template */}
           <View style={{ opacity: paymentData.customerId ? 1 : 0.3 }} className="bg-white p-4 rounded-md mb-4 shadow-sm">
-            <TemplatePicker label="Template" value={paymentData.templateId} options={templateOptions} onSelect={handleSelectTemplateOption} />
+            <TemplatePicker label="Template" value={paymentData.templateId ?? ""} options={templateOptions} onSelect={handleSelectTemplateOption} />
           </View>
 
 

@@ -6,7 +6,7 @@ import {
   ScrollView,
 } from "react-native";
 import { Item } from "@/features/items/types/items";
-import { useItemForm } from "@/features/items/hooks/form/useItemForm";
+import useItemForm from "@/features/items/hooks/form/useItemForm";
 import InputField from "@/components/ui/InputField";
 import { ITEM_TYPES } from '@/features/items/helpers/constants';
 import type { ItemFormProps } from '@/features/items/types/props';

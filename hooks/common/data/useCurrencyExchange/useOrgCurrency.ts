@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import { useOrganization } from "@/components/providers/OrganizationContext";
+import useOrganization from "@/components/providers/OrganizationContext/useOrganization";
 import getCurrencySymbol from './getCurrencySymbol';
 
 const useOrgCurrency = () => {

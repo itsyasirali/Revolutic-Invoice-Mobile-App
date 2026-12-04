@@ -3,7 +3,7 @@ import getInvoiceStatusStyle from '@/features/invoices/helpers/invoiceStatus/get
 import axios from '@/lib/api';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Alert, useWindowDimensions } from 'react-native';
-import { savePDFToDevice } from "@/lib/fileSystem";
+import savePDFToDevice from "@/lib/native/fileSystem/savePDFToDevice";
 import useInvoiceDelete from '@/features/invoices/hooks/actions/useInvoiceDelete';
 import * as Print from "expo-print";
 import { renderPrint, renderDocument } from '@/features/templates/helpers/render';

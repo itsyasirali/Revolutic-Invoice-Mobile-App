@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
-import { useSidebar } from "@/components/providers/SidebarContext";
+import useSidebar from "@/components/providers/SidebarContext/useSidebar";
 import ListMenu from "@/components/ui/ListMenu";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';

@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, Pressable, ActivityIndicator, SafeAreaView } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
-import { useInvoicePreview } from "@/features/invoices/hooks/preview/useInvoicePreview";
+import useInvoicePreview from "@/features/invoices/hooks/preview/useInvoicePreview";
 import DownloadPopIn from "@/components/ui/DownloadPopIn";
 import { colors } from '@/lib/colors';
 import DocumentPreview from '@/features/templates/components/DocumentPreview';

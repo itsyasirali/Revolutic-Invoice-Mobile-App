@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { View, Text, Pressable, ActivityIndicator } from "react-native";
-import { useDashboardCharts } from "@/features/dashboard/hooks/useDashboardCharts";
+import useDashboardCharts from "@/features/dashboard/hooks/useDashboardCharts/useDashboardCharts";
 import MonthChart from "@/features/reports/components/MonthChart";
 import { colors } from '@/lib/colors';
 

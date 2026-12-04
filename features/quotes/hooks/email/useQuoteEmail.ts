@@ -1,3 +1,4 @@
+import axios from '@/lib/api';
 import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';

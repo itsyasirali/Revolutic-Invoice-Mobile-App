@@ -8,7 +8,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { MaterialIcons, Ionicons } from "@expo/vector-icons";
-import { useItemDetails } from "@/features/items/hooks/details/useItemDetails";
+import useItemDetails from "@/features/items/hooks/details/useItemDetails";
 import ItemForm from "@/features/items/components/form/ItemForm";
 import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
 import ItemTransactions from "@/features/items/components/details/ItemTransactions";
 import { ITEM_DETAIL_TABS } from "@/features/items/helpers/constants";
-import { formatDate } from "@/lib/money";
+import formatDate from "@/lib/utils/money/formatDate";
 
 const ItemDetails: React.FC = () => {
   const insets = useSafeAreaInsets();

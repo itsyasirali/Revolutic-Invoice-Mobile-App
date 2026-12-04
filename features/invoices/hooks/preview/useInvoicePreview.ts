@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Alert } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Print from "expo-print";
-import { savePDFToDevice } from "@/lib/fileSystem";
+import savePDFToDevice from "@/lib/native/fileSystem/savePDFToDevice";
 import axios from "@/lib/api";
 import { renderPrint, renderDocument } from '@/features/templates/helpers/render';
 

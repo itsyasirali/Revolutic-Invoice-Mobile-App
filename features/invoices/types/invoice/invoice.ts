@@ -81,7 +81,6 @@ export interface EmailTemplate {
 }
 
 export interface UIInvoiceListItem {
-  id: string; // Internal or mapped ID
   id: string; // Database ID
   invoiceNumber: string;
   customerName: string;
