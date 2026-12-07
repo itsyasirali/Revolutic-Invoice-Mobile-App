@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import InputField from '@/components/ui/InputField';
 import StandardButton from '@/components/ui/StandardButton';
+import formatPhone from '@/features/organization/helpers/formatPhone';
 import useOrganizationContact from '@/features/organization/hooks/form/useOrganizationContact';
 
 const OrganizationContactForm = ({ onBack }: { onBack: () => void }) => {
@@ -27,9 +28,10 @@ const OrganizationContactForm = ({ onBack }: { onBack: () => void }) => {
         <Text className="text-ink text-sm mb-5">Your request has been sent. We will contact you soon.</Text>
       ) : (
         <View>
-          <InputField label="Name" value={form.name} onChangeText={form.setName} placeholder="Your name" />
-          <InputField label="Phone" value={form.phone} onChangeText={form.setPhone} placeholder="Optional" keyboardType="phone-pad" />
-          <InputField label="Message" value={form.message} onChangeText={form.setMessage} placeholder="Tell us what you need" multiline />
+          <InputField label="Name *" value={form.name} onChangeText={form.setName} placeholder="Enter your name" />
+          <InputField label="Phone Number *" value={form.phone} onChangeText={(text) => form.setPhone(formatPhone(text))} placeholder="Enter your phone number" keyboardType="phone-pad" />
+          <InputField label="Organizations Required *" value={form.organizationCount} onChangeText={(text) => form.setOrganizationCount(text.replace(/\D/g, '').slice(0, 3))} placeholder="Enter number of organizations" keyboardType="number-pad" />
+          <InputField label="Message *" value={form.message} onChangeText={form.setMessage} placeholder="Tell us why you need more organizations" multiline />
           <StandardButton onPress={form.handleSubmit} title="Send Request" loading={form.loading} className="mb-3" />
         </View>
       )}
