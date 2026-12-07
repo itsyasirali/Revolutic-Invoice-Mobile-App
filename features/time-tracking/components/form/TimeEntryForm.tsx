@@ -12,7 +12,7 @@ import type { TimeEntryFormProps } from '@/features/time-tracking/types/props';
 /** Manual time entry: pick the project, then the task, enter the hours and add. */
 
 const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, onSuccess }) => {
-  const { isEditing, projectOptions, projectId, taskId, setTaskId, taskOptions, tasksLoaded, hours, setHours, date, setDate, hourlyRate, setHourlyRate, billable, setBillable, description, setDescription, saving, error, pickProject, handleSave } = useTimeEntryForm({ entry, preset, onSuccess });
+  const { isEditing, projectOptions, projectId, taskId, setTaskId, taskOptions, tasksLoaded, hours, setHours, date, setDate, hourlyRate, setHourlyRate, fixedPrice, billable, setBillable, description, setDescription, saving, error, pickProject, handleSave } = useTimeEntryForm({ entry, preset, onSuccess });
 
   return (
     <FormShell title={isEditing ? 'Edit Time Entry' : 'Add Time Entry'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
@@ -46,7 +46,9 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, 
         leftIcon={<Ionicons name="time-outline" size={18} color={colors.primary} />}
       />
       <InputField label="Date *" value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" />
-      <InputField label="Hourly Rate" value={hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="Defaults to the project rate" keyboardType="numeric" />
+      {!fixedPrice && (
+        <InputField label="Hourly Rate" value={hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="Defaults to the project rate" keyboardType="numeric" />
+      )}
       <ToggleRow label="Billable" value={billable} onChange={setBillable} />
       <InputField
         label="Description"

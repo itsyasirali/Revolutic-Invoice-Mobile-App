@@ -44,7 +44,8 @@ const useTimeEntryForm = ({ entry, preset, onSuccess }: Pick<TimeEntryFormProps,
   const [tasksLoaded, setTasksLoaded] = useState(false);
   const [hours, setHours] = useState(formatHours(baseMinutes));
   const [date, setDate] = useState(String(entry?.date || preset?.date || today()).slice(0, 10));
-  const [hourlyRate, setHourlyRate] = useState(entry?.hourlyRate != null ? String(entry.hourlyRate) : '');
+  // null until typed: the rate then follows the selected project
+  const [typedRate, setHourlyRate] = useState<string | null>(entry?.hourlyRate != null ? String(entry.hourlyRate) : null);
   const [billable, setBillable] = useState<boolean>(entry ? !!entry.billable : true);
   const [description, setDescription] = useState(entry?.description || '');
   const [saving, setSaving] = useState(false);
@@ -67,9 +68,13 @@ const useTimeEntryForm = ({ entry, preset, onSuccess }: Pick<TimeEntryFormProps,
   const pickProject = (o: DropdownOption) => {
     setProjectId(o.value);
     setTaskId('');
-    const p = projects.find((x) => String(x.id) === String(o.value));
-    if (p?.hourlyRate) setHourlyRate(String(p.hourlyRate));
+    setHourlyRate(null);
   };
+
+  const selectedProject = projects.find((x) => String(x.id) === String(projectId));
+  const fixedPrice = selectedProject?.billingMethod === 'Fixed';
+  const projectRate = Number(selectedProject?.hourlyRate);
+  const hourlyRate = typedRate ?? (projectRate > 0 ? String(projectRate) : '');
 
   const handleSave = async () => {
     if (!projectId) return setError('Select a project');
@@ -111,7 +116,7 @@ const useTimeEntryForm = ({ entry, preset, onSuccess }: Pick<TimeEntryFormProps,
     }
   };
 
-  return { isEditing, projectOptions, projectId, taskId, setTaskId, taskOptions, tasksLoaded, hours, setHours, date, setDate, hourlyRate, setHourlyRate, billable, setBillable, description, setDescription, saving, error, pickProject, handleSave };
+  return { isEditing, projectOptions, projectId, taskId, setTaskId, taskOptions, tasksLoaded, hours, setHours, date, setDate, hourlyRate, setHourlyRate, fixedPrice, billable, setBillable, description, setDescription, saving, error, pickProject, handleSave };
 };
 
 export default useTimeEntryForm;
