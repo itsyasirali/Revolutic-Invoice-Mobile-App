@@ -1,7 +1,6 @@
 import React from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, View } from 'react-native';
 import useAuthForm from '@/features/auth/hooks/forms/useAuthForm';
-import { BRAND } from '@/features/auth/helpers/constants';
 import Header from '@/features/auth/components/Header';
 import Login from '@/features/auth/components/Login';
 import Signup from '@/features/auth/components/Signup';
@@ -14,7 +13,7 @@ const Auth = () => {
 
   return (
     <View className="flex-1 bg-primary">
-      <StatusBar barStyle="light-content" backgroundColor={BRAND} />
+      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1">
         <ScrollView
           showsVerticalScrollIndicator={false}

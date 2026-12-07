@@ -1,5 +1,5 @@
 import { Stack, router, useSegments, useGlobalSearchParams, SplashScreen } from 'expo-router';
-import { LogBox } from 'react-native';
+import { LogBox, StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { useEffect, useState } from 'react';
@@ -103,6 +103,8 @@ const RootLayout = () => {
   return (
     <KeyboardProvider>
       <SafeAreaProvider>
+        {/* Dark status bar icons for the light screens; a screen with a dark top overrides this while it is open */}
+        <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
         <OrganizationProvider>
           <RootLayoutNav />
         </OrganizationProvider>
