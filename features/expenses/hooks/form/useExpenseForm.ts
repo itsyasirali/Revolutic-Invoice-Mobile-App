@@ -34,7 +34,16 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
 
   const pickReceipt = async () => {
     const res = await DocumentPicker.getDocumentAsync({
-      type: ['image/*', 'application/pdf'],
+      type: [
+        'image/*',
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'text/csv',
+        'text/plain',
+      ],
       copyToCacheDirectory: true,
       multiple: false,
     });

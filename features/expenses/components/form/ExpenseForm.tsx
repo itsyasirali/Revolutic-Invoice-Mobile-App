@@ -1,3 +1,4 @@
+import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -30,8 +31,8 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess 
         onClear={() => setCategoryName('')}
         containerStyle="mb-5"
       />
-      <InputField label="Amount *" value={amount} onChangeText={setAmount} placeholder="0.00" keyboardType="numeric" />
-      <InputField label="Tax %" value={taxPercent} onChangeText={setTaxPercent} placeholder="0" keyboardType="numeric" />
+      <InputField label="Amount *" value={amount} onChangeText={(v) => setAmount(sanitizeAmount(v))} placeholder="0.00" keyboardType="decimal-pad" />
+      <InputField label="Tax %" value={taxPercent} onChangeText={(v) => setTaxPercent(sanitizeAmount(v))} placeholder="0" keyboardType="decimal-pad" />
       <SearchableDropdown
         label="Customer"
         value={customerId}
