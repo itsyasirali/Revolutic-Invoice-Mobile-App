@@ -28,7 +28,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
           <InputField label="Quote Date *" value={quoteDate} onChangeText={setQuoteDate} placeholder="YYYY-MM-DD" />
         </View>
         <View className="flex-1">
-          <InputField label="Expiry Date" value={expiryDate} onChangeText={setExpiryDate} placeholder="YYYY-MM-DD" />
+          <InputField label="Expiry Date *" value={expiryDate} onChangeText={setExpiryDate} placeholder="YYYY-MM-DD" />
         </View>
       </View>
       <InputField label="Reference Number" value={referenceNumber} onChangeText={setReferenceNumber} placeholder="Optional" />

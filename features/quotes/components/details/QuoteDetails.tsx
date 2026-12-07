@@ -72,7 +72,7 @@ const QuoteDetails = () => {
         { label: 'Subtotal', value: formatMoney(quote?.subTotal, quote?.currency) },
         { label: `Discount (${quote?.discountPercent ?? 0}%)`, value: formatMoney(quote?.discount, quote?.currency) },
         { label: `Tax (${quote?.taxPercent ?? 0}%)`, value: formatMoney(quote?.tax, quote?.currency) },
-        { label: 'Shipping', value: formatMoney(quote?.shipping, quote?.currency) },
+        ...(Number(quote?.shipping) > 0 ? [{ label: 'Shipping', value: formatMoney(quote?.shipping, quote?.currency) }] : []),
         { label: 'Total', value: formatMoney(quote?.total, quote?.currency) },
         { label: 'Terms', value: quote?.terms },
         { label: 'Invoice', value: quote?.convertedInvoice?.invoiceNumber },

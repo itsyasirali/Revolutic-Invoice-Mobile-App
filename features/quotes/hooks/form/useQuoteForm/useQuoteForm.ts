@@ -65,6 +65,7 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
 
   const handleSave = async () => {
     if (!customerId) return setError('Select a customer');
+    if (!expiryDate) return setError('Expiry date is required');
     const valid = lines.filter((l) => l.name.trim() && num(l.quantity) > 0);
     if (valid.length === 0) return setError('Add at least one item');
     setSaving(true);
@@ -73,7 +74,7 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
       const body = {
         customerId: Number(customerId),
         quoteDate,
-        expiryDate: expiryDate || null,
+        expiryDate,
         currency: currency || undefined,
         referenceNumber,
         items: valid.map((l) => ({
