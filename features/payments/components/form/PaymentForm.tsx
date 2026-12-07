@@ -1,3 +1,4 @@
+import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
@@ -87,7 +88,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
             <InputField
               label="Amount Received *"
               value={paymentData.amount?.toString() || ''}
-              onChangeText={(t) => handleInputChange('amount', t)}
+              onChangeText={(t) => handleInputChange('amount', sanitizeAmount(t))}
               placeholder="0.00"
               keyboardType="numeric"
               containerStyle="mb-3"
@@ -114,7 +115,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
                 <InputField
                   label="Bank Charges"
                   value={paymentData.bankCharges?.toString() || ''}
-                  onChangeText={(t) => handleInputChange('bankCharges', t)}
+                  onChangeText={(t) => handleInputChange('bankCharges', sanitizeAmount(t))}
                   placeholder="0.00"
                   keyboardType="numeric"
                 />
@@ -179,7 +180,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
                   <View className="flex-row items-center pt-2">
                     <InputField
                       value={appliedAmounts[invoice.id]?.toString() || ''}
-                      onChangeText={(t) => handleAppliedAmountChange(invoice.id, t)}
+                      onChangeText={(t) => handleAppliedAmountChange(invoice.id, sanitizeAmount(t))}
                       placeholder="0.00"
                       keyboardType="numeric"
                       containerStyle="flex-1 mb-0"

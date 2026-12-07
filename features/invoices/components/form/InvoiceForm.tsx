@@ -1,3 +1,4 @@
+import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -158,7 +159,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
                   <InputField
                     label=""
                     value={String(item.quantity)}
-                    onChangeText={(val) => handleItemChange(item.id, 'quantity', val)}
+                    onChangeText={(val) => handleItemChange(item.id, 'quantity', sanitizeAmount(val))}
                     placeholder="0"
                     keyboardType="numeric"
                     containerStyle="mb-0"
@@ -222,7 +223,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
               <InputField
                 label=""
                 value={discountPercent}
-                onChangeText={setDiscountPercent}
+                onChangeText={(v) => setDiscountPercent(sanitizeAmount(v))}
                 keyboardType="numeric"
                 placeholder="0"
                 containerStyle="mb-0"
@@ -236,7 +237,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
               <InputField
                 label=""
                 value={taxPercent}
-                onChangeText={setTaxPercent}
+                onChangeText={(v) => setTaxPercent(sanitizeAmount(v))}
                 keyboardType="numeric"
                 placeholder="0"
                 containerStyle="mb-0"
@@ -251,7 +252,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
                 <InputField
                   label=""
                   value={shipping}
-                  onChangeText={setShipping}
+                  onChangeText={(v) => setShipping(sanitizeAmount(v))}
                   keyboardType="numeric"
                   placeholder="0.00"
                   containerStyle="mb-0"
