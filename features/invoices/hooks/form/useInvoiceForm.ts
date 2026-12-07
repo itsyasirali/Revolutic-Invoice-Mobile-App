@@ -185,8 +185,8 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
         const discount = parseFloat(discountPercent) || 0;
         const discountAmount = (subtotal * discount) / 100;
         const taxAmount = ((subtotal - discountAmount) * (parseFloat(taxPercent) || 0)) / 100;
-        return Math.max(0, subtotal - discountAmount + taxAmount + shippingAmount + (Number(initialData?.adjustment) || 0));
-    }, [calculateSubTotal, discountPercent, taxPercent, shippingAmount, initialData]);
+        return Math.max(0, subtotal - discountAmount + taxAmount + shippingAmount);
+    }, [calculateSubTotal, discountPercent, taxPercent, shippingAmount]);
 
     const preparePayload = () => {
         if (!customer) {

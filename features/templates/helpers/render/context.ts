@@ -88,7 +88,6 @@ const buildContext = (doc: RenderDoc, template?: RenderTemplate | null): RenderC
     shipping: num(doc.shipping),
     discountPercent: num(doc.discountPercent),
     taxPercent: num(doc.taxPercent),
-    adjustment: num(doc.adjustment),
     total,
     writeOff,
     balanceDue: total + previousRemaining - writeOff,

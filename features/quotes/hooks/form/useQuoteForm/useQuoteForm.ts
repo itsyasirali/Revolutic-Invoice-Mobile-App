@@ -32,7 +32,6 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
   const [discountPercent, setDiscountPercent] = useState(quote?.discountPercent ? String(quote.discountPercent) : '');
   const [taxPercent, setTaxPercent] = useState(quote?.taxPercent ? String(quote.taxPercent) : '');
   const [shipping, setShipping] = useState(quote?.shipping && Number(quote.shipping) ? String(quote.shipping) : '');
-  const [adjustment, setAdjustment] = useState(quote?.adjustment && Number(quote.adjustment) ? String(quote.adjustment) : '');
   const [notes, setNotes] = useState(quote?.notes || '');
   const [terms, setTerms] = useState(quote?.terms || '');
   const [saving, setSaving] = useState(false);
@@ -51,8 +50,8 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
     const sub = lines.reduce((sum, l) => sum + num(l.quantity) * num(l.rate), 0);
     const disc = (sub * Math.min(100, Math.max(0, num(discountPercent)))) / 100;
     const tax = ((sub - disc) * Math.min(100, Math.max(0, num(taxPercent)))) / 100;
-    return { sub, disc, tax, total: sub - disc + tax + (showShipping ? num(shipping) : 0) + num(adjustment) };
-  }, [lines, discountPercent, taxPercent, shipping, showShipping, adjustment]);
+    return { sub, disc, tax, total: sub - disc + tax + (showShipping ? num(shipping) : 0) };
+  }, [lines, discountPercent, taxPercent, shipping, showShipping]);
 
   const setLine = (i: number, patch: Partial<Line>) =>
     setLines((prev) => prev.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
@@ -86,7 +85,6 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
         discountPercent: num(discountPercent),
         taxPercent: num(taxPercent),
         shipping: showShipping ? num(shipping) : 0,
-        adjustment: num(adjustment),
         notes,
         terms,
       };
@@ -100,7 +98,7 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
     }
   };
 
-  return { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, taxPercent, setTaxPercent, shipping, setShipping, adjustment, setAdjustment, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave };
+  return { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, taxPercent, setTaxPercent, shipping, setShipping, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave };
 };
 
 export default useQuoteForm;

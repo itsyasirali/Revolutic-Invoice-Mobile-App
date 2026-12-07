@@ -60,7 +60,6 @@ export interface Invoice {
   // discountPercent removed as per DB schema, but now re-added
   discountPercent?: number;
   taxPercent?: number;
-  adjustment?: number;
   received?: number;
   remaining?: number;
   previousRemaining?: number;

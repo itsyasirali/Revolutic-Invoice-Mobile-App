@@ -27,7 +27,6 @@ const quoteToInvoiceDocument = (quote: any) => {
     discountPercent: quote?.discountPercent,
     taxPercent: quote?.taxPercent,
     shipping: num(quote?.shipping),
-    adjustment: num(quote?.adjustment),
     total: num(quote?.total),
     received: 0,
     remaining: num(quote?.total),

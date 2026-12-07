@@ -11,7 +11,7 @@ import useQuoteForm from '@/features/quotes/hooks/form/useQuoteForm/useQuoteForm
 import emptyLine from '@/features/quotes/hooks/form/useQuoteForm/emptyLine';
 
 const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => {
-  const { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, taxPercent, setTaxPercent, shipping, setShipping, adjustment, setAdjustment, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave } = useQuoteForm({ quote, onSuccess });
+  const { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, taxPercent, setTaxPercent, shipping, setShipping, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave } = useQuoteForm({ quote, onSuccess });
 
   return (
     <FormShell title={isEditing ? 'Edit Quote' : 'Add Quote'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
@@ -78,9 +78,6 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
         </View>
         <View className="flex-1">
           {showShipping && <InputField label="Shipping" value={shipping} onChangeText={setShipping} keyboardType="numeric" placeholder="0.00" />}
-        </View>
-        <View className="flex-1">
-          <InputField label="Adjustment" value={adjustment} onChangeText={setAdjustment} keyboardType="numeric" placeholder="0.00" />
         </View>
       </View>
 
