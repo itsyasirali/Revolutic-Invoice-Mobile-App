@@ -5,7 +5,8 @@ export type ImportKind =
   | 'expenses'
   | 'quotes'
   | 'invoices'
-  | 'payments';
+  | 'payments'
+  | 'timesheets';
 
 export type RowStatus = 'new' | 'exists' | 'error';
 

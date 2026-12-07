@@ -5,7 +5,7 @@ import formatDate from '@/lib/utils/money/formatDate';
 import type { ListMenusRow } from '@/types/hooks';
 import { time, customerLabel } from './shared';
 
-/* time entries (the web has no time import) */
+/* time entries */
 const timeSort: SortField<ListMenusRow>[] = [
   { label: 'Date', value: 'date', get: (t) => time(t.date) },
   { label: 'Entry Number', value: 'number', get: (t) => t.entryNumber },
@@ -32,6 +32,6 @@ const timeExport: ExportColumn<ListMenusRow>[] = [
 ];
 
 const useTimeEntryListMenu = (rows: ListMenusRow[], onRefresh: () => unknown) =>
-  useListMenu({ rows, sortFields: timeSort, exportColumns: timeExport, filename: 'time-entries', onRefresh });
+  useListMenu({ rows, sortFields: timeSort, exportColumns: timeExport, filename: 'time-entries', importKind: 'timesheets', importLabel: 'Import Timesheet', onRefresh });
 
 export default useTimeEntryListMenu;

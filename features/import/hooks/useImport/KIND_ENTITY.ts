@@ -9,6 +9,7 @@ const KIND_ENTITY: Record<ImportKind, string> = {
   quotes: 'quotes',
   invoices: 'invoices',
   payments: 'payments',
+  timesheets: 'timesheets',
 };
 
 export default KIND_ENTITY;
