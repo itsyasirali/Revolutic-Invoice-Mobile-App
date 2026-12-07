@@ -6,7 +6,7 @@ import type { ListMenusRow } from '@/types/hooks';
 import { time, customerLabel } from './shared';
 
 /* payments */
-const paymentName = (p: ListMenusRow) => p.customerDisplayName || customerLabel(p.customer);
+const paymentName = (p: ListMenusRow) => p.customerName || customerLabel(p.customer);
 
 const paymentSort: SortField<ListMenusRow>[] = [
   { label: 'Date', value: 'date', get: (p) => time(p.paymentDate) },

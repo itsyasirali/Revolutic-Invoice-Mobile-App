@@ -10,7 +10,7 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
 
     const [customerType, setCustomerType] = useState<CustomerType>('Business');
     const [companyName, setCompanyName] = useState('');
-    const [displayName, setDisplayName] = useState('');
+    const [customerName, setCustomerName] = useState('');
     const [currency, setCurrency] = useState('USD');
     const [address, setAddress] = useState('');
     const [remarks, setRemarks] = useState('');
@@ -33,7 +33,7 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
         if (customer) {
             setCustomerType(customer.customerType);
             setCompanyName(customer.companyName || '');
-            setDisplayName(customer.displayName || '');
+            setCustomerName(customer.customerName || '');
             setCurrency(customer.currency || 'USD');
             setAddress(customer.address || '');
             setRemarks(customer.remarks || '');
@@ -87,14 +87,14 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
     // Submit Logic
     const handleSubmit = async () => {
         if (!customerType) return Alert.alert('Error', 'Please select customer type');
-        if (!displayName || displayName.trim().length === 0) return Alert.alert('Error', 'Display name is required');
+        if (!customerName || customerName.trim().length === 0) return Alert.alert('Error', 'Customer name is required');
         if (customerType === 'Business' && !companyName) return Alert.alert('Error', 'Company name is required for business customers');
 
 
         const payload: Partial<Customer> = {
             customerType,
             companyName: customerType === 'Business' ? companyName : undefined,
-            displayName,
+            customerName,
             currency,
             address,
             remarks,
@@ -133,7 +133,7 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
         isEditing,
         customerType,
         companyName,
-        displayName,
+        customerName,
         currency,
         address,
         remarks,
@@ -151,7 +151,7 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
 
         setCustomerType,
         setCompanyName,
-        setDisplayName,
+        setCustomerName,
         setCurrency,
         setAddress,
         setRemarks,

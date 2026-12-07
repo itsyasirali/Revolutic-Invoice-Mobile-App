@@ -71,7 +71,7 @@ const useNotifications = () => {
       id: `payment-${p.id}`,
       kind: 'payment' as const,
       title: `Payment #${p.paymentNumber || p.id} received`,
-      description: `${p.customer?.displayName || p.customer?.companyName || p.customerDisplayName || 'Customer'} • ${p.currency || ''} ${Number(p.amountReceived ?? p.amount ?? 0).toLocaleString()}`.replace(/\s+/g, ' ').trim(),
+      description: `${p.customer?.customerName || p.customer?.companyName || p.customerName || 'Customer'} • ${p.currency || ''} ${Number(p.amountReceived ?? p.amount ?? 0).toLocaleString()}`.replace(/\s+/g, ' ').trim(),
       time: new Date(p.updatedAt || p.createdAt || 0).getTime(),
       raw: p,
     }));

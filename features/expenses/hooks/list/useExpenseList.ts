@@ -9,7 +9,7 @@ const useExpenseList = () => {
     url: '/api/expenses',
     listKey: 'expenses',
     searchText: (e) =>
-      `${e.expenseNumber} ${e.description || ''} ${e.category?.name || ''} ${e.customer?.displayName || ''}`,
+      `${e.expenseNumber} ${e.description || ''} ${e.category?.name || ''} ${e.customer?.customerName || ''}`,
     matchFilter: (e, f) => String(e.status || '').toLowerCase() === f,
   });
 

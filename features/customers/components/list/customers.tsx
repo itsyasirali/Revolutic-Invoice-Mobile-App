@@ -113,13 +113,13 @@ const CustomerList = () => {
                   <View className="flex-row items-center flex-1">
                     <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
                       <Text className="text-2xl font-extrabold text-primary">
-                        {item.displayName?.[0]?.toUpperCase()}
+                        {item.customerName?.[0]?.toUpperCase()}
                       </Text>
                     </View>
 
                     <View className="flex-1">
                       <Text className="text-xl font-bold mb-1 text-ink">
-                        {item.displayName || item.companyName}
+                        {item.customerName || item.companyName}
                       </Text>
                     </View>
                   </View>

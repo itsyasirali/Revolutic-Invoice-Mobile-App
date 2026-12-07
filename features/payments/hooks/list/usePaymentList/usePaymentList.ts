@@ -54,7 +54,7 @@ const usePaymentList = () => {
     // Derived state for filtered payments (client-side search)
     const filteredPayments = payments.filter((payment) => {
         const search = searchQuery.toLowerCase();
-        const customerName = (payment.customer?.displayName || payment.customer?.companyName || payment.customer?.firstName || '').toLowerCase();
+        const customerName = (payment.customer?.customerName || payment.customer?.companyName || payment.customer?.firstName || '').toLowerCase();
         const reference = (payment.reference || '').toLowerCase();
         const status = (payment.status || '').toLowerCase();
         const mode = (payment.paymentMode || payment.paymentMethod || '').toLowerCase();
@@ -92,7 +92,7 @@ const usePaymentList = () => {
 
     const getCustomerName = (payment: any) => {
         if (payment.customer) {
-            return payment.customer.displayName || payment.customer.companyName || payment.customer.firstName || 'Unknown Customer';
+            return payment.customer.customerName || payment.customer.companyName || payment.customer.firstName || 'Unknown Customer';
         }
         return 'Unknown Customer';
     };

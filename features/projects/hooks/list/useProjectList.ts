@@ -8,7 +8,7 @@ const useProjectList = () => {
   const list = useRecordList<any>({
     url: '/api/projects',
     listKey: 'projects',
-    searchText: (p) => `${p.name} ${p.projectNumber} ${p.customer?.displayName || ''} ${p.customer?.companyName || ''}`,
+    searchText: (p) => `${p.name} ${p.projectNumber} ${p.customer?.customerName || ''} ${p.customer?.companyName || ''}`,
     matchFilter: (p, f) => String(p.status || '').toLowerCase() === f,
   });
 

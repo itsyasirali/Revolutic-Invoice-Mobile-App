@@ -35,7 +35,7 @@ const ExpenseDetails = () => {
       rows={[
         { label: 'Expense Number', value: expense?.expenseNumber },
         { label: 'Category', value: expense?.category?.name },
-        { label: 'Customer', value: expense?.customer?.displayName || expense?.customer?.companyName },
+        { label: 'Customer', value: expense?.customer?.customerName || expense?.customer?.companyName },
         { label: 'Amount', value: formatMoney(expense?.amount, expense?.currency) },
         { label: 'Tax', value: `${expense?.taxPercent ?? 0}% (${formatMoney(expense?.tax, expense?.currency)})` },
         { label: 'Total', value: formatMoney(expense?.total, expense?.currency) },

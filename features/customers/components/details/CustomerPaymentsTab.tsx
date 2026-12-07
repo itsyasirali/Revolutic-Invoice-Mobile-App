@@ -24,7 +24,7 @@ const CustomerPaymentsTab: React.FC<CustomerPaymentsTabProps> = ({
                                     id: String(item.id),
                                     payment: JSON.stringify({
                                         ...item,
-                                        customerDisplayName: customerData.displayName || customerData.companyName
+                                        customerName: customerData.customerName || customerData.companyName
                                     })
                                 }
                             });

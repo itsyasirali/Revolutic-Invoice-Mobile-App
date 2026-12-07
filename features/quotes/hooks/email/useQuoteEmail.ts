@@ -56,7 +56,7 @@ const useQuoteEmail = () => {
     setMessage(
       (m) =>
         m ||
-        `Dear ${quote.customer?.displayName || quote.customer?.companyName || 'Customer'},\n\nThank you for your interest. Please find your quote ${quote.quoteNumber} attached.\n\nKind regards`
+        `Dear ${quote.customer?.customerName || quote.customer?.companyName || 'Customer'},\n\nThank you for your interest. Please find your quote ${quote.quoteNumber} attached.\n\nKind regards`
     );
   }, [quote]);
 

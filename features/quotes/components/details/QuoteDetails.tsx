@@ -14,7 +14,7 @@ const QuoteDetails = () => {
 
   if (!loading && !quote) return null;
   const status: string = quote?.status || '';
-  const customerName = quote?.customer?.displayName || quote?.customer?.companyName || '';
+  const customerName = quote?.customer?.customerName || quote?.customer?.companyName || '';
 
   const actions: DetailAction[] = [{ label: 'Preview', icon: 'visibility', onPress: handlePreview },
     { label: 'Download PDF', icon: 'file-download', onPress: handleDownload },

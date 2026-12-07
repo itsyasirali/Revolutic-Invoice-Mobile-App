@@ -5,4 +5,4 @@ export const time = (v: unknown) => {
   return Number.isNaN(t) ? null : t;
 };
 
-export const customerLabel = (c?: { displayName?: string; companyName?: string } | null) => c?.displayName || c?.companyName || '';
+export const customerLabel = (c?: { customerName?: string; companyName?: string } | null) => c?.customerName || c?.companyName || '';

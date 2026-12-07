@@ -8,7 +8,7 @@ const useQuoteList = () => {
   const list = useRecordList<any>({
     url: '/api/quotes',
     listKey: 'quotes',
-    searchText: (q) => `${q.quoteNumber} ${q.referenceNumber || ''} ${q.customer?.displayName || ''} ${q.customer?.companyName || ''}`,
+    searchText: (q) => `${q.quoteNumber} ${q.referenceNumber || ''} ${q.customer?.customerName || ''} ${q.customer?.companyName || ''}`,
     matchFilter: (q, f) => String(q.status || '').toLowerCase() === f,
   });
 

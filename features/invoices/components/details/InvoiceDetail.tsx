@@ -23,7 +23,7 @@ const InvoiceDetail: React.FC = () => {
     showEditForm,
     showMenu,
     statusStyle,
-    customerDisplayName,
+    customerName,
     customerInitial,
     customerEmail,
     handleSaveSuccess,
@@ -96,7 +96,7 @@ const InvoiceDetail: React.FC = () => {
             </View>
             <View className="flex-1">
               <Text className="text-lg font-bold text-ink">
-                {customerDisplayName}
+                {customerName}
               </Text>
               {customerEmail ? (
                 <Text className="text-sm text-slate-600 font-medium">

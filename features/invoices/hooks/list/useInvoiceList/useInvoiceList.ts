@@ -13,7 +13,7 @@ const fetchInvoices = async (): Promise<UIInvoiceListItem[]> => {
     return data.map((inv: any) => ({
         id: inv.id,
         invoiceNumber: inv.invoiceNumber,
-        customerName: inv.customer?.displayName || inv.customerDisplayName || inv.customerId?.displayName || inv.customerName || 'Unknown',
+        customerName: inv.customer?.customerName || inv.customerName || inv.customerId?.customerName || inv.customerName || 'Unknown',
         date: inv.invoiceDate,
         dueDate: inv.dueDate,
         amount: inv.total || 0,

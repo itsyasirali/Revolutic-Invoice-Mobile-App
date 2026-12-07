@@ -55,7 +55,7 @@ const ProjectDetails = () => {
       }
       rows={[
         { label: 'Project Number', value: project?.projectNumber },
-        { label: 'Customer', value: project?.customer?.displayName || project?.customer?.companyName },
+        { label: 'Customer', value: project?.customer?.customerName || project?.customer?.companyName },
         { label: 'Status', value: project?.status },
         { label: 'Billing Method', value: project?.billingMethod },
         { label: 'Hourly Rate', value: formatMoney(project?.hourlyRate, project?.currency) },

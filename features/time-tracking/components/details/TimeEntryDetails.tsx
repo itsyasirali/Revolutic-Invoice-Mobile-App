@@ -39,7 +39,7 @@ const TimeEntryDetails = () => {
         { label: 'End', value: entry?.endTime },
         { label: 'Project', value: entry?.project },
         { label: 'Task', value: entry?.task?.name },
-        { label: 'Customer', value: entry?.customer?.displayName || entry?.customer?.companyName },
+        { label: 'Customer', value: entry?.customer?.customerName || entry?.customer?.companyName },
         { label: 'Hourly Rate', value: formatMoney(entry?.hourlyRate, entry?.customer?.currency) },
         { label: 'Billable', value: entry?.billable ? 'Yes' : 'No' },
         { label: 'Invoice', value: entry?.invoice?.invoiceNumber },

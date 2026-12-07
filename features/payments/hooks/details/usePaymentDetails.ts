@@ -179,13 +179,13 @@ const usePaymentDetails = () => {
 
     const statusStyle = getStatusStyle(paymentData?.paymentMode);
 
-    const customerDisplayName =
-        paymentData?.customerDisplayName ||
-        paymentData?.customer?.displayName ||
+    const customerName =
+        paymentData?.customerName ||
+        paymentData?.customer?.customerName ||
         "Unknown Customer";
 
     const customerInitial = (
-        paymentData?.customerDisplayName ||
+        paymentData?.customerName ||
         paymentData?.customer?.id ||
         "C"
     )?.charAt(0).toUpperCase();
@@ -229,7 +229,7 @@ const usePaymentDetails = () => {
         expandMoreInfo,
         setExpandMoreInfo,
         statusStyle,
-        customerDisplayName,
+        customerName,
         customerInitial,
         customerEmail,
         formattedAmount,

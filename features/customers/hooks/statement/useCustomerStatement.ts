@@ -36,7 +36,7 @@ const useCustomerStatement = (
   }, [customerId]);
 
   const currency: string = customer?.currency || 'PKR';
-  const customerName: string = customer?.displayName || customer?.companyName || 'Customer';
+  const customerName: string = customer?.customerName || customer?.companyName || 'Customer';
   const idStr = String(customer?.id ?? '');
   // Same display code as the web: CUST-0001 style.
   const customerCode = !idStr

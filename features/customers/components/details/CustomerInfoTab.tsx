@@ -23,7 +23,7 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
                 <View className="flex-row items-center mb-1">
                     <Ionicons name="person-outline" size={20} color={colors.muted} />
                     <Text className="ml-2 text-2xl font-normal text-ink">
-                        {customerData.displayName || customerData.companyName}
+                        {customerData.customerName || customerData.companyName}
                     </Text>
                     <View className="ml-2 px-3 py-1.5 border border-line rounded">
                         <Text className="text-base text-muted font-bold">{currency}</Text>

@@ -42,7 +42,7 @@ const QuoteList = () => {
       menu={menu}
       keyOf={(q) => String(q.id)}
       renderItem={(q) => {
-        const name = q.customer?.displayName || q.customer?.companyName || 'Customer';
+        const name = q.customer?.customerName || q.customer?.companyName || 'Customer';
         return (
           <RecordCard
             onPress={() => router.push({ pathname: '/quotes/[id]' as any, params: { id: String(q.id), record: JSON.stringify(q) } })}

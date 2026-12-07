@@ -16,7 +16,7 @@ const useProjectOptions = () => {
       projects.map((p) => ({
         label: p.name,
         value: p.id,
-        sublabel: [p.projectNumber, p.customer?.displayName || p.customer?.companyName].filter(Boolean).join(' • ') || undefined,
+        sublabel: [p.projectNumber, p.customer?.customerName || p.customer?.companyName].filter(Boolean).join(' • ') || undefined,
       })),
     [projects]
   );

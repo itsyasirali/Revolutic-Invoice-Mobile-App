@@ -74,12 +74,12 @@ const useCustomerList = () => {
         if (!search) return filteredCustomers;
 
         return filteredCustomers.filter(c => {
-            const displayName = c.displayName ?? '';
+            const customerName = c.customerName ?? '';
             const companyName = c.companyName ?? '';
             const email = c.email ?? '';
 
             return (
-                displayName.toLowerCase().includes(search) ||
+                customerName.toLowerCase().includes(search) ||
                 companyName.toLowerCase().includes(search) ||
                 email.toLowerCase().includes(search)
             );

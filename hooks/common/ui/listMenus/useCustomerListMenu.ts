@@ -7,7 +7,7 @@ import { time } from './shared';
 
 /* customers */
 const customerSort: SortField<ListMenusRow>[] = [
-  { label: 'Name', value: 'name', get: (c) => c.displayName },
+  { label: 'Name', value: 'name', get: (c) => c.customerName },
   { label: 'Company Name', value: 'company', get: (c) => c.companyName },
   { label: 'Receivables', value: 'receivables', get: (c) => Number(c.receivables ?? 0) },
   { label: 'Created Time', value: 'created', get: (c) => time(c.createdAt) },
@@ -21,7 +21,7 @@ const additionalContacts = (c: ListMenusRow) =>
     .join('; ');
 
 const customerExport: ExportColumn<ListMenusRow>[] = [
-  { header: 'Display Name', get: (c) => c.displayName },
+  { header: 'Display Name', get: (c) => c.customerName },
   { header: 'Company Name', get: (c) => c.companyName },
   { header: 'Customer Type', get: (c) => c.customerType },
   { header: 'Contact First Name', get: (c) => c.contacts?.[0]?.firstName },

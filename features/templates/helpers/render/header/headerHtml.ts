@@ -18,7 +18,7 @@ const titleHtml = ({ t, doc, colors, fonts }: RenderContext): string => {
 
 const billToHtml = ({ t, doc, isReceipt, colors, fonts }: RenderContext): string => {
   const customer = doc.customer || {};
-  const name = doc.customerDisplayName || customer.displayName || customer.companyName || customer.firstName || '';
+  const name = doc.customerName || customer.customerName || customer.companyName || customer.firstName || '';
   const address = doc.customerAddress || customer.address || '';
   return [
     t.billToLabel

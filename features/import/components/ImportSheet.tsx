@@ -9,7 +9,7 @@ import type { ImportSheetProps } from '@/features/import/types/props';
 
 // The most descriptive fields of a draft row, for a compact summary.
 const rowTitle = (r: Record<string, any>) =>
-  r.displayName || r.name || r.invoiceNumber || r.quoteNumber || r.paymentNumber || r.vendor || r.description || 'Record';
+  r.customerName || r.name || r.invoiceNumber || r.quoteNumber || r.paymentNumber || r.vendor || r.description || 'Record';
 
 const rowSub = (r: Record<string, any>) =>
   [r.customerName, r.email, r.invoiceDate || r.quoteDate || r.paymentDate || r.expenseDate, r.total ?? r.amount ?? r.sellingPrice]

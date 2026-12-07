@@ -189,14 +189,14 @@ const useInvoiceDetails = () => {
 
     const statusStyle = getInvoiceStatusStyle(invoiceData?.status);
 
-    const customerDisplayName = invoiceData ? (
-        invoiceData.customer?.displayName ||
-        invoiceData.customerDisplayName ||
+    const customerName = invoiceData ? (
+        invoiceData.customer?.customerName ||
         invoiceData.customerName ||
-        (typeof invoiceData.customerId === "object" ? invoiceData.customerId?.displayName : "Unknown")
+        invoiceData.customerName ||
+        (typeof invoiceData.customerId === "object" ? invoiceData.customerId?.customerName : "Unknown")
     ) : "";
 
-    const customerInitial = customerDisplayName ? customerDisplayName.charAt(0).toUpperCase() : "C";
+    const customerInitial = customerName ? customerName.charAt(0).toUpperCase() : "C";
 
     const customerEmail = invoiceData ? (
         invoiceData.customer?.contacts?.[0]?.email ||
@@ -217,7 +217,7 @@ const useInvoiceDetails = () => {
         downloadSuccess,
         downloadFileName,
         statusStyle,
-        customerDisplayName,
+        customerName,
         customerInitial,
         customerEmail,
 

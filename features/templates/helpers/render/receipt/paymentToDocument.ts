@@ -14,8 +14,8 @@ const paymentToDocument = (payment: any): RenderDoc => {
     formattedDueDate: payment.referenceNo || payment.reference || 'N/A',
     isReceipt: true,
     customer,
-    customerDisplayName:
-      payment.customerDisplayName || payment.customerName || customer.displayName || customer.companyName || 'Customer',
+    customerName:
+      payment.customerName || customer.customerName || customer.companyName || 'Customer',
     customerAddress: payment.customerAddress || customer.address || '',
     organization: payment.organization,
     currency: payment.currency || 'PKR',

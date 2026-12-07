@@ -45,7 +45,7 @@ const ProjectList = () => {
             onPress={() => router.push({ pathname: '/projects/[id]' as any, params: { id: String(p.id), record: JSON.stringify(p) } })}
             initial={(p.name?.[0] || 'P').toUpperCase()}
             title={p.name}
-            subtitle={[p.projectNumber, p.customer?.displayName || p.customer?.companyName].filter(Boolean).join(' • ')}
+            subtitle={[p.projectNumber, p.customer?.customerName || p.customer?.companyName].filter(Boolean).join(' • ')}
             badge={{ label: p.status, ...st }}
             stats={[
               { label: p.billingMethod === 'Fixed' ? 'Fixed' : 'Hourly Rate', value: formatMoney(rate, p.currency) },

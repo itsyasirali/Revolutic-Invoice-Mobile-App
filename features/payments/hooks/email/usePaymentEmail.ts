@@ -59,7 +59,7 @@ const usePaymentEmail = (paymentId: string, paymentDataParam?: any) => {
                 setAvailableEmails(allCustomerEmails);
                 const recipients = allCustomerEmails.length > 0 ? [allCustomerEmails[0]] : [];
 
-                const customerName = customer?.displayName || paymentData.customerDisplayName || customer?.firstName || 'Customer';
+                const customerName = customer?.customerName || paymentData.customerName || customer?.firstName || 'Customer';
                 const defaultMessage = `Dear ${customerName},
 
 Thank you for your payment. We have received ${paymentData.currency} ${Number(paymentData.amountReceived ?? paymentData.amount ?? 0).toFixed(2)}.

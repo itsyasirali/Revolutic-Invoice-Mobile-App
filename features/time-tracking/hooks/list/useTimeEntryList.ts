@@ -9,7 +9,7 @@ const useTimeEntryList = () => {
     url: '/api/time-tracking',
     listKey: 'timeEntries',
     searchText: (t) =>
-      `${t.entryNumber} ${t.project || ''} ${t.description || ''} ${t.customer?.displayName || ''} ${t.task?.name || ''}`,
+      `${t.entryNumber} ${t.project || ''} ${t.description || ''} ${t.customer?.customerName || ''} ${t.task?.name || ''}`,
     matchFilter: (t, f) => String(t.status || '').toLowerCase() === f,
   });
 

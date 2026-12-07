@@ -1,6 +1,6 @@
 import type { Customer } from '@/features/customers/types/customer';
 
-const SIMPLE_FIELDS = ['customerType', 'companyName', 'displayName', 'currency', 'address', 'remarks', 'status'];
+const SIMPLE_FIELDS = ['customerType', 'companyName', 'customerName', 'currency', 'address', 'remarks', 'status'];
 
 const buildCustomerFormData = (data: Partial<Customer>): FormData => {
     const formData = new FormData();

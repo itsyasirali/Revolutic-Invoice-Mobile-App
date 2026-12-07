@@ -28,7 +28,7 @@ export interface Customer {
     firstName?: string;
     lastName?: string;
     companyName?: string;
-    displayName?: string;
+    customerName?: string;
     currency: string;
     email?: string;
     phone?: string;

@@ -23,7 +23,7 @@ const usePaymentForm = (
         if (initialPayment) {
             return {
                 customerId: initialPayment.customer?.id || initialPayment.customerId?.id || initialPayment.customerId || '',
-                customerName: initialPayment.customer?.displayName || initialPayment.customerId?.displayName || initialPayment.customerDisplayName || '',
+                customerName: initialPayment.customer?.customerName || initialPayment.customerId?.customerName || initialPayment.customerName || '',
                 customerEmail: initialPayment.customer?.email || initialPayment.customerId?.email || initialPayment.customerEmail || '',
                 paymentDate: initialPayment.paymentDate ? new Date(initialPayment.paymentDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
                 paymentMethod: initialPayment.paymentMode || initialPayment.paymentMethod || 'Cash',
@@ -103,12 +103,12 @@ const usePaymentForm = (
         setPaymentData((prev) => ({
             ...prev,
             customerId: customer.id,
-            customerName: customer.displayName || customer.companyName || '',
+            customerName: customer.customerName || customer.companyName || '',
             customerEmail: customer.contacts?.[0]?.email || customer.email || '',
             currency: customer.currency || prev.currency || 'USD',
         }));
         setSelectedCustomerData(customer);
-        setCustomerSearchTerm(customer.displayName || customer.companyName || '');
+        setCustomerSearchTerm(customer.customerName || customer.companyName || '');
         setCustomerDropdownOpen(false);
         setAppliedAmounts({});
         setPayAllRemaining(false);
@@ -179,10 +179,10 @@ const usePaymentForm = (
 
     const filteredCustomers = activeCustomers.filter((customer) => {
         const searchLower = customerSearchTerm.toLowerCase();
-        const displayName = (customer.displayName || customer.companyName || '').toLowerCase();
+        const customerName = (customer.customerName || customer.companyName || '').toLowerCase();
         const email = (customer.contacts?.[0]?.email || '').toLowerCase();
         const companyName = (customer.companyName || '').toLowerCase();
-        return displayName.includes(searchLower) || email.includes(searchLower) || companyName.includes(searchLower);
+        return customerName.includes(searchLower) || email.includes(searchLower) || companyName.includes(searchLower);
     });
 
     const handleSave = async (isDraft: boolean = false) => {
@@ -206,7 +206,7 @@ const usePaymentForm = (
                 paymentDate: paymentData.paymentDate,
                 reference: paymentData.reference || undefined,
                 customerId: paymentData.customerId,
-                customerDisplayName: paymentData.customerName,
+                customerName: paymentData.customerName,
                 customerEmail: paymentData.customerEmail,
                 paymentMode: paymentData.paymentMethod,
                 amountReceived: Number(paymentData.amount || 0),
@@ -308,7 +308,7 @@ const usePaymentForm = (
             paymentDate: paymentData.paymentDate,
             reference: paymentData.reference,
             customerId: paymentData.customerId,
-            customerDisplayName: paymentData.customerName,
+            customerName: paymentData.customerName,
             customerEmail: paymentData.customerEmail,
             paymentMode: paymentData.paymentMethod,
             amountReceived: Number(paymentData.amount || 0),
@@ -322,7 +322,7 @@ const usePaymentForm = (
             // Pass customer object for context if needed
             customer: selectedCustomerData || {
                 id: paymentData.customerId,
-                displayName: paymentData.customerName,
+                customerName: paymentData.customerName,
                 email: paymentData.customerEmail
             },
             amount: Number(paymentData.amount || 0), // Ensure amount is present for consistency

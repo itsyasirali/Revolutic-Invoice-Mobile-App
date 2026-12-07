@@ -95,7 +95,7 @@ const CustomerDetails: React.FC = () => {
     <View className="flex-1 bg-white ">
       {/* Top Header */}
       <DetailPageHeader
-        title={customerData.displayName}
+        title={customerData.customerName}
         onBack={handleNavigateBack}
         onEdit={handleOpenEdit}
         onMenu={handleOpenMenu}

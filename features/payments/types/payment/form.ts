@@ -20,7 +20,7 @@ export interface CreatePaymentPayload {
   paymentNumber?: number;
   referenceNo?: string;
   customerId: string;
-  customerDisplayName: string;
+  customerName: string;
   customerEmail?: string;
   paymentMode: string;
   amountReceived: number;

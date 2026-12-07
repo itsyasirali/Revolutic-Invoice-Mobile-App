@@ -17,7 +17,7 @@ export interface Payment {
   updatedAt?: string;
   customer?: {
     id: string;
-    displayName?: string;
+    customerName?: string;
     companyName?: string;
     firstName?: string;
     lastName?: string;
@@ -37,7 +37,7 @@ export interface InvoiceDetail {
 
 export interface CustomerOption {
   id: string;
-  displayName: string;
+  customerName: string;
   email?: string;
   companyName?: string;
   currency?: string;

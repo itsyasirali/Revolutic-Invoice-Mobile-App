@@ -21,7 +21,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
     isEditing,
     customerType,
     companyName,
-    displayName,
+    customerName,
     currency,
     address,
     remarks,
@@ -34,7 +34,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
     currencyOptions,
 
     setCompanyName,
-    setDisplayName,
+    setCustomerName,
     setAddress,
     setRemarks,
     setContactFirstName,
@@ -157,10 +157,10 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
           )}
 
           <InputField
-            label="Display Name *"
-            value={displayName}
-            onChangeText={setDisplayName}
-            placeholder="Enter display name"
+            label="Customer Name *"
+            value={customerName}
+            onChangeText={setCustomerName}
+            placeholder="Enter customer name"
           />
 
           <InputField

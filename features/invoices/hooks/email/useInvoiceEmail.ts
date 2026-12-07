@@ -113,7 +113,7 @@ const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
         const previousRemaining = Number(invoiceData.previousRemaining) || 0;
         const totalBalanceDue = currentInvoiceAmount + previousRemaining;
 
-        const customerName = invoiceData.customer?.displayName || invoiceData.customerDisplayName || invoiceData.customerName || invoiceData.customerId?.displayName || 'Customer';
+        const customerName = invoiceData.customer?.customerName || invoiceData.customerName || invoiceData.customerId?.customerName || 'Customer';
 
         let formattedDate = 'N/A';
         try {
