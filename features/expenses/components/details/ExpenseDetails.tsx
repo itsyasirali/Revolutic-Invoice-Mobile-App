@@ -6,10 +6,11 @@ import formatDate from '@/lib/utils/money/formatDate';
 import StandardModal from '@/components/ui/StandardModal';
 import RecordDetails from '@/components/records/RecordDetails';
 import ExpenseForm from '@/features/expenses/components/form/ExpenseForm';
+import ConvertInvoiceModal from '@/features/invoices/components/form/ConvertInvoiceModal';
 import useExpenseDetails from '@/features/expenses/hooks/details/useExpenseDetails';
 
 const ExpenseDetails = () => {
-  const { loading, reload, showEdit, setShowEdit, expense, handleBack, handleDelete, receiptUrl, canConvert, handleConvert } = useExpenseDetails();
+  const { loading, reload, showEdit, setShowEdit, expense, handleBack, handleDelete, receiptUrl, canConvert, handleConvert, conversion, closeConversion } = useExpenseDetails();
 
   if (!loading && !expense) return null;
   const locked = !!expense?.invoiced;
@@ -46,6 +47,8 @@ const ExpenseDetails = () => {
         { label: 'Receipt', value: receiptUrl ? 'Attached' : null },
       ]}
       modals={
+        <>
+        <ConvertInvoiceModal conversion={conversion} onClose={closeConversion} onCreated={reload} />
         <StandardModal visible={showEdit} onClose={() => setShowEdit(false)}>
           <ExpenseForm
             expense={expense}
@@ -56,6 +59,7 @@ const ExpenseDetails = () => {
             }}
           />
         </StandardModal>
+        </>
       }
     />
   );

@@ -1,0 +1,27 @@
+import { useState } from 'react';
+import axios from '@/lib/api';
+import showToast from '@/lib/utils/toast';
+
+interface Conversion {
+  url: string;
+  body?: object;
+  draft: any;
+}
+
+/** Loads the prefill for converting a record; the invoice is created when the form is saved. */
+const useConvertToInvoice = () => {
+  const [conversion, setConversion] = useState<Conversion | null>(null);
+
+  const startConversion = async (url: string, body: object = {}) => {
+    try {
+      const res = await axios.post(url, { ...body, preview: true });
+      setConversion({ url, body, draft: res.data.draft });
+    } catch (e: any) {
+      showToast('error', e?.response?.data?.message || 'Could not load the invoice details');
+    }
+  };
+
+  return { conversion, startConversion, closeConversion: () => setConversion(null) };
+};
+
+export default useConvertToInvoice;

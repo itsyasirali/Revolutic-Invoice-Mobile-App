@@ -23,6 +23,10 @@ export interface InvoiceFormData {
 
 export interface InvoiceFormProps {
   initialData?: any;
+  /** Endpoint of the quote or expense being converted; saving goes there. */
+  sourceUrl?: string;
+  /** Extra body for that endpoint (e.g. the expense ids). */
+  sourceBody?: object;
   onCancel: () => void;
   onSaveSuccess?: (invoice?: any) => void;
 }

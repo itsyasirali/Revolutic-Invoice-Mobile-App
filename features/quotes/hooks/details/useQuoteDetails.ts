@@ -1,3 +1,4 @@
+import useConvertToInvoice from '@/features/invoices/hooks/form/useConvertToInvoice';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -10,7 +11,7 @@ import confirmDelete from '@/lib/utils/confirmDelete';
 
 const useQuoteDetails = () => {
   const router = useRouter();
-  const { postQuoteAction, convertQuote, cloneQuote, deleteQuote } = useQuoteActions();
+  const { postQuoteAction, cloneQuote, deleteQuote } = useQuoteActions();
   const { id, record } = useLocalSearchParams();
   const { payload, loading, reload } = useRecord<any>('/api/quotes', id, record, 'quote');
   const [showEdit, setShowEdit] = useState(false);
@@ -50,19 +51,8 @@ const useQuoteDetails = () => {
   const handlePreview = () =>
     router.push({ pathname: '/quotes/preview' as any, params: { id: String(quote.id) } });
 
-  const handleConvert = () =>
-    Alert.alert('Convert', 'Create an invoice from this quote?', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Convert',
-        onPress: () =>
-          run(async () => {
-            await convertQuote(quote.id);
-            await reload();
-            Alert.alert('Converted', 'An invoice was created from this quote.');
-          }, 'Failed to convert quote'),
-      },
-    ]);
+  const { conversion, startConversion, closeConversion } = useConvertToInvoice();
+  const handleConvert = () => startConversion(`/api/quotes/${quote.id}/convert`);
 
   const handleClone = () =>
     run(async () => {
@@ -80,7 +70,7 @@ const useQuoteDetails = () => {
         }, 'Delete failed'),
     });
 
-  return { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleDelete };
+  return { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleDelete, conversion, closeConversion };
 };
 
 export default useQuoteDetails;

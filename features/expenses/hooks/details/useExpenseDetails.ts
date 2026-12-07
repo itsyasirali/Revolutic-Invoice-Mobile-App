@@ -1,7 +1,6 @@
 import IP from '@/lib/native/IP';
 import { useState } from 'react';
-import axios from '@/lib/api';
-import showToast from '@/lib/utils/toast';
+import useConvertToInvoice from '@/features/invoices/hooks/form/useConvertToInvoice';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import useRecord from '@/hooks/common/data/useRecord';
 import useDeleteRecord from '@/hooks/common/data/useDeleteRecord';
@@ -19,16 +18,8 @@ const useExpenseDetails = () => {
   const handleDelete = () => remove(expense.id);
 
   const canConvert = !!expense?.billable && !expense?.invoiced && !!expense?.customerId;
-  const handleConvert = async () => {
-    try {
-      const res = await axios.post('/api/expenses/invoice', { expenseIds: [expense.id] });
-      showToast('success', 'Invoice created from expense');
-      reload();
-      router.push({ pathname: '/invoices/[id]' as any, params: { id: String(res.data.invoice.id) } });
-    } catch (e: any) {
-      showToast('error', e?.response?.data?.message || 'Failed to create invoice');
-    }
-  };
+  const { conversion, startConversion, closeConversion } = useConvertToInvoice();
+  const handleConvert = () => startConversion('/api/expenses/invoice', { expenseIds: [expense.id] });
 
   const receiptUrl = expense?.attachment
     ? /^(https?:|data:)/i.test(expense.attachment)
@@ -36,7 +27,7 @@ const useExpenseDetails = () => {
       : `${IP}/${String(expense.attachment).replace(/^\//, '')}`
     : null;
 
-  return { loading, reload, showEdit, setShowEdit, expense, handleBack, handleDelete, receiptUrl, canConvert, handleConvert };
+  return { loading, reload, showEdit, setShowEdit, expense, handleBack, handleDelete, receiptUrl, canConvert, handleConvert, conversion, closeConversion };
 };
 
 export default useExpenseDetails;

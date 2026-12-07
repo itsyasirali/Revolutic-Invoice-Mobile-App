@@ -10,7 +10,12 @@ import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 // Treat a missing status as Active; only an explicit "inactive" is hidden.
 const isActive = (status?: string) => !String(status || '').toLowerCase().includes('inactive');
 
-const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void) => {
+const useInvoiceForm = (
+    initialData: any,
+    onSaveSuccess?: (invoice: any) => void,
+    sourceUrl?: string,
+    sourceBody?: object,
+) => {
     const router = useRouter();
     const { customers } = useCustomerList();
     const { items: itemOptions } = useItemList();
@@ -65,7 +70,7 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
     // Initialize logic
     useEffect(() => {
         if (initialData && customers.length > 0) {
-            setInvoiceNumber(initialData.invoiceNumber || '00001');
+            setInvoiceNumber(initialData.invoiceNumber || (sourceUrl ? '' : '00001'));
             setInvoiceDate(initialData.invoiceDate ? new Date(initialData.invoiceDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
             setDueDate(initialData.dueDate ? new Date(initialData.dueDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
             setTemplateId(initialData.templateId?.id || initialData.templateId || '');
@@ -95,11 +100,12 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
                     quantity: item.quantity || 1,
                     rate: item.rate || 0,
                     amount: item.amount || 0,
-                    unit: item.unit || ''
+                    unit: item.unit || '',
+                    sourceKey: item.sourceKey,
                 })));
             }
         }
-    }, [initialData, customers]);
+    }, [initialData, customers, sourceUrl]);
 
     // Handle Customer Change (Create Mode)
     useEffect(() => {
@@ -118,6 +124,8 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
                         const totalDue = payableInvoices.reduce((sum: number, inv: any) => sum + (inv.remaining || 0), 0);
                         setPreviousDue(totalDue);
 
+                        // A converted invoice keeps the template it came with.
+                        if (initialData?.templateId) return;
                         if (allInvoices.length > 0) {
                             allInvoices.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
                             const lastInvoice = allInvoices[0];
@@ -138,7 +146,7 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
                 setPreviousDue(0);
             }
         }
-    }, [customer, isEditing]);
+    }, [customer, isEditing, initialData]);
 
     const handleDateChange = (event: any, selectedDate?: Date) => {
         const currentDate = selectedDate || new Date();
@@ -236,6 +244,11 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
             if (isEditing) {
                 response = await axios.put(`/api/invoices/${initialData.id}`, payload);
                 Alert.alert('Success', 'Invoice updated successfully');
+            } else if (sourceUrl) {
+                const sourceKeys = items.flatMap((item) => (item.sourceKey ? [item.sourceKey] : []));
+                const res = await axios.post(sourceUrl, { ...sourceBody, invoice: payload, sourceKeys });
+                response = { data: res.data.invoice };
+                Alert.alert('Success', 'Invoice created successfully');
             } else {
                 response = await axios.post('/api/invoices', payload);
                 Alert.alert('Success', 'Invoice created successfully');

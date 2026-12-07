@@ -7,10 +7,11 @@ import RecordDetails from '@/components/records/RecordDetails';
 import type { DetailAction } from '@/types/components/records';
 import QuoteForm from '@/features/quotes/components/form/QuoteForm';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
+import ConvertInvoiceModal from '@/features/invoices/components/form/ConvertInvoiceModal';
 import useQuoteDetails from '@/features/quotes/hooks/details/useQuoteDetails';
 
 const QuoteDetails = () => {
-  const { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleDelete } = useQuoteDetails();
+  const { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleDelete, conversion, closeConversion } = useQuoteDetails();
 
   if (!loading && !quote) return null;
   const status: string = quote?.status || '';
@@ -79,6 +80,7 @@ const QuoteDetails = () => {
       ]}
       modals={
         <>
+        <ConvertInvoiceModal conversion={conversion} onClose={closeConversion} onCreated={reload} />
         <DownloadPopIn visible={saved} fileName={savedName} onHide={() => setSaved(false)} />
         <StandardModal visible={showEdit} onClose={() => setShowEdit(false)}>
           <QuoteForm

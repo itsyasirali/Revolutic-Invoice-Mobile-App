@@ -9,7 +9,7 @@ import { InvoiceFormProps } from '@/features/invoices/types/invoice/form';
 import { colors } from '@/lib/colors';
 import TemplatePicker from '@/features/templates/components/TemplatePicker';
 
-const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSaveSuccess }) => {
+const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourceBody, onCancel, onSaveSuccess }) => {
   const {
     isEditing,
     invoiceNumber,
@@ -48,7 +48,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
     subTotalFormatted,
     grandTotalFormatted,
     previousDueFormatted,
-  } = useInvoiceForm(initialData, onSaveSuccess);
+  } = useInvoiceForm(initialData, onSaveSuccess, sourceUrl, sourceBody);
 
   return (
     <View className="flex-1 bg-slate-100">
