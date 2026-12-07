@@ -14,7 +14,7 @@ const ForgotSent = ({ form }: FormProps) => {
       </View>
       <Text className="text-ink text-lg font-bold text-center mb-2">Check your email</Text>
       <Text className="text-muted text-sm text-center mb-6">
-        If an account exists for {email.trim()}, we sent a password reset link. Open it, choose a new password, then come back and log in. The link expires in 1 hour.
+        We sent a password reset link to {email.trim()}. Open it, choose a new password, then come back and log in. The link expires in 1 hour.
       </Text>
       <Pressable onPress={backToForm} className="h-14 rounded-md bg-primary items-center justify-center">
         <Text className="text-white font-bold text-base">Back to login</Text>
