@@ -18,6 +18,7 @@ export interface InvoiceFormData {
   templateId?: string;
   recipients?: string[];
   discountPercent?: number;
+  taxPercent?: number;
 }
 
 export interface InvoiceFormProps {

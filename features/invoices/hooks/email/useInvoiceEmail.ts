@@ -181,6 +181,7 @@ ${companyName}`;
                     currency: invoice.currency,
                     notes: invoice.notes,
                     discountPercent: invoice.discountPercent,
+                    taxPercent: invoice.taxPercent,
                     templateId: typeof invoice.templateId === 'object' ? invoice.templateId?.id : invoice.templateId,
                     status: (invoice.status === 'Paid' || invoice.status === 'Partially Paid') ? invoice.status : 'Sent',
                     customerId: Number(extractedCustomerId),

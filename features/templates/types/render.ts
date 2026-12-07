@@ -52,6 +52,9 @@ export interface RenderContext {
   previousRemaining: number;
   subTotal: number;
   shipping: number;
+  discountPercent: number;
+  taxPercent: number;
+  adjustment: number;
   total: number;
   writeOff: number;
   balanceDue: number;

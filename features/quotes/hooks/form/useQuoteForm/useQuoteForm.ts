@@ -26,12 +26,11 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
           name: i.name || '',
           quantity: String(i.quantity ?? 1),
           rate: String(i.rate ?? ''),
-          discount: i.discount ? String(i.discount) : '',
-          tax: i.tax ? String(i.tax) : '',
         }))
       : [emptyLine()]
   );
   const [discountPercent, setDiscountPercent] = useState(quote?.discountPercent ? String(quote.discountPercent) : '');
+  const [taxPercent, setTaxPercent] = useState(quote?.taxPercent ? String(quote.taxPercent) : '');
   const [shipping, setShipping] = useState(quote?.shipping && Number(quote.shipping) ? String(quote.shipping) : '');
   const [adjustment, setAdjustment] = useState(quote?.adjustment && Number(quote.adjustment) ? String(quote.adjustment) : '');
   const [notes, setNotes] = useState(quote?.notes || '');
@@ -49,15 +48,11 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
 
   // Same math as the server (the server remains the source of truth).
   const totals = useMemo(() => {
-    const lineAmounts = lines.map((l) => {
-      const gross = num(l.quantity) * num(l.rate);
-      const taxable = gross - (gross * Math.min(100, Math.max(0, num(l.discount)))) / 100;
-      return taxable + (taxable * Math.max(0, num(l.tax))) / 100;
-    });
-    const sub = lineAmounts.reduce((a, b) => a + b, 0);
+    const sub = lines.reduce((sum, l) => sum + num(l.quantity) * num(l.rate), 0);
     const disc = (sub * Math.min(100, Math.max(0, num(discountPercent)))) / 100;
-    return { sub, disc, total: sub - disc + (showShipping ? num(shipping) : 0) + num(adjustment) };
-  }, [lines, discountPercent, shipping, showShipping, adjustment]);
+    const tax = ((sub - disc) * Math.min(100, Math.max(0, num(taxPercent)))) / 100;
+    return { sub, disc, tax, total: sub - disc + tax + (showShipping ? num(shipping) : 0) + num(adjustment) };
+  }, [lines, discountPercent, taxPercent, shipping, showShipping, adjustment]);
 
   const setLine = (i: number, patch: Partial<Line>) =>
     setLines((prev) => prev.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
@@ -87,10 +82,9 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
           name: l.name.trim(),
           quantity: num(l.quantity),
           rate: num(l.rate),
-          discount: num(l.discount),
-          tax: num(l.tax),
         })),
         discountPercent: num(discountPercent),
+        taxPercent: num(taxPercent),
         shipping: showShipping ? num(shipping) : 0,
         adjustment: num(adjustment),
         notes,
@@ -106,7 +100,7 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
     }
   };
 
-  return { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, shipping, setShipping, adjustment, setAdjustment, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave };
+  return { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, taxPercent, setTaxPercent, shipping, setShipping, adjustment, setAdjustment, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave };
 };
 
 export default useQuoteForm;

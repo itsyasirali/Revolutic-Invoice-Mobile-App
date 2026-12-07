@@ -23,6 +23,8 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
     setShipping,
     showShipping,
     setDiscountPercent,
+    taxPercent,
+    setTaxPercent,
     notes,
     setNotes,
     items,
@@ -213,6 +215,20 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onCancel, onSave
                 label=""
                 value={discountPercent}
                 onChangeText={setDiscountPercent}
+                keyboardType="numeric"
+                placeholder="0"
+                containerStyle="mb-0"
+                inputStyle="text-right py-1 px-2 h-10"
+              />
+            </View>
+          </View>
+          <View className="flex-row justify-between items-center mb-2">
+            <Text className="text-gray-500 text-sm font-semibold">Tax (%)</Text>
+            <View className="w-20">
+              <InputField
+                label=""
+                value={taxPercent}
+                onChangeText={setTaxPercent}
                 keyboardType="numeric"
                 placeholder="0"
                 containerStyle="mb-0"

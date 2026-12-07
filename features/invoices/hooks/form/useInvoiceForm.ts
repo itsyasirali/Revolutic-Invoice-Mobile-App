@@ -23,6 +23,7 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
     const [templateId, setTemplateId] = useState<string>('');
     const [discountPercent, setDiscountPercent] = useState<string>('');
     const [shipping, setShipping] = useState<string>('');
+    const [taxPercent, setTaxPercent] = useState<string>('');
     const [notes, setNotes] = useState<string>('');
     const [items, setItems] = useState<any[]>([
         { id: 1, itemId: '', title: '', description: '', quantity: 1, rate: 0, amount: 0, unit: '' },
@@ -69,6 +70,7 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
             setDueDate(initialData.dueDate ? new Date(initialData.dueDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
             setTemplateId(initialData.templateId?.id || initialData.templateId || '');
             setDiscountPercent(initialData.discountPercent?.toString() || '');
+            setTaxPercent(Number(initialData.taxPercent) ? String(initialData.taxPercent) : '');
             setShipping(Number(initialData.shipping) ? String(initialData.shipping) : '');
             setNotes(initialData.notes || '');
 
@@ -182,8 +184,9 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
         const subtotal = calculateSubTotal();
         const discount = parseFloat(discountPercent) || 0;
         const discountAmount = (subtotal * discount) / 100;
-        return Math.max(0, subtotal - discountAmount + shippingAmount);
-    }, [calculateSubTotal, discountPercent, shippingAmount]);
+        const taxAmount = ((subtotal - discountAmount) * (parseFloat(taxPercent) || 0)) / 100;
+        return Math.max(0, subtotal - discountAmount + taxAmount + shippingAmount + (Number(initialData?.adjustment) || 0));
+    }, [calculateSubTotal, discountPercent, taxPercent, shippingAmount, initialData]);
 
     const preparePayload = () => {
         if (!customer) {
@@ -205,6 +208,7 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
             templateId: templateId || undefined,
             discountPercent: parseFloat(discountPercent) || 0,
             shipping: shippingAmount,
+            taxPercent: parseFloat(taxPercent) || 0,
             notes,
             items: validItems.map(item => ({
                 itemId: item.itemId || undefined,
@@ -352,6 +356,8 @@ const useInvoiceForm = (initialData: any, onSaveSuccess?: (invoice: any) => void
         templateId,
         setTemplateId,
         discountPercent,
+        taxPercent,
+        setTaxPercent,
         shipping,
         setShipping,
         showShipping,

@@ -11,7 +11,7 @@ import useQuoteForm from '@/features/quotes/hooks/form/useQuoteForm/useQuoteForm
 import emptyLine from '@/features/quotes/hooks/form/useQuoteForm/emptyLine';
 
 const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => {
-  const { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, shipping, setShipping, adjustment, setAdjustment, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave } = useQuoteForm({ quote, onSuccess });
+  const { isEditing, customerOptions, itemOptions, customerId, setCustomerId, quoteDate, setQuoteDate, expiryDate, setExpiryDate, referenceNumber, setReferenceNumber, lines, setLines, discountPercent, setDiscountPercent, taxPercent, setTaxPercent, shipping, setShipping, adjustment, setAdjustment, notes, setNotes, terms, setTerms, saving, error, currency, showShipping, totals, setLine, pickItem, handleSave } = useQuoteForm({ quote, onSuccess });
 
   return (
     <FormShell title={isEditing ? 'Edit Quote' : 'Add Quote'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
@@ -55,12 +55,6 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
             <View className="flex-1">
               <InputField label="Rate" labelStyle="text-xs font-semibold text-muted mb-1" value={l.rate} onChangeText={(v) => setLine(i, { rate: v })} keyboardType="numeric" placeholder="0.00" containerStyle="mb-0" />
             </View>
-            <View className="flex-1">
-              <InputField label="Disc %" labelStyle="text-xs font-semibold text-muted mb-1" value={l.discount} onChangeText={(v) => setLine(i, { discount: v })} keyboardType="numeric" placeholder="0" containerStyle="mb-0" />
-            </View>
-            <View className="flex-1">
-              <InputField label="Tax %" labelStyle="text-xs font-semibold text-muted mb-1" value={l.tax} onChangeText={(v) => setLine(i, { tax: v })} keyboardType="numeric" placeholder="0" containerStyle="mb-0" />
-            </View>
           </View>
           {lines.length > 1 && (
             <Pressable onPress={() => setLines((p) => p.filter((_, idx) => idx !== i))} className="self-end mt-3 flex-row items-center">
@@ -80,6 +74,9 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
           <InputField label="Discount %" value={discountPercent} onChangeText={setDiscountPercent} keyboardType="numeric" placeholder="0" />
         </View>
         <View className="flex-1">
+          <InputField label="Tax %" value={taxPercent} onChangeText={setTaxPercent} keyboardType="numeric" placeholder="0" />
+        </View>
+        <View className="flex-1">
           {showShipping && <InputField label="Shipping" value={shipping} onChangeText={setShipping} keyboardType="numeric" placeholder="0.00" />}
         </View>
         <View className="flex-1">
@@ -95,6 +92,10 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
         <View className="flex-row justify-between mb-2">
           <Text className="text-muted">Discount</Text>
           <Text className="text-ink font-semibold">-{formatMoney(totals.disc, currency)}</Text>
+        </View>
+        <View className="flex-row justify-between mb-2">
+          <Text className="text-muted">Tax</Text>
+          <Text className="text-ink font-semibold">{formatMoney(totals.tax, currency)}</Text>
         </View>
         <View className="flex-row justify-between pt-2 border-t border-slate-100">
           <Text className="text-ink font-bold text-base">Total</Text>

@@ -3,8 +3,6 @@ export interface Line {
   name: string;
   quantity: string;
   rate: string;
-  discount: string;
-  tax: string;
 }
 
 export interface QuoteFormProps {

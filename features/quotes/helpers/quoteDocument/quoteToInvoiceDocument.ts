@@ -6,23 +6,16 @@ import quoteNotesWithTerms from './quoteNotesWithTerms';
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 const quoteToInvoiceDocument = (quote: any) => {
-  const lines: any[] = [...(quote?.items || [])]
+  const lines = [...(quote?.items || [])]
     .sort((a, b) => num(a.sortOrder) - num(b.sortOrder))
-    .map((i) => {
-      const discount = num(i.discount);
-      return {
-        itemId: i.itemId ?? null,
-        title: i.name,
-        description: discount > 0 ? [i.description, `Discount: ${Number(discount.toFixed(2))}%`].filter(Boolean).join(' - ') : i.description || '',
-        quantity: num(i.quantity),
-        rate: num(i.rate),
-        amount: num(i.amount),
-      };
-    });
-  const shipping = num(quote?.shipping);
-  const adjustment = num(quote?.adjustment);
-  if (shipping !== 0) lines.push({ itemId: null, title: 'Shipping', description: '', quantity: 1, rate: shipping, amount: shipping });
-  if (adjustment !== 0) lines.push({ itemId: null, title: 'Adjustment', description: '', quantity: 1, rate: adjustment, amount: adjustment });
+    .map((i) => ({
+      itemId: i.itemId ?? null,
+      title: i.name,
+      description: i.description || '',
+      quantity: num(i.quantity),
+      rate: num(i.rate),
+      amount: num(i.amount),
+    }));
 
   return {
     ...quote,
@@ -32,6 +25,9 @@ const quoteToInvoiceDocument = (quote: any) => {
     items: lines,
     subTotal: lines.reduce((s, l) => s + l.amount, 0),
     discountPercent: quote?.discountPercent,
+    taxPercent: quote?.taxPercent,
+    shipping: num(quote?.shipping),
+    adjustment: num(quote?.adjustment),
     total: num(quote?.total),
     received: 0,
     remaining: num(quote?.total),

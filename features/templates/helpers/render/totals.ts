@@ -10,7 +10,13 @@ const totalsHtml = (ctx: RenderContext): string => {
   const out: string[] = [];
 
   if (t.showSubtotal !== false) out.push(line(t.subtotalLabel ?? '', money(ctx.subTotal), fonts.base + 1, 20));
+  const discount = (ctx.subTotal * ctx.discountPercent) / 100;
+  if (discount > 0) out.push(line(`Discount (${ctx.discountPercent}%)`, `-${money(discount)}`, fonts.base + 1, 20));
+  if (ctx.taxPercent > 0) {
+    out.push(line(`Tax (${ctx.taxPercent}%)`, money(((ctx.subTotal - discount) * ctx.taxPercent) / 100), fonts.base + 1, 20));
+  }
   if (ctx.shipping > 0) out.push(line('Shipping', money(ctx.shipping), fonts.base + 1, 20));
+  if (ctx.adjustment !== 0) out.push(line('Adjustment', money(ctx.adjustment), fonts.base + 1, 20));
 
   out.push(`<div style="border-top:1px solid ${colors.border};margin-top:-3pt;height:3pt"></div>`);
 
