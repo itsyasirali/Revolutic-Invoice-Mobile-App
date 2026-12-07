@@ -1,3 +1,4 @@
+import sanitizePhoneInput from '@/lib/utils/sanitizePhoneInput';
 import React from "react";
 import {
   View,
@@ -239,7 +240,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
               <InputField
                 label=""
                 value={contactPhone}
-                onChangeText={setContactPhone}
+                onChangeText={(text) => setContactPhone(sanitizePhoneInput(text))}
                 placeholder="Phone"
                 keyboardType="phone-pad"
                 containerStyle="mb-0"
