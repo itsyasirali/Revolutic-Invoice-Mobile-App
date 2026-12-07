@@ -107,6 +107,8 @@ const useCustomerStatement = (
     [rows]
   );
 
+  const hasData = rows.some((r) => r.type !== 'Opening Balance' || r.balance !== 0);
+
   const periodLabel = useMemo(() => {
     const { start, end } = getRangeBounds(range, from, to);
     if (start === null && end === null) return 'All time';
@@ -155,7 +157,7 @@ const useCustomerStatement = (
   };
 
   return {
-    customer, loading, rows, totals, currency, customerName, periodLabel, downloading,
+    customer, loading, rows, hasData, totals, currency, customerName, periodLabel, downloading,
     range, setRange, from, setFrom, to, setTo, handleDownload, sendEmail,
   };
 };

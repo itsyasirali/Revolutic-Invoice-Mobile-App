@@ -27,7 +27,7 @@ const CustomerStatementEmail = () => {
           <Ionicons name="arrow-back" size={24} color={colors.black} />
         </Pressable>
         <Text className="text-xl font-bold">Email Statement</Text>
-        <Pressable onPress={send} disabled={sending} hitSlop={8}>
+        <Pressable onPress={send} disabled={sending || !statement.hasData} hitSlop={8} className={statement.hasData ? '' : 'opacity-40'}>
           {sending ? <ActivityIndicator size="small" color={colors.primary} /> : <Text className="text-primary font-bold text-base">Send</Text>}
         </Pressable>
       </View>

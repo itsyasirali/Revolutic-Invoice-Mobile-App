@@ -3,7 +3,7 @@ import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-nati
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import InputField from '@/components/ui/InputField';
+import StatementDateField from '@/features/customers/components/statement/StatementDateField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import formatMoney from '@/lib/utils/money/formatMoney';
 import statementRangeOptions from '@/features/customers/helpers/statement/statementRangeOptions';
@@ -17,7 +17,7 @@ const CustomerStatement = () => {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams();
   const customerId = Array.isArray(id) ? id[0] : id;
-  const { loading, rows, totals, currency, customerName, periodLabel, downloading, range, setRange, from, setFrom, to, setTo, handleDownload } =
+  const { loading, rows, hasData, totals, currency, customerName, periodLabel, downloading, range, setRange, from, setFrom, to, setTo, handleDownload } =
     useCustomerStatement(customerId);
 
   if (loading) {
@@ -35,16 +35,20 @@ const CustomerStatement = () => {
           <Ionicons name="arrow-back" size={24} color={colors.black} />
         </Pressable>
         <Text className="text-xl font-bold">Statement</Text>
-        <View className="flex-row items-center">
-          <Pressable onPress={handleDownload} disabled={downloading} hitSlop={8} className="mr-4">
-            {downloading ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="download-outline" size={24} color={colors.primary} />}
-          </Pressable>
-          <Pressable
-            onPress={() => router.push({ pathname: '/customers/statement-email' as any, params: { id: String(customerId), range, from, to } })}
-            hitSlop={8}
-          >
-            <Ionicons name="mail-outline" size={24} color={colors.primary} />
-          </Pressable>
+        <View className="flex-row items-center min-w-6">
+          {hasData && (
+            <>
+            <Pressable onPress={handleDownload} disabled={downloading} hitSlop={8} className="mr-4">
+              {downloading ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="download-outline" size={24} color={colors.primary} />}
+            </Pressable>
+            <Pressable
+              onPress={() => router.push({ pathname: '/customers/statement-email' as any, params: { id: String(customerId), range, from, to } })}
+              hitSlop={8}
+            >
+              <Ionicons name="mail-outline" size={24} color={colors.primary} />
+            </Pressable>
+            </>
+          )}
         </View>
       </View>
 
@@ -62,10 +66,10 @@ const CustomerStatement = () => {
           {range === 'custom' && (
             <View className="flex-row gap-3">
               <View className="flex-1">
-                <InputField label="From" value={from} onChangeText={setFrom} placeholder="YYYY-MM-DD" containerStyle="mb-0" />
+                <StatementDateField label="From" value={from} onChange={setFrom} maximumDate={to ? new Date(`${to}T00:00:00`) : undefined} />
               </View>
               <View className="flex-1">
-                <InputField label="To" value={to} onChangeText={setTo} placeholder="YYYY-MM-DD" containerStyle="mb-0" />
+                <StatementDateField label="To" value={to} onChange={setTo} minimumDate={from ? new Date(`${from}T00:00:00`) : undefined} />
               </View>
             </View>
           )}

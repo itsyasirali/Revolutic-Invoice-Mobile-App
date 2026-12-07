@@ -2,6 +2,7 @@ import type { StatementRange } from '@/features/customers/types/statement';
 
 const statementRangeOptions: { value: StatementRange; label: string }[] = [
   { value: 'all', label: 'All Time' },
+  { value: 'custom', label: 'Custom Date Range' },
   { value: 'today', label: 'Today' },
   { value: 'thisWeek', label: 'This Week' },
   { value: 'thisMonth', label: 'This Month' },
@@ -16,7 +17,6 @@ const statementRangeOptions: { value: StatementRange; label: string }[] = [
   { value: '3m', label: 'Last 3 Months' },
   { value: '6m', label: 'Last 6 Months' },
   { value: '1y', label: 'Last 1 Year' },
-  { value: 'custom', label: 'Custom' },
 ];
 
 export default statementRangeOptions;
