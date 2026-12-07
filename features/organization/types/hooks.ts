@@ -64,6 +64,7 @@ export interface UseOrganizationSetupReturn {
   loading: boolean;
   error: string | null;
   isAddingNewOrg: boolean;
+  limitReached: boolean;
   handleSubmit: () => Promise<void>;
   handleBack: () => void;
 }

@@ -16,9 +16,11 @@ import type { UseOrganizationSetupReturn } from '@/features/organization/types/h
 const useOrganizationSetup = (): UseOrganizationSetupReturn => {
   const router = useRouter();
   const { mode } = useLocalSearchParams<{ mode?: string }>();
-  const { hasOrganization, refreshOrganizations, setOrganization } = useOrganization();
+  const { hasOrganization, organizations, refreshOrganizations, setOrganization } = useOrganization();
 
   const isAddingNewOrg = hasOrganization || mode === 'new';
+  // Same limit as the API
+  const limitReached = mode === 'new' && organizations.length >= 2;
 
   // If user already has an active organization and didn't explicitly request to add a new one, go to Home
   useEffect(() => {
@@ -171,6 +173,7 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
     loading,
     error,
     isAddingNewOrg,
+    limitReached,
     handleSubmit,
     handleBack,
   };

@@ -20,6 +20,7 @@ import {
   TIMEZONES,
 } from '@/data/organizationSetupData';
 import { colors } from '@/lib/colors';
+import OrganizationContactForm from '@/features/organization/components/form/OrganizationContactForm';
 import type { LabelProps } from '@/features/organization/types/props';
 
 
@@ -49,6 +50,7 @@ const OrganizationSetupScreen = () => {
     zipCode, setZipCode,
     loading, error,
     isAddingNewOrg,
+    limitReached,
     handleSubmit,
     handleBack,
   } = useOrganizationSetup();
@@ -66,6 +68,8 @@ const OrganizationSetupScreen = () => {
     });
     return () => sub.remove();
   }, [isAddingNewOrg]);
+
+  if (limitReached) return <OrganizationContactForm onBack={handleBack} />;
 
   const toOptions = (list: string[]) => list.map((v) => ({ label: v, value: v }));
   const industryOptions = toOptions(INDUSTRIES);
