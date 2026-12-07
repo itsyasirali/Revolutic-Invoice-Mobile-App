@@ -11,7 +11,7 @@ import useExpenseForm from '@/features/expenses/hooks/form/useExpenseForm';
 import type { ExpenseFormProps } from '@/features/expenses/types/props';
 
 const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess }) => {
-  const { isEditing, customerOptions, categoryOptions, expenseDate, setExpenseDate, categoryName, setCategoryName, customerId, setCustomerId, description, setDescription, amount, setAmount, taxPercent, setTaxPercent, billable, setBillable, receipt, setReceipt, setRemoveReceipt, saving, error, existingReceipt, pickReceipt, handleSave } = useExpenseForm({ expense, onSuccess });
+  const { isEditing, customerOptions, categoryOptions, expenseDate, setExpenseDate, categoryName, setCategoryName, customerId, setCustomerId, projectId, setProjectId, projectOptions, description, setDescription, amount, setAmount, taxPercent, setTaxPercent, billable, setBillable, receipt, setReceipt, setRemoveReceipt, saving, error, existingReceipt, pickReceipt, handleSave } = useExpenseForm({ expense, onSuccess });
 
   return (
     <FormShell title={isEditing ? 'Edit Expense' : 'Add Expense'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
@@ -34,13 +34,22 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess 
       <InputField label="Amount *" value={amount} onChangeText={(v) => setAmount(sanitizeAmount(v))} placeholder="0.00" keyboardType="decimal-pad" />
       <InputField label="Tax %" value={taxPercent} onChangeText={(v) => setTaxPercent(sanitizeAmount(v))} placeholder="0" keyboardType="decimal-pad" />
       <SearchableDropdown
+        label="Project"
+        value={projectId}
+        options={projectOptions}
+        onSelect={(o) => setProjectId(o.value)}
+        clearable
+        onClear={() => setProjectId('')}
+        leftIcon={<Ionicons name="briefcase-outline" size={18} color={colors.primary} />}
+        containerStyle="mb-5"
+      />
+      <SearchableDropdown
         label="Customer"
         value={customerId}
         options={customerOptions}
         onSelect={(o) => setCustomerId(o.value)}
-        // Expenses already linked to a project must keep the project's customer.
-        disabled={!!expense?.projectId}
-        clearable={!expense?.projectId}
+        disabled={!!projectId}
+        clearable={!projectId}
         onClear={() => setCustomerId('')}
         leftIcon={<Ionicons name="person-outline" size={18} color={colors.primary} />}
         containerStyle="mb-5"

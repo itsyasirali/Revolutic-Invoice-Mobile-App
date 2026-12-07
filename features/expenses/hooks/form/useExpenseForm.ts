@@ -3,6 +3,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import useExpenseSave from '@/features/expenses/hooks/actions/useExpenseSave';
 import showToast from '@/lib/utils/toast';
 import useCustomerOptions from '@/hooks/common/data/useLookups/useCustomerOptions';
+import useProjectOptions from '@/hooks/common/data/useLookups/useProjectOptions';
 import useExpenseCategoryOptions from '@/hooks/common/data/useLookups/useExpenseCategoryOptions';
 import type { ExpenseFormProps } from '@/features/expenses/types/props';
 
@@ -16,7 +17,12 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
 
   const [expenseDate, setExpenseDate] = useState(String(expense?.expenseDate || today()).slice(0, 10));
   const [categoryName, setCategoryName] = useState<string | number>(expense?.category?.name ?? '');
-  const [customerId, setCustomerId] = useState<string | number>(expense?.customerId ?? '');
+  const [pickedCustomerId, setCustomerId] = useState<string | number>(expense?.customerId ?? '');
+  const [projectId, setProjectId] = useState<string | number>(expense?.projectId ?? '');
+  const { options: projectOptions, projects } = useProjectOptions();
+  // A project expense always belongs to the project's customer.
+  const customerId: string | number =
+    projects.find((p) => String(p.id) === String(projectId))?.customerId ?? pickedCustomerId;
   const [description, setDescription] = useState(expense?.description || '');
   const [amount, setAmount] = useState(expense?.amount != null ? String(expense.amount) : '');
   const [taxPercent, setTaxPercent] = useState(expense?.taxPercent != null ? String(expense.taxPercent) : '');
@@ -64,6 +70,7 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
         categoryName,
         ...(categoryName ? {} : { categoryId: null }),
         customerId: customerId || null,
+        projectId: projectId || null,
         currency,
         description,
         amount: Number(amount),
@@ -78,6 +85,7 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
         Object.entries(body).forEach(([k, v]) => {
           if (v !== null && v !== undefined && v !== '') form.append(k, String(v));
         });
+        if (!projectId) form.append('projectId', ''); // lets an edit remove the project
         if (receipt) form.append('attachment', { uri: receipt.uri, name: receipt.name, type: receipt.type } as any);
         if (removeReceipt && !receipt) form.append('removeAttachment', 'true');
         payload = form;
@@ -93,7 +101,7 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
     }
   };
 
-  return { isEditing, customerOptions, categoryOptions, expenseDate, setExpenseDate, categoryName, setCategoryName, customerId, setCustomerId, description, setDescription, amount, setAmount, taxPercent, setTaxPercent, billable, setBillable, receipt, setReceipt, setRemoveReceipt, saving, error, existingReceipt, pickReceipt, handleSave };
+  return { isEditing, customerOptions, categoryOptions, expenseDate, setExpenseDate, categoryName, setCategoryName, customerId, setCustomerId, projectId, setProjectId, projectOptions, description, setDescription, amount, setAmount, taxPercent, setTaxPercent, billable, setBillable, receipt, setReceipt, setRemoveReceipt, saving, error, existingReceipt, pickReceipt, handleSave };
 };
 
 export default useExpenseForm;

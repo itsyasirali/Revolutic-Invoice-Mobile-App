@@ -9,7 +9,7 @@ import ExpenseForm from '@/features/expenses/components/form/ExpenseForm';
 import useExpenseDetails from '@/features/expenses/hooks/details/useExpenseDetails';
 
 const ExpenseDetails = () => {
-  const { loading, reload, showEdit, setShowEdit, expense, handleBack, handleDelete, receiptUrl } = useExpenseDetails();
+  const { loading, reload, showEdit, setShowEdit, expense, handleBack, handleDelete, receiptUrl, canConvert, handleConvert } = useExpenseDetails();
 
   if (!loading && !expense) return null;
   const locked = !!expense?.invoiced;
@@ -21,6 +21,7 @@ const ExpenseDetails = () => {
       onBack={handleBack}
       onEdit={locked ? undefined : () => setShowEdit(true)}
       actions={[
+        ...(canConvert ? [{ label: 'Convert to Invoice', icon: 'receipt' as const, onPress: handleConvert }] : []),
         ...(receiptUrl ? [{ label: 'View Receipt', icon: 'attach-file' as const, onPress: () => Linking.openURL(receiptUrl) }] : []),
         ...(locked ? [] : [{ label: 'Delete', icon: 'delete-outline' as const, danger: true, onPress: handleDelete }]),
       ]}
@@ -36,6 +37,7 @@ const ExpenseDetails = () => {
         { label: 'Expense Number', value: expense?.expenseNumber },
         { label: 'Category', value: expense?.category?.name },
         { label: 'Customer', value: expense?.customer?.customerName || expense?.customer?.companyName },
+        { label: 'Project', value: expense?.projectRef?.name },
         { label: 'Amount', value: formatMoney(expense?.amount, expense?.currency) },
         { label: 'Tax', value: `${expense?.taxPercent ?? 0}% (${formatMoney(expense?.tax, expense?.currency)})` },
         { label: 'Total', value: formatMoney(expense?.total, expense?.currency) },
