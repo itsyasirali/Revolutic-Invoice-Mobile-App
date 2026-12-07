@@ -125,14 +125,14 @@ const useInvoicePreview = () => {
                 status: statusToSave,
                 customerId: displayInvoice.customerId?.id || displayInvoice.customerId,
                 items: displayInvoice.items.map((item: any) => ({
-                    itemId: item.itemId?.id || item.itemId || (item.id && typeof item.id === 'string' && item.id.length > 10 ? item.id : undefined),
+                    itemId: item.itemId?.id || item.itemId || undefined,
                     title: item.title,
                     description: item.description,
                     quantity: item.quantity,
                     rate: item.rate,
                     amount: item.amount,
                     unit: item.unit
-                })).filter((i: any) => i.itemId)
+                })).filter((i: any) => i.itemId || i.title) // typed, expense and time lines have no catalog item
             };
 
             delete payload.id;
@@ -145,7 +145,8 @@ const useInvoicePreview = () => {
             delete payload.customerAddress;
             delete payload.customerCurrency;
 
-            if (displayInvoice.id && displayInvoice.id !== 'preview') {
+            // An unsaved preview carries a placeholder id, not a number
+            if (Number(displayInvoice.id) > 0) {
                 await axios.put(`/api/invoices/${displayInvoice.id}`, { ...payload, status: statusToSave });
             } else {
                 await axios.post('/api/invoices', payload);

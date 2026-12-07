@@ -281,13 +281,16 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
           )}
         </View>
 
-        <Pressable
-          className={`p-4 rounded-xl items-center mb-12 ${customer ? 'bg-primary' : 'bg-gray-300'}`}
-          onPress={handlePreview}
-          disabled={loading || !customer}
-        >
-          <Text className="text-white font-bold text-base">Preview Invoice</Text>
-        </Pressable>
+        {/* Saving from the preview would not mark the converted record as billed */}
+        {!sourceUrl && (
+          <Pressable
+            className={`p-4 rounded-xl items-center mb-12 ${customer ? 'bg-primary' : 'bg-gray-300'}`}
+            onPress={handlePreview}
+            disabled={loading || !customer}
+          >
+            <Text className="text-white font-bold text-base">Preview Invoice</Text>
+          </Pressable>
+        )}
       </ScrollView>
     </View>
   );
