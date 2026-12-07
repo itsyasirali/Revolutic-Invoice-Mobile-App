@@ -114,7 +114,7 @@ const Settings: React.FC = () => {
           </Pressable>
 
           <Section>
-            <Row icon="person-outline" color={colors.primary} title="Profile Information" subtitle="Update your name, email and contact" onPress={handleGoProfile} />
+            <Row icon="person-outline" color={colors.primary} title="Profile Information" subtitle="Update your name and contact" onPress={handleGoProfile} />
             <Row icon="lock-closed-outline" color={colors.indigo[500]} title="Change Password" subtitle="Update your account password" onPress={handleGoPassword} last />
           </Section>
 

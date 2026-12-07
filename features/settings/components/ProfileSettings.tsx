@@ -70,6 +70,7 @@ const ProfileSettings: React.FC = () => {
             value={email}
             onChangeText={setEmail}
             placeholder="Enter your email"
+            editable={false}
             keyboardType="email-address"
             autoCapitalize="none"
           />
