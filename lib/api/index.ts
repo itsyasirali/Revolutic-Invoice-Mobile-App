@@ -81,8 +81,10 @@ axios.interceptors.response.use(
       await Promise.all([clearStoredToken(), clearStoredActiveOrgId()]);
     } else {
       // 4xx are expected user errors (validation, unverified email): log quietly, no red error screen.
-      const log = !error.response || error.response.status >= 500 ? console.error : console.log;
-      log('Response error:', error.response?.status, error.response?.data);
+      const log = error.response?.status >= 500 ? console.error : console.log;
+      // Without a response the server was never reached: show which address and why
+      if (!error.response) console.error('Cannot reach the API:', `${error.config?.baseURL ?? ''}${error.config?.url ?? ''}`, error.message);
+      else log('Response error:', error.response.status, error.response.data);
 
       if (error.response?.status === 404) {
         console.error('404 Error - Route not found:', error.config.url);
