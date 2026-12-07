@@ -24,7 +24,7 @@ const QuoteDetails = () => {
     actions.push({ label: 'Mark as Accepted', icon: 'check-circle-outline', onPress: () => transition('accept', 'accepted') });
     actions.push({ label: 'Mark as Declined', icon: 'cancel', onPress: () => transition('decline', 'declined') });
   }
-  if (status === 'Accepted' && !quote?.convertedInvoiceId) actions.push({ label: 'Convert to Invoice', icon: 'receipt', onPress: handleConvert });
+  if (['Draft', 'Sent', 'Viewed', 'Accepted'].includes(status) && !quote?.convertedInvoiceId) actions.push({ label: 'Convert to Invoice', icon: 'receipt', onPress: handleConvert });
   actions.push({ label: 'Clone Quote', icon: 'content-copy', onPress: handleClone });
   actions.push({ label: 'Delete', icon: 'delete-outline', danger: true, onPress: handleDelete });
 
