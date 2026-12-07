@@ -9,6 +9,7 @@ import useOrganization from '@/components/providers/OrganizationContext/useOrgan
 import updateCachedOrganization from '@/components/providers/OrganizationContext/updateCachedOrganization';
 import showToast from '@/lib/utils/toast';
 import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
+import maxOrganizationsPerUser from '@/features/organization/helpers/maxOrganizationsPerUser';
 import useOrganizationFields from '@/features/organization/hooks/form/useOrganizationFields';
 import type { UseOrganizationSetupReturn } from '@/features/organization/types/hooks';
 
@@ -19,8 +20,7 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
   const { hasOrganization, organizations, refreshOrganizations, setOrganization } = useOrganization();
 
   const isAddingNewOrg = hasOrganization || mode === 'new';
-  // Same limit as the API
-  const limitReached = mode === 'new' && organizations.length >= 2;
+  const limitReached = mode === 'new' && organizations.length >= maxOrganizationsPerUser;
 
   // If user already has an active organization and didn't explicitly request to add a new one, go to Home
   useEffect(() => {

@@ -8,15 +8,22 @@ import InputField from '@/components/ui/InputField';
 import StandardModal from '@/components/ui/StandardModal';
 import ListPageHeader from '@/components/ui/ListPageHeader';
 import OrganizationForm from '@/features/organization/components/form/OrganizationForm';
+import OrganizationContactForm from '@/features/organization/components/form/OrganizationContactForm';
+import maxOrganizationsPerUser from '@/features/organization/helpers/maxOrganizationsPerUser';
+import useDeleteOrganization from '@/features/organization/hooks/list/useDeleteOrganization';
 import { OrganizationData } from '@/features/organization/types/organization';
 import { colors as palette } from '@/lib/colors';
+import confirmDelete from '@/lib/utils/confirmDelete';
 
 const OrganizationList = () => {
   const router = useRouter();
   const { organization, organizations, loading, refreshOrganizations } = useOrganization();
+  const deleteOrganization = useDeleteOrganization();
   const [searchQuery, setSearchQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
+  const [editingOrganization, setEditingOrganization] = useState<OrganizationData | null>(null);
 
   const displayOrganizations = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -42,11 +49,35 @@ const OrganizationList = () => {
     });
   };
 
+  const handleAdd = () => {
+    if (organizations.length >= maxOrganizationsPerUser) {
+      setShowContactForm(true);
+      return;
+    }
+    setShowAddForm(true);
+  };
+
+  const closeOrganizationForm = () => {
+    setShowAddForm(false);
+    setEditingOrganization(null);
+  };
+
+  const handleDelete = (org: OrganizationData) => {
+    if (org.id === organization?.id) return;
+
+    confirmDelete({
+      title: 'Delete Organization',
+      message: `Are you sure you want to delete "${org.name}"? This action cannot be undone.`,
+      onConfirm: () => deleteOrganization(org),
+    });
+  };
+
   return (
     <View className="flex-1 bg-slate-100">
       <ListPageHeader
         title="Organizations"
-        onAddPress={() => setShowAddForm(true)}
+        onAddPress={handleAdd}
+        addLabel={organizations.length >= maxOrganizationsPerUser ? 'Request More' : 'New Organization'}
         onBackPress={() => (router.canGoBack() ? router.back() : router.replace('/settings' as any))}
       />
 
@@ -86,54 +117,84 @@ const OrganizationList = () => {
               const isCurrent = item.id === organization?.id;
               const badge = getStatusStyle(isCurrent ? 'Active' : 'Inactive');
               return (
-                <Pressable
-                  onPress={() => handleOpen(item)}
-                  className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2"
-                >
-                  <View className="flex-row items-center justify-between mb-3">
-                    <View className="flex-row items-center flex-1">
-                      <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
-                        <Text className="text-2xl font-extrabold text-primary">
-                          {item.name?.[0]?.toUpperCase()}
-                        </Text>
+                <View className="bg-white rounded-md mb-4 shadow-sm elevation-2 overflow-hidden">
+                  <Pressable onPress={() => handleOpen(item)} className="p-5">
+                    <View className="flex-row items-center justify-between mb-3">
+                      <View className="flex-row items-center flex-1">
+                        <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
+                          <Text className="text-2xl font-extrabold text-primary">
+                            {item.name?.[0]?.toUpperCase()}
+                          </Text>
+                        </View>
+                        <View className="flex-1">
+                          <Text className="text-xl font-bold mb-1 text-ink" numberOfLines={1}>
+                            {item.name}
+                          </Text>
+                        </View>
                       </View>
-                      <View className="flex-1">
-                        <Text className="text-xl font-bold mb-1 text-ink" numberOfLines={1}>
-                          {item.name}
-                        </Text>
-                      </View>
+
+                      {isCurrent && (
+                        <View className={`px-3 py-1 rounded-full border ${badge.bg} ${badge.border}`}>
+                          <Text className={`text-xs font-bold ${badge.text}`}>Selected</Text>
+                        </View>
+                      )}
                     </View>
 
-                    {/* Selected Badge */}
-                    {isCurrent && (
-                      <View className={`px-3 py-1 rounded-full border ${badge.bg} ${badge.border}`}>
-                        <Text className={`text-xs font-bold ${badge.text}`}>Selected</Text>
+                    <View className="mt-4 pt-4 flex-row justify-between border-t border-slate-100">
+                      <View className="flex-1 pr-2">
+                        <Text className="text-sm font-bold text-icon">Industry</Text>
+                        <Text className="text-lg font-bold text-ink" numberOfLines={1}>
+                          {item.industry || '—'}
+                        </Text>
                       </View>
-                    )}
-                  </View>
+                      <View>
+                        <Text className="text-sm font-bold text-icon">Currency</Text>
+                        <Text className="text-lg font-bold text-ink">{item.currency || '—'}</Text>
+                      </View>
+                    </View>
+                  </Pressable>
 
-                  {/* Divider */}
-                  <View className="mt-4 pt-4 flex-row justify-between border-t border-slate-100">
-                    <View className="flex-1 pr-2">
-                      <Text className="text-sm font-bold text-icon">Industry</Text>
-                      <Text className="text-lg font-bold text-ink" numberOfLines={1}>
-                        {item.industry || '—'}
+                  <View className="flex-row justify-end gap-5 px-5 pb-4">
+                    <Pressable
+                      onPress={() => setEditingOrganization(item)}
+                      className="flex-row items-center gap-1.5"
+                      accessibilityRole="button"
+                      accessibilityLabel={`Edit ${item.name}`}
+                    >
+                      <MaterialIcons name="edit" size={17} color={palette.primary} />
+                      <Text className="text-primary text-sm font-semibold">Edit</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={() => handleDelete(item)}
+                      disabled={isCurrent}
+                      className="flex-row items-center gap-1.5"
+                      accessibilityRole="button"
+                      accessibilityLabel={`Delete ${item.name}`}
+                      accessibilityState={{ disabled: isCurrent }}
+                    >
+                      <MaterialIcons name="delete-outline" size={18} color={isCurrent ? palette.icon : palette.danger} />
+                      <Text className={`text-sm font-semibold ${isCurrent ? 'text-icon' : 'text-danger'}`}>
+                        Delete
                       </Text>
-                    </View>
-                    <View>
-                      <Text className="text-sm font-bold text-icon">Currency</Text>
-                      <Text className="text-lg font-bold text-ink">{item.currency || '—'}</Text>
-                    </View>
+                    </Pressable>
                   </View>
-                </Pressable>
+                </View>
               );
             }}
           />
         )}
       </View>
 
-      <StandardModal visible={showAddForm} onClose={() => setShowAddForm(false)}>
-        <OrganizationForm onCancel={() => setShowAddForm(false)} onSuccess={() => setShowAddForm(false)} />
+      <StandardModal visible={showAddForm || !!editingOrganization} onClose={closeOrganizationForm}>
+        <OrganizationForm
+          organization={editingOrganization}
+          onCancel={closeOrganizationForm}
+          onSuccess={closeOrganizationForm}
+        />
+      </StandardModal>
+
+      <StandardModal visible={showContactForm} onClose={() => setShowContactForm(false)}>
+        <OrganizationContactForm onBack={() => setShowContactForm(false)} />
       </StandardModal>
     </View>
   );

@@ -6,23 +6,26 @@ export interface DetailTab {
   label: string;
 }
 
-/** Pill tabs for every detail screen, same style as the Total Revenue Week / Month / Year pills. */
 const DetailTabs: React.FC<{ tabs: DetailTab[]; active: string; onChange: (key: string) => void }> = ({
   tabs,
   active,
   onChange,
 }) => (
-  <View className="bg-white px-4 py-3 border-b border-slate-200">
-    <View className="flex-row items-center bg-slate-100 rounded-full p-[3px] border border-slate-200">
+  <View className="bg-white px-4 border-b border-slate-200">
+    <View className="flex-row">
       {tabs.map((tab) => {
         const isActive = active === tab.key;
         return (
           <Pressable
             key={tab.key}
             onPress={() => onChange(tab.key)}
-            className={`flex-1 items-center justify-center py-2 rounded-full ${isActive ? 'bg-primary' : ''}`}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: isActive }}
+            className={`flex-1 items-center justify-center py-3 border-b-2 ${
+              isActive ? 'border-primary' : 'border-transparent'
+            }`}
           >
-            <Text className={`text-[13px] ${isActive ? 'font-bold text-white' : 'font-medium text-muted'}`} numberOfLines={1}>
+            <Text className={`text-[13px] ${isActive ? 'font-bold text-primary' : 'font-medium text-muted'}`} numberOfLines={1}>
               {tab.label}
             </Text>
           </Pressable>

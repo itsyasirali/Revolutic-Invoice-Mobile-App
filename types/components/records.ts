@@ -60,6 +60,7 @@ export interface DetailPageHeaderProps {
 export interface ListPageHeaderProps {
   title: string;
   onAddPress: () => void;
+  addLabel?: string;
   /** The "..." menu (sort, import, export, refresh), shown next to the add button. */
   menu?: ListMenuProps;
   showBackButton?: boolean;
