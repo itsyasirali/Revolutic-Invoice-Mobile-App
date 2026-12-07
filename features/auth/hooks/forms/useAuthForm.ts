@@ -215,6 +215,7 @@ const useAuthForm = () => {
       return Alert.alert('Error', 'Please fill all fields.');
     if (password !== confirmPassword)
       return Alert.alert('Error', 'Passwords do not match.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return Alert.alert('Invalid email', 'Please enter a valid email address');
     // Same rule as the server, so the user gets feedback without a round trip.
     if (password.length < 8) return Alert.alert('Weak password', 'Password must be at least 8 characters long.');
     if (!/[A-Za-z]/.test(password)) return Alert.alert('Weak password', 'Password must contain at least one letter.');
