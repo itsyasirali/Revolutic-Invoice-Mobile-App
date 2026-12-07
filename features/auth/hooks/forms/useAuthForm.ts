@@ -26,6 +26,8 @@ const useAuthForm = () => {
   // Email verification (OTP) step shown after signup, or after a login on an unverified account.
   const [step, setStep] = useState<Step>('form');
   const [otp, setOtp] = useState('');
+  // True when the code step is unlocking an account after too many wrong passwords
+  const [unlocking, setUnlocking] = useState(false);
   const [resendIn, setResendIn] = useState(0);
 
   const router = useRouter();
@@ -171,6 +173,14 @@ const useAuthForm = () => {
         resetForm();
       }
     } catch (err: any) {
+      if (err.response?.status === 403 && /account locked/i.test(err.response?.data?.message || '')) {
+        setUnlocking(true);
+        setOtp('');
+        setStep('otp');
+        setResendIn(RESEND_SECONDS);
+        Alert.alert('Account locked', err.response.data.message);
+        return;
+      }
       if (err.response?.status === 403 && /verify your email/i.test(err.response?.data?.message || '')) {
         // Account exists but email isn't verified yet: send a fresh code and ask for it.
         await startVerification();
@@ -186,6 +196,7 @@ const useAuthForm = () => {
   // Sends (or re-sends) the signup verification code. Needs name/email/password from the form.
   const requestSignupCode = async () => {
     await axios.post('/api/auth/signup', { name: name.trim(), email: email.trim(), password });
+    setUnlocking(false);
     setOtp('');
     setStep('otp');
     setResendIn(RESEND_SECONDS);
@@ -224,7 +235,7 @@ const useAuthForm = () => {
     if (code.length !== 6) return Alert.alert('Verification', 'Enter the 6-digit code from your email.');
     setLoading(true);
     try {
-      const { data } = await axios.post('/api/auth/signup/verify', { email: email.trim(), otp: code });
+      const { data } = await axios.post(unlocking ? '/api/auth/otp/verify' : '/api/auth/signup/verify', { email: email.trim(), otp: code });
       if (data?.user) {
         await completeLogin(data);
         resetForm();
@@ -240,7 +251,12 @@ const useAuthForm = () => {
     if (resendIn > 0) return;
     setLoading(true);
     try {
-      await requestSignupCode();
+      if (unlocking) {
+        await axios.post('/api/auth/otp/request', { email: email.trim() });
+        setResendIn(RESEND_SECONDS);
+      } else {
+        await requestSignupCode();
+      }
       Alert.alert('Code sent', 'A new verification code has been sent to your email.');
     } catch (err: any) {
       Alert.alert('Verification', err?.response?.data?.message || 'Could not resend the code. Please try again.');

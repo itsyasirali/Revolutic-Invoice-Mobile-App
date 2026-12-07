@@ -8,6 +8,8 @@ import clearStoredActiveOrgId from '@/lib/native/activeOrg/clearStoredActiveOrgI
 // Configure axios defaults
 axios.defaults.baseURL = IP;
 axios.defaults.headers.common['Content-Type'] = 'application/json';
+// Tells the API to include the session token in sign-in responses
+axios.defaults.headers.common['x-client'] = 'mobile';
 
 const GET_CACHE_MS = 3000;
 const inflight = new Map<string, Promise<any>>();
