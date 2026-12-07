@@ -21,7 +21,11 @@ const billToHtml = ({ t, doc, isReceipt, colors, fonts, margins, contentWidth }:
   const top = HEADER_Y + margins.top - 35;
   const customer = doc.customer || {};
   const name = doc.customerName || customer.customerName || customer.companyName || customer.firstName || '';
-  const address = doc.customerAddress || customer.address || '';
+  const address = String(doc.customerAddress || customer.address || '')
+    .split(/[\r\n]+/)
+    .map((part) => part.trim().replace(/,+$/, ''))
+    .filter(Boolean)
+    .join(', ');
   return [
     t.billToLabel
       ? `<div class="abs" style="top:${top}pt;left:${margins.left}pt;font-size:${fonts.label}pt;font-weight:bold;color:${colors.text}">${esc(t.billToLabel)}</div>`
