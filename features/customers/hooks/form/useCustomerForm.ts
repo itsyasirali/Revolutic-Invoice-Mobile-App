@@ -91,6 +91,11 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
         if (customerType === 'Business' && !companyName) return Alert.alert('Error', 'Company name is required for business customers');
 
 
+        const emails = contacts.map((c) => (c.email || '').trim().toLowerCase()).filter(Boolean);
+        if (new Set(emails).size !== emails.length) {
+            return Alert.alert('Error', 'Each contact must have a different email address');
+        }
+
         const payload: Partial<Customer> = {
             customerType,
             companyName: customerType === 'Business' ? companyName : undefined,
