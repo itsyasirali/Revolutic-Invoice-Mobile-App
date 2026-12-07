@@ -180,11 +180,9 @@ const useInvoiceForm = (
         return items.reduce((acc, item) => acc + (item.amount || 0), 0);
     }, [items]);
 
-    // Shipping only applies to goods; a manual line without a catalog item counts as goods.
+    // Shipping applies only when a line is a catalog item of type Goods.
     const showShipping = items.some(
-        (row: any) =>
-            (row.itemId || row.title) &&
-            (itemOptions as any[]).find((it) => String(it.id) === String(row.itemId))?.type !== 'Service'
+        (row: any) => (itemOptions as any[]).find((it) => String(it.id) === String(row.itemId))?.type === 'Goods'
     );
     const shippingAmount = showShipping ? Math.max(0, parseFloat(shipping) || 0) : 0;
 

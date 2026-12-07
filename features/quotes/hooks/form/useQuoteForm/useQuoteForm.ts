@@ -40,9 +40,9 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
   const customer = customers.find((c: any) => String(c.id) === String(customerId));
   const currency = quote?.currency || customer?.currency || '';
 
-  // Shipping only applies to goods; a manual line without a catalog item counts as goods.
+  // Shipping applies only when a line is a catalog item of type Goods.
   const showShipping = lines.some(
-    (l: any) => (catalog as any[]).find((i) => String(i.id) === String(l.itemId))?.type !== 'Service'
+    (l: any) => (catalog as any[]).find((i) => String(i.id) === String(l.itemId))?.type === 'Goods'
   );
 
   // Same math as the server (the server remains the source of truth).
