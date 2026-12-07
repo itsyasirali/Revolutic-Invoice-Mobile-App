@@ -1,3 +1,4 @@
+import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
@@ -45,7 +46,7 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, 
         leftIcon={<Ionicons name="time-outline" size={18} color={colors.primary} />}
       />
       <InputField label="Date *" value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" />
-      <InputField label="Hourly Rate" value={hourlyRate} onChangeText={setHourlyRate} placeholder="Defaults to the project rate" keyboardType="numeric" />
+      <InputField label="Hourly Rate" value={hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="Defaults to the project rate" keyboardType="numeric" />
       <ToggleRow label="Billable" value={billable} onChange={setBillable} />
       <InputField
         label="Description"

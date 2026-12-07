@@ -1,3 +1,4 @@
+import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -40,9 +41,9 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess 
       <ChipSelect label="Status" options={STATUSES} value={status} onChange={setStatus} />
       <ChipSelect label="Billing Method" options={BILLING} value={billingMethod} onChange={setBillingMethod} />
       {billingMethod === 'Hourly' ? (
-        <InputField label="Hourly Rate" value={hourlyRate} onChangeText={setHourlyRate} placeholder="0.00" keyboardType="numeric" />
+        <InputField label="Hourly Rate" value={Number(hourlyRate) === 0 && !hourlyRate.includes(".") ? "" : hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="0.00" keyboardType="decimal-pad" />
       ) : (
-        <InputField label="Fixed Amount" value={fixedAmount} onChangeText={setFixedAmount} placeholder="0.00" keyboardType="numeric" />
+        <InputField label="Fixed Amount" value={Number(fixedAmount) === 0 && !fixedAmount.includes(".") ? "" : fixedAmount} onChangeText={(v) => setFixedAmount(sanitizeAmount(v))} placeholder="0.00" keyboardType="decimal-pad" />
       )}
       {!isEditing && (
         <View className="mb-2">
