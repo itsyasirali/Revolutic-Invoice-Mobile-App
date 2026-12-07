@@ -66,8 +66,11 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
   const handleSave = async () => {
     if (!customerId) return setError('Select a customer');
     if (!expiryDate) return setError('Expiry date is required');
-    const valid = lines.filter((l) => l.name.trim() && num(l.quantity) > 0);
+    // Skip only untouched rows; an incomplete one is reported, not silently dropped
+    const valid = lines.filter((l) => l.name.trim() || l.itemId || num(l.rate) > 0);
     if (valid.length === 0) return setError('Add at least one item');
+    if (valid.some((l) => !l.name.trim())) return setError('Every quote item needs a name');
+    if (valid.some((l) => num(l.quantity) <= 0)) return setError('Item quantity must be greater than 0');
     setSaving(true);
     setError(null);
     try {
