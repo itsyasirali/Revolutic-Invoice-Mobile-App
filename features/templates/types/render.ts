@@ -47,6 +47,8 @@ export interface RenderContext {
   fonts: RenderFonts;
   paper: { width: number; height: number };
   contentWidth: number;
+  /** Page margins in points, from the template */
+  margins: { top: number; bottom: number; left: number; right: number };
   isReceipt: boolean;
   money: (amount: unknown) => string;
   previousRemaining: number;

@@ -1,4 +1,4 @@
-import { DEFAULT_TEMPLATE, BORDER_COLOR, FOOTER_BG, MARGIN, PAPER, TEXT_COLOR } from '@/features/templates/helpers/render/constants';
+import { DEFAULT_TEMPLATE, BORDER_COLOR, FOOTER_BG, PAPER, TEXT_COLOR } from '@/features/templates/helpers/render/constants';
 import htmlToText from '@/features/templates/helpers/render/format/htmlToText';
 import num from '@/features/templates/helpers/render/format/num';
 import pickColor from '@/features/templates/helpers/render/format/pickColor';
@@ -28,6 +28,15 @@ const buildContext = (doc: RenderDoc, template?: RenderTemplate | null): RenderC
   const size = PAPER[t.paperSize as keyof typeof PAPER] || PAPER.A4;
   const landscape = String(t.orientation).toLowerCase() === 'landscape';
   const paper = landscape ? { width: size.height, height: size.width } : size;
+
+  // Template margins are in inches
+  const points = (inches: unknown) => Math.round(Math.min(1.5, Math.max(0.2, num(inches) || 0.5)) * 72);
+  const margins = {
+    top: points(t.margins?.top),
+    bottom: points(t.margins?.bottom),
+    left: points(t.margins?.left),
+    right: points(t.margins?.right),
+  };
 
   const base = num(t.fontSize) || 10;
   const fonts = {
@@ -80,7 +89,8 @@ const buildContext = (doc: RenderDoc, template?: RenderTemplate | null): RenderC
     colors,
     fonts,
     paper,
-    contentWidth: paper.width - MARGIN * 2,
+    margins,
+    contentWidth: paper.width - margins.left - margins.right,
     isReceipt: !!doc.isReceipt,
     money,
     previousRemaining,

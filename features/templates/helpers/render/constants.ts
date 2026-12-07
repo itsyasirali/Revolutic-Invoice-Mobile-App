@@ -1,7 +1,6 @@
 import type { RenderTemplate } from '@/features/templates/types/render';
 
 // Same geometry as the server PDF (points).
-export const MARGIN = 35;
 export const HEADER_Y = 110;
 export const TABLE_MIN_TOP = 180;
 export const HEADER_ROW_H = 20;
