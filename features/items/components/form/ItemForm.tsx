@@ -1,3 +1,4 @@
+import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from "react";
 import {
   View,
@@ -131,9 +132,9 @@ const ItemForm: React.FC<ItemFormProps> = ({
         <InputField
           label="Selling Price"
           value={sellingPrice}
-          onChangeText={setSellingPrice}
+          onChangeText={(text) => setSellingPrice(sanitizeAmount(text))}
           placeholder="0.00"
-          keyboardType="numeric"
+          keyboardType="decimal-pad"
         />
       </View>
     </ScrollView>
