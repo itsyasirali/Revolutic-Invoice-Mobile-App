@@ -5,6 +5,7 @@ const quoteTemplate = (template: any) => ({
   invoiceDateLabel: 'Quote Date',
   dueDateLabel: 'Expiry Date',
   balanceDueLabel: 'Total',
+  showTotal: false,
   showPreviousDue: false,
 });
 
