@@ -11,11 +11,10 @@ import { colors } from '@/lib/colors';
 import useProjectForm from '@/features/projects/hooks/form/useProjectForm';
 import type { ProjectFormProps } from '@/features/projects/types/props';
 
-const STATUSES = ['Active', 'On Hold', 'Completed'] as const;
 const BILLING = ['Hourly', 'Fixed'] as const;
 
 const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess }) => {
-  const { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, status, setStatus, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, tasks, setTasks, saving, error, handleSave } = useProjectForm({ project, onSuccess });
+  const { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, tasks, setTasks, saving, error, handleSave } = useProjectForm({ project, onSuccess });
 
   return (
     <FormShell title={isEditing ? 'Edit Project' : 'Add Project'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
@@ -38,7 +37,6 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess 
         inputStyle="text-ink text-base flex-1 h-24"
         textAlignVertical="top"
       />
-      <ChipSelect label="Status" options={STATUSES} value={status} onChange={setStatus} />
       <ChipSelect label="Billing Method" options={BILLING} value={billingMethod} onChange={setBillingMethod} />
       {billingMethod === 'Hourly' ? (
         <InputField label="Hourly Rate" value={Number(hourlyRate) === 0 && !hourlyRate.includes(".") ? "" : hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="0.00" keyboardType="decimal-pad" />

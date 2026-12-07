@@ -1,5 +1,4 @@
 import React from 'react';
-import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import formatMoney from '@/lib/utils/money/formatMoney';
 import formatDate from '@/lib/utils/money/formatDate';
 import StandardModal from '@/components/ui/StandardModal';
@@ -12,10 +11,9 @@ import useProjectDetails from '@/features/projects/hooks/details/useProjectDetai
 const hours = (minutes?: number) => `${((minutes || 0) / 60).toFixed(1)} h`;
 
 const ProjectDetails = () => {
-  const { setPayload, loading, reload, showEdit, setShowEdit, timePreset, setTimePreset, project, tasks, handleBack, syncStatus, handleSetStatus, handleDelete } = useProjectDetails();
+  const { setPayload, loading, reload, showEdit, setShowEdit, timePreset, setTimePreset, project, tasks, handleBack, handleDelete } = useProjectDetails();
 
   if (!loading && !project) return null;
-  const st = getStatusStyle(project?.status);
   const stats = project?.stats || {};
   const rate = project?.billingMethod === 'Fixed' ? project?.fixedAmount : project?.hourlyRate;
 
@@ -26,9 +24,6 @@ const ProjectDetails = () => {
       onBack={handleBack}
       onEdit={() => setShowEdit(true)}
       actions={[
-        project?.status === 'Completed'
-          ? { label: 'Reopen Project', icon: 'refresh' as const, onPress: () => handleSetStatus('Active') }
-          : { label: 'Mark as Completed', icon: 'check-circle-outline' as const, onPress: () => handleSetStatus('Completed') },
         { label: 'Delete', icon: 'delete-outline' as const, danger: true, onPress: handleDelete },
       ]}
       stats={[
@@ -37,7 +32,6 @@ const ProjectDetails = () => {
       ]}
       icon="briefcase-outline"
       name={project?.name || ''}
-      badge={project ? { label: project.status, ...st } : undefined}
       description={project?.description}
       extra={
         project ? (
@@ -46,9 +40,8 @@ const ProjectDetails = () => {
               projectId={project.id}
               tasks={tasks}
               onTasks={(update) => setPayload((p: any) => (p ? { ...p, tasks: update(p.tasks ?? []) } : p))}
-              timerEnabled={project.billingMethod === 'Hourly' && project.status !== 'Completed'}
+              timerEnabled={project.billingMethod === 'Hourly'}
               onTimerStop={(task, preset) => setTimePreset({ ...preset, taskId: task.id })}
-              onTasksChanged={syncStatus}
             />
           </>
         ) : null
@@ -56,7 +49,6 @@ const ProjectDetails = () => {
       rows={[
         { label: 'Project Number', value: project?.projectNumber },
         { label: 'Customer', value: project?.customer?.customerName || project?.customer?.companyName },
-        { label: 'Status', value: project?.status },
         { label: 'Billing Method', value: project?.billingMethod },
         { label: 'Hourly Rate', value: formatMoney(project?.hourlyRate, project?.currency) },
         { label: 'Fixed Amount', value: formatMoney(project?.fixedAmount, project?.currency) },

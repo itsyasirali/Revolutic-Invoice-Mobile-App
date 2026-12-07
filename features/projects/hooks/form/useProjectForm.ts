@@ -11,7 +11,6 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
   const [name, setName] = useState(project?.name || '');
   const [description, setDescription] = useState(project?.description || '');
   const [customerId, setCustomerId] = useState<string | number>(project?.customerId ?? '');
-  const [status, setStatus] = useState<string>(project?.status || 'Active');
   const [billingMethod, setBillingMethod] = useState<string>(project?.billingMethod || 'Hourly');
   const [hourlyRate, setHourlyRate] = useState(String(project?.hourlyRate ?? ''));
   const [fixedAmount, setFixedAmount] = useState(String(project?.fixedAmount ?? ''));
@@ -29,7 +28,6 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
         name: name.trim(),
         description,
         customerId: Number(customerId),
-        status,
         billingMethod,
         hourlyRate: Number(hourlyRate) || 0,
         fixedAmount: Number(fixedAmount) || 0,
@@ -45,7 +43,7 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
     }
   };
 
-  return { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, status, setStatus, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, tasks, setTasks, saving, error, handleSave };
+  return { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, tasks, setTasks, saving, error, handleSave };
 };
 
 export default useProjectForm;

@@ -9,7 +9,6 @@ const useProjectList = () => {
     url: '/api/projects',
     listKey: 'projects',
     searchText: (p) => `${p.name} ${p.projectNumber} ${p.customer?.customerName || ''} ${p.customer?.companyName || ''}`,
-    matchFilter: (p, f) => String(p.status || '').toLowerCase() === f,
   });
 
   const { rows, menu } = useProjectListMenu(list.visible, list.refresh);
