@@ -79,7 +79,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
 
       {/* ── Form Body ── */}
       <KeyboardScrollView
-        className="flex-1 bg-slate-100"
+        className="flex-1 bg-white"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}

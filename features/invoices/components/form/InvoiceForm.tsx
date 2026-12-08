@@ -55,7 +55,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
   } = useInvoiceForm(initialData, onSaveSuccess, sourceUrl, sourceBody);
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       <View className="px-4 py-5 bg-white border-b border-slate-200 flex-row justify-between items-center z-10">
         <Pressable onPress={onCancel}>
           <Text className="text-primary font-semibold text-base">Cancel</Text>
@@ -77,7 +77,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-100">
+        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-200">
           <InputField
             label="Invoice Number"
             value={invoiceNumber}
@@ -126,7 +126,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
           )}
         </View>
 
-        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-100">
+        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-200">
           <SearchableDropdown
             label="Customer *"
             value={customer?.id || ''}
@@ -139,7 +139,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
           />
         </View>
 
-        <View className="mb-4 bg-white p-4 rounded-md shadow-sm border border-slate-100">
+        <View className="mb-4 bg-white p-4 rounded-md shadow-sm border border-slate-200">
           <Text className="font-bold text-base mb-2 text-ink px-1">Items</Text>
           {items.map((item, index) => (
             <View key={item.id} className="mb-6 border-b border-slate-100 pb-4 last:border-0 last:pb-0 relative">
@@ -209,7 +209,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
           </Pressable>
         </View>
 
-        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-100">
+        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-200">
           <InputField
             label="Notes & Terms"
             value={notes}

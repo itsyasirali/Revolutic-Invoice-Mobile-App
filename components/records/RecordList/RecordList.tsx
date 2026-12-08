@@ -9,10 +9,10 @@ import type { RecordListProps } from '@/types/components/records';
 /** Same layout as the Customers list: header, search, filter tabs, card list. */
 function RecordList<T>(p: RecordListProps<T>) {
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       <ListPageHeader title={p.title} onAddPress={p.onAdd} menu={p.menu} />
 
-      <View className="px-4 py-3 bg-slate-100">
+      <View className="px-4 py-3 bg-white">
         <InputField
           label=""
           placeholder={p.searchPlaceholder}
@@ -25,7 +25,7 @@ function RecordList<T>(p: RecordListProps<T>) {
       </View>
 
       {p.filters && (
-        <View className="bg-slate-100 border-b border-gray-100 w-full">
+        <View className="bg-white border-b border-slate-200 w-full">
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -49,7 +49,7 @@ function RecordList<T>(p: RecordListProps<T>) {
 
       {p.header}
 
-      <View className="flex-1 bg-slate-100">
+      <View className="flex-1 bg-white">
         {p.loading && p.data.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />

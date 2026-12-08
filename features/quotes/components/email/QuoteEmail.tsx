@@ -32,8 +32,8 @@ const QuoteEmail = () => {
         </Pressable>
       </View>
 
-      <KeyboardScrollView className="flex-1 bg-slate-100" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">
+      <KeyboardScrollView className="flex-1 bg-white" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+        <View className="bg-white rounded-md border border-slate-200 p-4 mb-4">
           <Text className="text-sm font-semibold mb-2 text-ink">To</Text>
           <View className="flex-row flex-wrap mb-2">
             {to.map((e) => (
@@ -63,7 +63,7 @@ const QuoteEmail = () => {
           <InputField label="Bcc" value={bcc} onChangeText={setBcc} placeholder="Add BCC email" keyboardType="email-address" autoCapitalize="none" containerStyle="mb-0" />
         </View>
 
-        <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">
+        <View className="bg-white rounded-md border border-slate-200 p-4 mb-4">
           <InputField label="Subject" value={subject} onChangeText={setSubject} placeholder="Subject" />
           <InputField
             label="Message"
@@ -78,7 +78,7 @@ const QuoteEmail = () => {
           />
         </View>
 
-        <View className="bg-white rounded-md border border-slate-100 p-4 flex-row items-center justify-between">
+        <View className="bg-white rounded-md border border-slate-200 p-4 flex-row items-center justify-between">
           <View className="flex-row items-center flex-1">
             <Ionicons name="document-attach-outline" size={20} color={colors.muted} />
             <Text className="ml-2 text-ink">Attach quote PDF</Text>

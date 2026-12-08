@@ -34,7 +34,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
   const isActionLoading = loading || isFormLoading;
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       {/* Header */}
       <View className="bg-white border-b border-slate-200 px-4 py-5 flex-row justify-between items-center z-10">
         <Pressable onPress={onCancel}>

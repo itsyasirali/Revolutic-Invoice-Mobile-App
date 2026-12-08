@@ -12,7 +12,7 @@ const Home: React.FC = () => {
   const { isRefreshing, handleRefresh } = useDashboard();
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       {/* Fixed Dashboard Header */}
       <DashboardHeader />
 

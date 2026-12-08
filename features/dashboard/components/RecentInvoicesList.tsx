@@ -11,7 +11,7 @@ const RecentInvoicesList: React.FC<RecentInvoicesListProps> = (props) => {
   const { invoices, loading, handleInvoicePress } = useRecentInvoices(props);
 
   return (
-    <View className="bg-white rounded-md p-4 border border-slate-100 shadow-sm">
+    <View className="bg-white rounded-md p-4 border border-slate-200 shadow-sm">
       {/* Header */}
       <View className="flex-row items-center justify-between mb-3.5">
         <Text className="text-slate-900 font-bold text-[16px]">

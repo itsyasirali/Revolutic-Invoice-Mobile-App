@@ -58,7 +58,7 @@ const PaymentEmailCompose = () => {
     return (
         <SafeAreaView className="flex-1 bg-white">
             <View style={{ flex: 1 }}>
-                <View className="flex-row items-center justify-between px-4 pt-8 py-3 border-b border-gray-100 bg-white">
+                <View className="flex-row items-center justify-between px-4 pt-8 py-3 border-b border-slate-200 bg-white">
                     <Pressable onPress={handleGoBack}>
                         <Ionicons name="arrow-back" size={24} color={colors.ink} />
                     </Pressable>

@@ -37,7 +37,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
 
       <Text className="text-sm font-semibold mb-2 text-ink">Items</Text>
       {lines.map((l, i) => (
-        <View key={i} className="bg-white rounded-md border border-slate-100 p-3 mb-3">
+        <View key={i} className="bg-white rounded-md border border-slate-200 p-3 mb-3">
           <SearchableDropdown
             value={l.itemId}
             options={itemOptions}
@@ -83,7 +83,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
         </View>
       </View>
 
-      <View className="bg-white rounded-md border border-slate-100 p-4 mb-5">
+      <View className="bg-white rounded-md border border-slate-200 p-4 mb-5">
         <View className="flex-row justify-between mb-1">
           <Text className="text-muted">Subtotal</Text>
           <Text className="text-ink font-semibold">{formatMoney(totals.sub, currency)}</Text>

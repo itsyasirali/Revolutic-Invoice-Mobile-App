@@ -47,7 +47,7 @@ const ItemDetails: React.FC = () => {
 
   if (!itemData) {
     return (
-      <View className="flex-1 p-4 bg-slate-100 items-center justify-center">
+      <View className="flex-1 p-4 bg-white items-center justify-center">
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -64,7 +64,7 @@ const ItemDetails: React.FC = () => {
       />
 
       {/* Header stats section */}
-      <View className="bg-slate-100 px-4 py-4 flex-row border-b border-slate-200">
+      <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
         <View className="flex-1 pl-4">
           <Text className="text-muted text-sm uppercase mb-1">
             Selling Price
@@ -90,13 +90,13 @@ const ItemDetails: React.FC = () => {
 
       {/* Details tab content */}
       <ScrollView
-        className="flex-1 bg-slate-100"
+        className="flex-1 bg-white"
         contentContainerStyle={{ padding: 16 }}
       >
         {activeTab === "Overview" && (
         <>
         {/* Profile Card */}
-        <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
+        <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
           <View className="flex-row items-center mb-1">
             <Ionicons name="cube-outline" size={20} color={colors.muted} />
             <Text className="ml-2 text-2xl font-normal text-ink">
@@ -116,7 +116,7 @@ const ItemDetails: React.FC = () => {
         </View>
 
         {/* Accordion: More Information */}
-        <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 overflow-hidden">
+        <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
           <Pressable
             onPress={toggleExpandMoreInfo}
             className="flex-row justify-between items-center p-4 bg-white"
@@ -168,7 +168,7 @@ const ItemDetails: React.FC = () => {
         {activeTab === "Transactions" && <ItemTransactions itemId={itemData.id} />}
 
         {activeTab === "History" && (
-          <View className="bg-white p-4 rounded-md shadow-sm border border-slate-100">
+          <View className="bg-white p-4 rounded-md shadow-sm border border-slate-200">
             <View className="flex-row py-2 border-b border-slate-50">
               <Text className="text-muted flex-1">Created</Text>
               <Text className="text-ink text-base flex-1 text-right">{formatDate(itemData.createdAt) || "-"}</Text>
@@ -222,7 +222,7 @@ const ItemDetails: React.FC = () => {
           onPress={handleCloseMenu}
         >
           <View
-            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-100 py-2 min-w-[280px]"
+            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-200 py-2 min-w-[280px]"
             style={{ top: insets.top + 8 }}
           >
             <Pressable

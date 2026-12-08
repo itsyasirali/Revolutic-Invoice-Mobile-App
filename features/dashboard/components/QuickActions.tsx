@@ -68,7 +68,7 @@ const QuickActions: React.FC<QuickActionsProps> = (props) => {
 
   return (
     <>
-      <View className="bg-white rounded-md py-5 px-3 border border-slate-100 shadow-sm">
+      <View className="bg-white rounded-md py-5 px-3 border border-slate-200 shadow-sm">
         <View className="flex-row items-center justify-between">
           {actions.map((action) => (
             <Pressable

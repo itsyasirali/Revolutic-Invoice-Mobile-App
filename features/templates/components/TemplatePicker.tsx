@@ -39,7 +39,7 @@ const TemplatePicker: React.FC<TemplatePickerProps> = ({ label, value, options, 
             </Pressable>
           </View>
 
-          <ScrollView className="flex-1 bg-slate-50" contentContainerStyle={{ padding: 16, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
+          <ScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
             {options.map((o) => {
               const isSelected = String(o.value) === String(value);
               return (

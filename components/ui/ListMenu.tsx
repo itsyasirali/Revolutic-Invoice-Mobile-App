@@ -50,7 +50,7 @@ const ListMenu: React.FC<{ menu: ListMenuProps }> = ({ menu }) => {
       <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
         <Pressable style={{ flex: 1, backgroundColor: colors.scrim }} onPress={close}>
           <View
-            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-100 min-w-[260px] overflow-hidden"
+            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-200 min-w-[260px] overflow-hidden"
             style={{ top: insets.top + 8 }}
           >
             <Row

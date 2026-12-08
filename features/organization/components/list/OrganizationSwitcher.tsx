@@ -55,7 +55,7 @@ const OrganizationSwitcher: React.FC = () => {
 
       {/* ── Switcher sheet (StandardModal: same height as the Customer form) ── */}
       <StandardModal visible={isOpen} onClose={() => setIsOpen(false)}>
-        <View className="flex-1 bg-slate-100">
+        <View className="flex-1 bg-white">
           {/* Header: same bar as the create / edit forms (Cancel, title, action) */}
           <View className="flex-row justify-between items-center px-4 py-5 border-b border-slate-200 bg-white z-10">
             <Pressable onPress={() => setIsOpen(false)}>

@@ -30,7 +30,7 @@ const IncomeExpenseCard: React.FC = () => {
   }, [data, period, isWeekly]);
 
   return (
-    <View className="bg-white rounded-md p-4 border border-slate-100 shadow-sm">
+    <View className="bg-white rounded-md p-4 border border-slate-200 shadow-sm">
       <View className="flex-row items-start justify-between mb-3">
         <View className="flex-1 pr-2">
           <Text className="text-slate-900 font-bold text-[16px]">Income vs Expenses</Text>

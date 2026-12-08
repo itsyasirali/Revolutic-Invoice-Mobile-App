@@ -60,8 +60,8 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
         </View>
       )}
 
-      <ScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
-        <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">
+      <ScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+        <View className="bg-white rounded-md border border-slate-200 p-4 mb-4">
           <Text className="text-lg font-semibold text-ink">{customerName}</Text>
           <Text className="text-muted mb-4">{periodLabel}</Text>
           <SearchableDropdown
@@ -83,7 +83,7 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
           )}
         </View>
 
-        <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">
+        <View className="bg-white rounded-md border border-slate-200 p-4 mb-4">
           {rows[0]?.type === 'Opening Balance' && (
             <View className="flex-row justify-between mb-1">
               <Text className="text-muted">Opening Balance</Text>
@@ -104,7 +104,7 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
           </View>
         </View>
 
-        <View className="bg-white rounded-md border border-slate-100 overflow-hidden">
+        <View className="bg-white rounded-md border border-slate-200 overflow-hidden">
           <StatementTable rows={rows} />
         </View>
       </ScrollView>

@@ -74,7 +74,7 @@ const OrganizationList = () => {
   };
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       <ListPageHeader
         title="Organizations"
         onAddPress={handleAdd}
@@ -83,7 +83,7 @@ const OrganizationList = () => {
       />
 
       {/* Search Bar */}
-      <View className="px-4 py-3 bg-slate-100">
+      <View className="px-4 py-3 bg-white">
         <InputField
           label=""
           placeholder="Search organizations..."
@@ -95,7 +95,7 @@ const OrganizationList = () => {
         />
       </View>
 
-      <View className="flex-1 bg-slate-100">
+      <View className="flex-1 bg-white">
         {loading && displayOrganizations.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />

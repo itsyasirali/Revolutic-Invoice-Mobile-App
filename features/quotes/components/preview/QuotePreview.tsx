@@ -82,7 +82,7 @@ const QuotePreview = () => {
   const canSend = ['Draft', 'Sent', 'Viewed'].includes(quote.status);
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       <View className="bg-white px-4 pb-3 border-b border-slate-200 flex-row justify-between items-center" style={{ paddingTop: insets.top + 8 }}>
         <Pressable onPress={() => router.back()} hitSlop={8}>
           <Ionicons name="arrow-back" size={24} color={colors.black} />
@@ -97,7 +97,7 @@ const QuotePreview = () => {
         <DocumentPreview html={html} />
       </View>
 
-      <View className="flex-row gap-3 p-4 bg-slate-100" style={{ paddingBottom: insets.bottom + 12 }}>
+      <View className="flex-row gap-3 p-4 bg-white" style={{ paddingBottom: insets.bottom + 12 }}>
         <Pressable onPress={handlePDF} className="flex-1 bg-white border border-line py-3 rounded-md items-center flex-row justify-center">
           <Ionicons name="share-outline" size={20} color={colors.slate[700]} />
           <Text className="font-bold text-slate-700 ml-2">PDF</Text>

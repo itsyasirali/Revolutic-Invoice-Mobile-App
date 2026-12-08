@@ -29,7 +29,7 @@ const ImportBody: React.FC<Omit<ImportSheetProps, 'visible'>> = ({ kind, title, 
   const hasPreview = h.rows.length > 0;
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       <View className="flex-row justify-between items-center px-4 py-5 border-b border-slate-200 bg-white">
         <Pressable onPress={onClose}>
           <Text className="text-primary font-semibold text-base">{h.done ? 'Close' : 'Cancel'}</Text>
@@ -72,7 +72,7 @@ const ImportBody: React.FC<Omit<ImportSheetProps, 'visible'>> = ({ kind, title, 
             <Text className="text-xs font-bold text-icon uppercase tracking-wider mt-5 mb-2 px-1">
               Preview · {h.toSave} to import{h.existing ? `, ${h.existing} already exist` : ''}
             </Text>
-            <View className="bg-white rounded-md border border-gray-100">
+            <View className="bg-white rounded-md border border-slate-200">
               {h.rows.map((r, i) => {
                 const st = STATUS_STYLE[h.statuses[i] ?? 'new'];
                 const issue = h.issues.find((e) => e.index === i);
@@ -104,7 +104,7 @@ const ImportBody: React.FC<Omit<ImportSheetProps, 'visible'>> = ({ kind, title, 
       </ScrollView>
 
       {hasPreview && (
-        <View className="bg-white border-t border-gray-100 px-4 py-3 flex-row">
+        <View className="bg-white border-t border-slate-200 px-4 py-3 flex-row">
           <Pressable onPress={h.reset} className="px-5 py-3 rounded-md border border-gray-200 mr-3">
             <Text className="text-slate-600 font-semibold">Clear</Text>
           </Pressable>

@@ -42,7 +42,7 @@ const Row: React.FC<RowProps> = ({ icon, color = colors.primary, title, subtitle
 
 const Section: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <View className="mb-4">
-    <View className="bg-white rounded-md border border-slate-100 shadow-sm overflow-hidden">{children}</View>
+    <View className="bg-white rounded-md border border-slate-200 shadow-sm overflow-hidden">{children}</View>
   </View>
 );
 
@@ -69,7 +69,7 @@ const Settings: React.FC = () => {
     ]);
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       {/* Header */}
       <View className="flex-row items-center px-4 pb-2" style={{ paddingTop: insets.top + 12 }}>
         <Pressable onPress={handleBack} className="w-9 h-9 rounded-full items-center justify-center active:bg-slate-200 -ml-2" hitSlop={8}>

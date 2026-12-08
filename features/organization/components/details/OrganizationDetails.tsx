@@ -41,7 +41,7 @@ const OrganizationDetails: React.FC = () => {
 
   if (!data) {
     return (
-      <View className="flex-1 p-4 bg-slate-100 items-center justify-center">
+      <View className="flex-1 p-4 bg-white items-center justify-center">
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -68,7 +68,7 @@ const OrganizationDetails: React.FC = () => {
       <DetailPageHeader title={data.name} onBack={handleBack} onEdit={() => setShowEditForm(true)} />
 
       {/* Header stats section */}
-      <View className="bg-slate-100 px-4 py-4 flex-row border-b border-slate-200">
+      <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
         <View className="flex-1 pl-4">
           <Text className="text-muted text-sm uppercase mb-1">Industry</Text>
           <Text className="text-2xl font-bold text-ink" numberOfLines={1}>
@@ -77,9 +77,9 @@ const OrganizationDetails: React.FC = () => {
         </View>
       </View>
 
-      <ScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
+      <ScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16 }}>
         {/* Profile Card */}
-        <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
+        <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
           <View className="flex-row items-center mb-1">
             <Ionicons name="business-outline" size={20} color={colors.muted} />
             <Text className="ml-2 text-2xl font-normal text-ink flex-shrink" numberOfLines={1}>
@@ -95,7 +95,7 @@ const OrganizationDetails: React.FC = () => {
         </View>
 
         {/* Accordion: More Information */}
-        <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 overflow-hidden">
+        <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
           <Pressable
             onPress={() => setExpandMoreInfo((v) => !v)}
             className="flex-row justify-between items-center p-4 bg-white"

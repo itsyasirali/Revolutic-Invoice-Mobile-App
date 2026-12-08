@@ -53,7 +53,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
 
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       {/* Pinned Header */}
       <View className="flex-row justify-between items-center px-4 py-5 border-b border-slate-200 bg-white z-10">
         <Pressable onPress={onCancel}>
@@ -72,7 +72,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
       </View>
 
       <KeyboardScrollView
-        className="flex-1 bg-slate-100"
+        className="flex-1 bg-white"
         contentContainerStyle={{ paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}

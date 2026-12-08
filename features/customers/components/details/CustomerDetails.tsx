@@ -57,14 +57,14 @@ const CustomerDetails: React.FC = () => {
 
   if (!customerData) {
     return (
-      <View className="flex-1 p-4 bg-slate-100 items-center justify-center">
+      <View className="flex-1 p-4 bg-white items-center justify-center">
         <Text className="text-muted">Loading...</Text>
       </View>
     );
   }
 
   const renderHeaderStats = () => (
-    <View className="bg-slate-100 px-4 py-4 flex-row border-b border-slate-200">
+    <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
       <View className="flex-1 pl-4">
         <Text className="text-muted text-sm uppercase mb-1">Received</Text>
         <Text className="text-2xl font-bold text-ink">
@@ -166,7 +166,7 @@ const CustomerDetails: React.FC = () => {
           onPress={handleCloseMenu}
         >
           <View
-            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-100 py-2 min-w-[280px]"
+            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-200 py-2 min-w-[280px]"
             style={{ top: insets.top + 8 }}
           >
             <Pressable

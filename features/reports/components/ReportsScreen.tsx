@@ -37,7 +37,7 @@ const Section: React.FC<{ title: string; hint?: string; right?: React.ReactNode;
   right,
   children,
 }) => (
-  <View className="bg-white rounded-md border border-slate-100 shadow-sm p-4 mb-4">
+  <View className="bg-white rounded-md border border-slate-200 shadow-sm p-4 mb-4">
     <View className="flex-row items-start justify-between mb-3">
       <View className="flex-1 pr-2">
         <Text className="text-base font-bold text-ink">{title}</Text>
@@ -56,7 +56,7 @@ const Kpi: React.FC<{
   color: string;
   caption?: string;
 }> = ({ label, value, icon, color, caption }) => (
-  <View className="flex-1 bg-white rounded-md border border-slate-100 shadow-sm p-4">
+  <View className="flex-1 bg-white rounded-md border border-slate-200 shadow-sm p-4">
     <View className="flex-row items-center justify-between mb-3">
       <Text className="text-xs font-semibold text-muted uppercase tracking-wide flex-1" numberOfLines={1}>
         {label}
@@ -143,9 +143,9 @@ const ReportsScreen: React.FC = () => {
   const profitPositive = (s?.netProfit ?? 0) >= 0;
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       {/* Header */}
-      <View className="px-4 pb-2 bg-slate-100" style={{ paddingTop: insets.top + 3 }}>
+      <View className="px-4 pb-2 bg-white" style={{ paddingTop: insets.top + 3 }}>
         <View className="flex-row items-center h-12">
           <Pressable
             onPress={openSidebar}
@@ -167,7 +167,7 @@ const ReportsScreen: React.FC = () => {
       </View>
 
       {/* Tabs (same look as the list filter tabs) */}
-      <View className="bg-slate-100 border-b border-gray-100 w-full">
+      <View className="bg-white border-b border-slate-200 w-full">
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -361,7 +361,7 @@ const ReportsScreen: React.FC = () => {
       <Modal visible={pickerOpen} transparent animationType="fade" onRequestClose={() => setPickerOpen(false)}>
         <Pressable className="flex-1 bg-black/30" onPress={() => setPickerOpen(false)}>
           <View
-            className="absolute right-4 bg-white rounded-md shadow-xl border border-slate-100 py-1 min-w-[220px]"
+            className="absolute right-4 bg-white rounded-md shadow-xl border border-slate-200 py-1 min-w-[220px]"
             style={{ top: insets.top + 56 }}
           >
             {RANGES.map((r, i) => {

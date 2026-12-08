@@ -79,7 +79,7 @@ const OrganizationSetupScreen = () => {
   const timezoneOptions = toOptions(TIMEZONES);
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       {/* ── Header ── */}
       <View
         className="px-4 pb-2 flex-row items-center"

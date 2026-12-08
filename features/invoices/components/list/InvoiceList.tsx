@@ -34,11 +34,11 @@ const InvoiceList = () => {
 
 
     return (
-        <View className="flex-1 bg-slate-100">
+        <View className="flex-1 bg-white">
             <ListPageHeader title="Invoices" onAddPress={handleOpenAdd} menu={menu} />
 
             {/* Search Bar */}
-            <View className="px-4 py-3 bg-slate-100">
+            <View className="px-4 py-3 bg-white">
                 <InputField
                     label=""
                     placeholder="Search invoices..."
@@ -51,7 +51,7 @@ const InvoiceList = () => {
             </View>
 
             {/* Filter Tabs */}
-            <View className="bg-slate-100 border-b border-gray-100 w-full">
+            <View className="bg-white border-b border-slate-200 w-full">
                 <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}
@@ -78,7 +78,7 @@ const InvoiceList = () => {
             </View>
 
             {/* List */}
-            <View className="flex-1 bg-slate-100">
+            <View className="flex-1 bg-white">
                 {loading && invoices.length === 0 ? (
                     <View className="flex-1 justify-center items-center">
                         <ActivityIndicator size="large" color={palette.primary} />
@@ -112,7 +112,7 @@ const InvoiceList = () => {
                               return (
                                   <Pressable
                                       onPress={() => handleInvoicePress(item)}
-                                      className="bg-white rounded-md mb-4 p-5 shadow-sm border border-slate-100"
+                                      className="bg-white rounded-md mb-4 p-5 shadow-sm border border-slate-200"
                                   >
                                       <View className="flex-row items-center justify-between mb-3">
                                           <View className="flex-row items-center flex-1">

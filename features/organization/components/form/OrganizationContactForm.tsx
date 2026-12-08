@@ -13,8 +13,8 @@ const OrganizationContactForm = ({ onBack }: { onBack: () => void }) => {
   const form = useOrganizationContact();
 
   return (
-    <View className="flex-1 bg-slate-100">
-      <View className="flex-row justify-between items-center px-4 py-3.5 border-b border-gray-100 bg-white">
+    <View className="flex-1 bg-white">
+      <View className="flex-row justify-between items-center px-4 py-3.5 border-b border-slate-200 bg-white">
         <Pressable onPress={onBack} disabled={form.loading}>
           <Text className="text-slate-600 font-medium text-base">Cancel</Text>
         </Pressable>
@@ -31,7 +31,7 @@ const OrganizationContactForm = ({ onBack }: { onBack: () => void }) => {
       </View>
 
       <KeyboardAwareScrollView
-        className="flex-1 bg-slate-100"
+        className="flex-1 bg-white"
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 32 }}
       >

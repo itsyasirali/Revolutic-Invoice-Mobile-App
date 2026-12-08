@@ -32,12 +32,12 @@ const CustomerList = () => {
 
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       <ListPageHeader title="Customers" onAddPress={handleOpenAdd} menu={menu} />
 
 
       {/* Search Bar */}
-      <View className="px-4 py-3 bg-slate-100">
+      <View className="px-4 py-3 bg-white">
         <InputField
           label=""
           placeholder="Search customers..."
@@ -50,7 +50,7 @@ const CustomerList = () => {
       </View>
 
       {/* Filter Tabs */}
-      <View className="bg-slate-100 border-b border-gray-100 w-full">
+      <View className="bg-white border-b border-slate-200 w-full">
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -79,7 +79,7 @@ const CustomerList = () => {
         </ScrollView>
       </View>
 
-      <View className="flex-1 bg-slate-100">
+      <View className="flex-1 bg-white">
         {loading && displayCustomers.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />

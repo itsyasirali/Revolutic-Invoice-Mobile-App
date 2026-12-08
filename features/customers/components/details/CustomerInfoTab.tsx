@@ -18,9 +18,9 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
     footer,
 }) => {
     return (
-        <ScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
+        <ScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16 }}>
             {/* Profile Card */}
-            <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
+            <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
                 <View className="flex-row items-center mb-1">
                     <Ionicons name="person-outline" size={20} color={colors.muted} />
                     <Text className="ml-2 text-2xl font-normal text-ink">
@@ -52,7 +52,7 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
             </View>
 
             {/* Accordion: More Information */}
-            <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 overflow-hidden">
+            <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
                 <Pressable
                     onPress={() => setExpandMoreInfo(!expandMoreInfo)}
                     className="flex-row justify-between items-center p-4 bg-white"
@@ -82,7 +82,7 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
             </View>
 
             {/* Accordion: Contact Persons */}
-            <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 overflow-hidden">
+            <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
                 <Pressable
                     onPress={() => setExpandContacts(!expandContacts)}
                     className="flex-row justify-between items-center p-4 bg-white"

@@ -51,7 +51,7 @@ const QuoteDetails = () => {
       extra={
         <>
         {items.length > 0 ? (
-          <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 p-4">
+          <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 p-4">
             <Text className="text-lg font-semibold text-ink mb-2">Items</Text>
             {items.map((it, i) => (
               <View key={it.id ?? i} className="flex-row justify-between py-2 border-b border-slate-50">

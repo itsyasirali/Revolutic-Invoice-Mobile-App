@@ -52,7 +52,7 @@ const InvoiceDetail: React.FC = () => {
 
   if (!invoiceData) {
     return (
-      <View className="flex-1 p-4 bg-slate-100 items-center justify-center">
+      <View className="flex-1 p-4 bg-white items-center justify-center">
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -69,7 +69,7 @@ const InvoiceDetail: React.FC = () => {
       />
 
       {/* Header Stats */}
-      <View className="bg-slate-100 px-4 py-4 flex-row border-b border-slate-200">
+      <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
         <View className="flex-1 pl-4">
           <Text className="text-muted text-sm uppercase mb-1">
             Total Amount
@@ -117,7 +117,7 @@ const InvoiceDetail: React.FC = () => {
           </View>
 
           {/* Metadata Card */}
-          <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-100">
+          <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-200">
             <View className="flex-row justify-between items-start mb-6">
               <View>
                 <Text className="text-muted text-sm mb-1">
@@ -160,7 +160,7 @@ const InvoiceDetail: React.FC = () => {
           </View>
 
           {/* Items Card */}
-          <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-100">
+          <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-200">
             <Text className="font-bold text-lg mb-4 text-ink">
               Items ({invoiceData.items?.length || 0})
             </Text>
@@ -187,7 +187,7 @@ const InvoiceDetail: React.FC = () => {
           </View>
 
           {/* Totals Card */}
-          <View className="bg-white rounded-md p-5 mb-6 shadow-sm border border-slate-100">
+          <View className="bg-white rounded-md p-5 mb-6 shadow-sm border border-slate-200">
             <View className="flex-row justify-between mb-3">
               <Text className="text-slate-600 font-medium text-base">
                 Sub Total
@@ -221,7 +221,7 @@ const InvoiceDetail: React.FC = () => {
               More Information
             </Text>
             {invoiceData.notes ? (
-              <View className="bg-white rounded-md p-5 shadow-sm border border-slate-100">
+              <View className="bg-white rounded-md p-5 shadow-sm border border-slate-200">
                 <RenderHtml
                   contentWidth={width - 72}
                   source={{ html: invoiceData.notes }}
@@ -260,7 +260,7 @@ const InvoiceDetail: React.FC = () => {
       >
         <Pressable style={{ flex: 1 }} onPress={handleCloseMenu}>
           <View
-            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-100 py-2 min-w-[280px]"
+            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-200 py-2 min-w-[280px]"
             style={{ top: insets.top + 8 }}
           >
             <Pressable

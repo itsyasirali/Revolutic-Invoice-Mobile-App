@@ -17,7 +17,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
 
   if (p.loading) {
     return (
-      <View className="flex-1 p-4 bg-slate-100 items-center justify-center">
+      <View className="flex-1 p-4 bg-white items-center justify-center">
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -32,7 +32,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
         onMenu={p.actions?.length ? () => setMenu(true) : undefined}
       />
 
-      <View className="bg-slate-100 px-4 py-4 flex-row border-b border-slate-200">
+      <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
         {p.stats.map((s, i) => (
           <View key={s.label} className={`flex-1 ${i === 0 ? 'pl-4' : 'pr-4 border-l pl-4 border-icon'}`}>
             <Text className="text-muted text-sm uppercase mb-1">{s.label}</Text>
@@ -44,8 +44,8 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
       </View>
 
       <KeyboardLift>
-        <KeyboardScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
-          <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
+        <KeyboardScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16 }}>
+          <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
             <View className="flex-row items-center mb-1">
               <Ionicons name={p.icon} size={20} color={colors.muted} />
               <Text className="ml-2 text-2xl font-normal text-ink flex-shrink" numberOfLines={1}>
@@ -62,7 +62,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
 
           {p.extra}
 
-          <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 overflow-hidden">
+          <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
             <Pressable onPress={() => setExpand((v) => !v)} className="flex-row justify-between items-center p-4 bg-white">
               <View className="flex-row items-center">
                 <MaterialIcons name="grid-view" size={20} color={colors.slate[600]} />
@@ -90,7 +90,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
       <Modal visible={menu} transparent animationType="fade" onRequestClose={() => setMenu(false)}>
         <Pressable style={{ flex: 1, backgroundColor: colors.scrim }} onPress={() => setMenu(false)}>
           <View
-            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-100 py-2 min-w-[280px]"
+            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-200 py-2 min-w-[280px]"
             style={{ top: insets.top + 8 }}
           >
             {p.actions?.map((a, i) => (

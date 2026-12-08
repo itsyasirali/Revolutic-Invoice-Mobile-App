@@ -35,7 +35,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
   } = useItemForm(item, onSaveSuccess || onSuccess || onCancel);
 
   return (
-    <View className="flex-1 bg-slate-100">
+    <View className="flex-1 bg-white">
       {/* Pinned Header */}
       <View
         className="flex-row justify-between items-center px-4 py-5 border-b border-slate-200 bg-white z-10"
@@ -56,7 +56,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
       </View>
 
       <KeyboardScrollView
-        className="flex-1 bg-slate-100"
+        className="flex-1 bg-white"
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingBottom: 32 }}

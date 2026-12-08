@@ -5,7 +5,7 @@ import type { FormShellProps } from '@/types/components/records';
 
 /** Pinned Cancel / Title / Save header + scrolling body, same as ItemForm. */
 const FormShell: React.FC<FormShellProps> = ({ title, saving, isEditing, onCancel, onSave, error, children }) => (
-  <View className="flex-1 bg-slate-100">
+  <View className="flex-1 bg-white">
     <View className="flex-row justify-between items-center px-4 py-5 border-b border-slate-200 bg-white z-10">
       <Pressable onPress={onCancel}>
         <Text className="text-primary font-semibold text-base">Cancel</Text>
@@ -18,7 +18,7 @@ const FormShell: React.FC<FormShellProps> = ({ title, saving, isEditing, onCance
       </Pressable>
     </View>
     <KeyboardScrollView
-      className="flex-1 bg-slate-100"
+      className="flex-1 bg-white"
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ paddingBottom: 32 }}
