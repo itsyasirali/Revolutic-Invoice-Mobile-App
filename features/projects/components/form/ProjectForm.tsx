@@ -68,8 +68,8 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess 
                     </Pressable>
                   )}
                 </View>
-                <InputField label="Task Name" value={task.name} onChangeText={(v: string) => update({ name: v })} placeholder="Task name" />
-                <InputField label="Description" value={task.description} onChangeText={(v: string) => update({ description: v })} placeholder="Optional" />
+                <InputField label="Task Name" value={task.name} onChangeText={(v: string) => update({ name: v })} placeholder="Enter task name" />
+                <InputField label="Description" value={task.description} onChangeText={(v: string) => update({ description: v })} placeholder="Enter description (optional)" />
                 <ToggleRow label="Billable" value={task.billable} onChange={(v) => update({ billable: v })} />
               </View>
             );

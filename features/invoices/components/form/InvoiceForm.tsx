@@ -182,7 +182,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
                     label=""
                     value={item.unit}
                     onChangeText={(val) => handleItemChange(item.id, 'unit', val)}
-                    placeholder="Unit"
+                    placeholder="Enter unit"
                     containerStyle="mb-0"
                     editable={false}
                     inputStyle="bg-slate-100 text-muted"
@@ -214,7 +214,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
             label="Notes & Terms"
             value={notes}
             onChangeText={setNotes}
-            placeholder="Enter notes and terms here..."
+            placeholder="Enter notes and terms"
             multiline
             numberOfLines={4}
             inputStyle="min-h-[100px]"

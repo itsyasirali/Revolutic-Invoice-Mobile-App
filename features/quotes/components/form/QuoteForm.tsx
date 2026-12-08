@@ -33,7 +33,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
           <DateTimeField label="Expiry Date *" value={expiryDate} onChange={setExpiryDate} minimumDate={quoteDate ? new Date(`${quoteDate}T00:00:00`) : undefined} />
         </View>
       </View>
-      <InputField label="Reference Number" value={referenceNumber} onChangeText={setReferenceNumber} placeholder="Optional" />
+      <InputField label="Reference Number" value={referenceNumber} onChangeText={setReferenceNumber} placeholder="Enter reference number" />
 
       <Text className="text-sm font-semibold mb-2 text-ink">Items</Text>
       {lines.map((l, i) => (
@@ -47,7 +47,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
           <InputField
             value={l.name}
             onChangeText={(v) => setLine(i, { name: v })}
-            placeholder="Item name"
+            placeholder="Enter item name"
             containerStyle="mb-3"
           />
           <View className="flex-row gap-2">
@@ -106,7 +106,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
         label="Notes"
         value={notes}
         onChangeText={setNotes}
-        placeholder="Notes visible on the quote"
+        placeholder="Enter notes"
         multiline
         numberOfLines={3}
         inputStyle="text-ink text-base flex-1 h-20"
@@ -116,7 +116,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
         label="Terms & Conditions"
         value={terms}
         onChangeText={setTerms}
-        placeholder="Payment terms, validity..."
+        placeholder="Enter terms and conditions"
         multiline
         numberOfLines={3}
         inputStyle="text-ink text-base flex-1 h-20"

@@ -15,7 +15,7 @@ const Otp = ({ form }: FormProps) => {
       <Text className="text-muted text-sm mb-5">We sent a 6-digit code to {email.trim()}. It expires in 5 minutes.</Text>
       <InputField
         label="Verification code"
-        placeholder="123456"
+        placeholder="Enter 6-digit code"
         value={otp}
         onChangeText={changeOtp}
         keyboardType="number-pad"

@@ -38,7 +38,10 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
     handleLocationChange,
     province,
     setProvince,
-    provincesList,
+    countryNames,
+    states,
+    cities,
+    canSubmit,
     currency,
     setCurrency,
     timeZone,
@@ -63,6 +66,11 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
       return;
     }
 
+    if (!canSubmit) {
+      setError('Please complete all required fields');
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
@@ -71,7 +79,7 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
         ? [streetAddress, city, province, location, zipCode]
             .filter(Boolean)
             .join(', ')
-        : location;
+        : [city, province, location].filter(Boolean).join(', ');
 
       const response = await axios.post('/api/organizations', {
         name: organizationName.trim(),
@@ -80,6 +88,7 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
         address: fullAddress || undefined,
         businessLocation: location,
         stateProvince: province || undefined,
+        city,
         language: 'English',
         timeZone,
       });
@@ -114,6 +123,7 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
       setLoading(false);
     }
   }, [
+    canSubmit,
     organizationName,
     showAddress,
     streetAddress,
@@ -157,7 +167,9 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
     handleLocationChange,
     province,
     setProvince,
-    provincesList,
+    countryNames,
+    states,
+    cities,
     currency,
     setCurrency,
     timeZone,

@@ -85,7 +85,7 @@ DropdownItemRow.displayName = "DropdownItemRow";
 
 const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   label,
-  placeholder = "Select",
+  placeholder,
   value,
   options = [],
   onSelect,
@@ -100,6 +100,8 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   onClear,
   onCreate,
 }) => {
+  // "Industry *" -> "Select industry"
+  const prompt = placeholder ?? (label ? `Select ${label.replace(/\s*\*$/, "").toLowerCase()}` : "Select");
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const insets = useSafeAreaInsets();
@@ -225,7 +227,7 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
         onPress={handleOpen}
         disabled={disabled}
         accessibilityRole="button"
-        accessibilityLabel={label || placeholder}
+        accessibilityLabel={label || prompt}
         className={`flex-row items-center justify-between px-4 h-14 rounded-md border bg-slate-50 ${
           error
             ? "border-danger"
@@ -250,7 +252,7 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
               }`}
               numberOfLines={1}
             >
-              {selectedOption ? selectedOption.label : placeholder}
+              {selectedOption ? selectedOption.label : prompt}
             </Text>
             {selectedOption?.initials && selectedOption.sublabel ? (
               <Text className="text-xs text-icon" numberOfLines={1}>{selectedOption.sublabel}</Text>

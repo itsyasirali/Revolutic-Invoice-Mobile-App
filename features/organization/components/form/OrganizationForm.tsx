@@ -1,16 +1,10 @@
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, Pressable } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import useOrganizationForm from '@/features/organization/hooks/form/useOrganizationForm';
-import SearchableDropdown from '@/components/ui/SearchableDropdown';
-import {
-  INDUSTRIES,
-  LOCATIONS,
-  CURRENCIES,
-  TIMEZONES,
-} from '@/data/organizationSetupData';
+import OrganizationFields from '@/features/organization/components/form/OrganizationFields';
 import { colors } from '@/lib/colors';
 import type { OrganizationFormProps } from '@/features/organization/types/props';
 
@@ -21,40 +15,8 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
   organization,
 }) => {
   const insets = useSafeAreaInsets();
-  const {
-    organizationName,
-    setOrganizationName,
-    industry,
-    setIndustry,
-    location,
-    handleLocationChange,
-    province,
-    setProvince,
-    provincesList,
-    currency,
-    setCurrency,
-    timeZone,
-    setTimeZone,
-    showAddress,
-    setShowAddress,
-    streetAddress,
-    setStreetAddress,
-    city,
-    setCity,
-    zipCode,
-    setZipCode,
-    loading,
-    error,
-    handleSubmit,
-    isEditing,
-  } = useOrganizationForm(onCancel, onSuccess, organization);
-
-  const toOptions = (list: string[]) => list.map((v) => ({ label: v, value: v }));
-  const industryOptions = toOptions(INDUSTRIES);
-  const locationOptions = toOptions(LOCATIONS);
-  const provinceOptions = toOptions(provincesList);
-  const currencyOptions = CURRENCIES.map((c) => ({ label: c.label, value: c.value }));
-  const timezoneOptions = toOptions(TIMEZONES);
+  const form = useOrganizationForm(onCancel, onSuccess, organization);
+  const { loading, error, handleSubmit, isEditing } = form;
 
   return (
     <View className="flex-1 bg-white">
@@ -105,133 +67,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
             </View>
           ) : null}
 
-          {/* 1. Organization Name */}
-          <View>
-            <Text className="text-[12px] font-semibold text-slate-600 mb-1.5">
-              Organization Name <Text className="text-danger">*</Text>
-            </Text>
-            <TextInput
-              className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-              placeholder="e.g. Acme Corp"
-              placeholderTextColor={colors.icon}
-              value={organizationName}
-              onChangeText={setOrganizationName}
-              autoCapitalize="words"
-            />
-          </View>
-
-          {/* 2. Industry */}
-          <SearchableDropdown
-            label="Industry *"
-            modalTitle="Select Industry"
-            value={industry}
-            options={industryOptions}
-            onSelect={(o) => setIndustry(String(o.value))}
-            containerStyle="mb-0"
-          />
-
-          {/* 3. Location (Country) */}
-          <SearchableDropdown
-            label="Organization Location *"
-            modalTitle="Select Organization Location"
-            value={location}
-            options={locationOptions}
-            onSelect={(o) => handleLocationChange(String(o.value))}
-            containerStyle="mb-0"
-          />
-
-          {/* 4. State / Province (conditional) */}
-          {provincesList.length > 0 && (
-            <SearchableDropdown
-            label="State / Province"
-            modalTitle="Select State / Province"
-            value={province}
-            options={provinceOptions}
-            onSelect={(o) => setProvince(String(o.value))}
-            containerStyle="mb-0"
-          />
-          )}
-
-          {/* 5. Address Toggle */}
-          <View>
-            <TouchableOpacity
-              onPress={() => setShowAddress(!showAddress)}
-              className="flex-row items-center gap-2 py-1"
-            >
-              <Ionicons
-                name={showAddress ? 'remove-circle-outline' : 'add-circle-outline'}
-                size={18}
-                color={colors.primary}
-              />
-              <Text className="text-primary text-sm font-medium">
-                {showAddress ? 'Hide Organization Address' : 'Add Organization Address'}
-              </Text>
-            </TouchableOpacity>
-
-            {showAddress && (
-              <View className="mt-3 gap-3.5 bg-white border border-slate-200 rounded-md p-4">
-                <View>
-                  <Text className="text-[12px] font-semibold text-slate-600 mb-1.5">
-                    Street Address
-                  </Text>
-                  <TextInput
-                    className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-                    placeholder="123 Main St, Suite 100"
-                    placeholderTextColor={colors.icon}
-                    value={streetAddress}
-                    onChangeText={setStreetAddress}
-                  />
-                </View>
-
-                <View className="flex-row gap-3">
-                  <View className="flex-1">
-                    <Text className="text-[12px] font-semibold text-slate-600 mb-1.5">
-                      City
-                    </Text>
-                    <TextInput
-                      className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-                      placeholder="City"
-                      placeholderTextColor={colors.icon}
-                      value={city}
-                      onChangeText={setCity}
-                    />
-                  </View>
-                  <View className="flex-1">
-                    <Text className="text-[12px] font-semibold text-slate-600 mb-1.5">
-                      Postal / ZIP
-                    </Text>
-                    <TextInput
-                      className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-                      placeholder="ZIP Code"
-                      placeholderTextColor={colors.icon}
-                      value={zipCode}
-                      onChangeText={setZipCode}
-                    />
-                  </View>
-                </View>
-              </View>
-            )}
-          </View>
-
-          {/* 6. Currency */}
-          <SearchableDropdown
-            label="Currency *"
-            modalTitle="Select Currency"
-            value={currency}
-            options={currencyOptions}
-            onSelect={(o) => setCurrency(String(o.value))}
-            containerStyle="mb-0"
-          />
-
-          {/* 7. Time Zone */}
-          <SearchableDropdown
-            label="Time Zone *"
-            modalTitle="Select Time Zone"
-            value={timeZone}
-            options={timezoneOptions}
-            onSelect={(o) => setTimeZone(String(o.value))}
-            containerStyle="mb-0"
-          />
+          <OrganizationFields form={form} />
 
         </View>
       </KeyboardScrollView>

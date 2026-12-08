@@ -49,7 +49,7 @@ const CustomerStatementEmail = () => {
           <InputField
             value={newTo}
             onChangeText={setNewTo}
-            placeholder="Add email address"
+            placeholder="Enter email address"
             keyboardType="email-address"
             autoCapitalize="none"
             onSubmitEditing={addTo}
@@ -60,17 +60,17 @@ const CustomerStatementEmail = () => {
               </Pressable>
             }
           />
-          <InputField label="Cc" value={cc} onChangeText={setCc} placeholder="Add CC email" keyboardType="email-address" autoCapitalize="none" />
-          <InputField label="Bcc" value={bcc} onChangeText={setBcc} placeholder="Add BCC email" keyboardType="email-address" autoCapitalize="none" containerStyle="mb-0" />
+          <InputField label="Cc" value={cc} onChangeText={setCc} placeholder="Enter CC email" keyboardType="email-address" autoCapitalize="none" />
+          <InputField label="Bcc" value={bcc} onChangeText={setBcc} placeholder="Enter BCC email" keyboardType="email-address" autoCapitalize="none" containerStyle="mb-0" />
         </View>
 
         <View className="bg-white rounded-md border border-slate-200 p-4 mb-4">
-          <InputField label="Subject" value={subject} onChangeText={setSubject} placeholder="Subject" />
+          <InputField label="Subject" value={subject} onChangeText={setSubject} placeholder="Enter subject" />
           <InputField
             label="Message"
             value={message}
             onChangeText={setMessage}
-            placeholder="Write your message"
+            placeholder="Enter your message"
             multiline
             numberOfLines={8}
             inputStyle="text-ink text-base flex-1 h-48"

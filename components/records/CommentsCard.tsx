@@ -32,7 +32,7 @@ const CommentsCard: React.FC<{ entityType: CommentEntity; entityId: number | str
           <Text className="text-ink mt-1">{plain(c.message)}</Text>
         </View>
       ))}
-      <InputField value={text} onChangeText={setText} placeholder="Write a comment..." multiline maxLength={2000} containerStyle="mb-2" />
+      <InputField value={text} onChangeText={setText} placeholder="Enter your comment" multiline maxLength={2000} containerStyle="mb-2" />
       <ToggleRow label="Visible to customer" value={visible} onChange={setVisible} />
       <Pressable onPress={send} disabled={busy || !text.trim()} className={`py-3 rounded-md items-center bg-primary ${!text.trim() ? 'opacity-40' : ''}`}>
         {busy ? <ActivityIndicator size="small" color={colors.white} /> : <Text className="text-white font-bold">Add Comment</Text>}

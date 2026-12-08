@@ -210,7 +210,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
                 label=""
                 value={contactFirstName}
                 onChangeText={setContactFirstName}
-                placeholder="First Name"
+                placeholder="Enter first name"
                 containerStyle="mb-0"
               />
             </View>
@@ -220,7 +220,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
                 label=""
                 value={contactLastName}
                 onChangeText={setContactLastName}
-                placeholder="Last Name"
+                placeholder="Enter last name"
                 containerStyle="mb-0"
               />
             </View>
@@ -230,7 +230,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
                 label=""
                 value={contactEmail}
                 onChangeText={setContactEmail}
-                placeholder="Email"
+                placeholder="Enter email address"
                 keyboardType="email-address" autoCapitalize="none"
                 containerStyle="mb-0"
               />
@@ -241,7 +241,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
                 label=""
                 value={contactPhone}
                 onChangeText={(text) => setContactPhone(sanitizePhoneInput(text))}
-                placeholder="Phone"
+                placeholder="Enter phone number"
                 keyboardType="phone-pad"
                 containerStyle="mb-0"
               />

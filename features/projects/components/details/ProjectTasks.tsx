@@ -102,12 +102,12 @@ const ProjectTasks: React.FC<ProjectTasksProps> = ({ projectId, tasks, onTasks, 
           <Pressable className="flex-1 bg-black/40 justify-center px-6" onPress={() => setOpen(false)}>
             <Pressable onPress={(e) => e.stopPropagation()} className="bg-white rounded-md p-5">
               <Text className="text-lg font-bold text-ink mb-4">{editing ? 'Edit Task' : 'Add Task'}</Text>
-              <InputField label="Task Name *" value={name} onChangeText={setName} placeholder="e.g. Design mockups" autoFocus />
+              <InputField label="Task Name *" value={name} onChangeText={setName} placeholder="Enter task name" autoFocus />
               <InputField
                 label="Description"
                 value={description}
                 onChangeText={setDescription}
-                placeholder="Optional"
+                placeholder="Enter description (optional)"
                 multiline
                 numberOfLines={3}
                 inputStyle="text-ink text-base flex-1 h-20"

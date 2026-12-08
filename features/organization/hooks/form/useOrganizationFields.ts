@@ -3,10 +3,14 @@ import type { OrganizationData } from '@/features/organization/types/organizatio
 import {
   INDUSTRIES,
   LOCATIONS,
-  getStatesForCountry,
+  TIMEZONES,
   getTimezoneForCountry,
   getCurrencyForCountry,
 } from '@/data/organizationSetupData';
+import useLocationOptions from '@/features/organization/hooks/form/useLocationOptions';
+
+// For countries without a time zone of their own in the list
+const FALLBACK_TIMEZONE = TIMEZONES.find((t) => t.includes('Europe/London')) || TIMEZONES[0];
 
 /** Field state shared by the organization setup and add/edit forms. */
 const useOrganizationFields = (editing?: OrganizationData | null) => {
@@ -15,14 +19,7 @@ const useOrganizationFields = (editing?: OrganizationData | null) => {
   const [organizationName, setOrganizationName] = useState(editing?.name || '');
   const [industry, setIndustry] = useState(editing?.industry || INDUSTRIES[0]);
   const [location, setLocation] = useState(initialLocation);
-  const [provincesList, setProvincesList] = useState<string[]>(() =>
-    getStatesForCountry(initialLocation)
-  );
-  const [province, setProvince] = useState<string>(() => {
-    if (editing?.stateProvince) return editing.stateProvince;
-    const states = getStatesForCountry(initialLocation);
-    return states[0] || '';
-  });
+  const [province, setProvinceValue] = useState(editing?.stateProvince || '');
   const [currency, setCurrency] = useState<string>(() =>
     editing?.currency || getCurrencyForCountry(initialLocation)
   );
@@ -30,7 +27,7 @@ const useOrganizationFields = (editing?: OrganizationData | null) => {
     editing?.timeZone || getTimezoneForCountry(initialLocation)
   );
 
-  const [showAddress, setShowAddress] = useState(!!(editing?.streetAddress || editing?.city || editing?.zipCode));
+  const [showAddress, setShowAddress] = useState(!!(editing?.streetAddress || editing?.zipCode));
   const [streetAddress, setStreetAddress] = useState(editing?.streetAddress || '');
   const [city, setCity] = useState(editing?.city || '');
   const [zipCode, setZipCode] = useState(editing?.zipCode || '');
@@ -38,19 +35,27 @@ const useOrganizationFields = (editing?: OrganizationData | null) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const { countryNames, states, cities } = useLocationOptions(location, province);
+
+  const setProvince = useCallback((value: string) => {
+    setProvinceValue(value);
+    setCity('');
+  }, []);
+
   const handleLocationChange = useCallback((newLocation: string) => {
     setLocation(newLocation);
-
-    const autoCurrency = getCurrencyForCountry(newLocation);
-    if (autoCurrency) setCurrency(autoCurrency);
-
-    const newStates = getStatesForCountry(newLocation);
-    setProvincesList(newStates);
-    setProvince(newStates[0] || '');
-
-    const autoTimezone = getTimezoneForCountry(newLocation);
-    if (autoTimezone) setTimeZone(autoTimezone);
+    const known = LOCATIONS.includes(newLocation);
+    setCurrency(known ? getCurrencyForCountry(newLocation) : 'USD');
+    setTimeZone(known ? getTimezoneForCountry(newLocation) : FALLBACK_TIMEZONE);
+    // The state and city of the previous country no longer apply
+    setProvinceValue('');
+    setCity('');
   }, []);
+
+  // A listed state or city has to be picked; where there is no list it is optional
+  const stateDone = !states.loading && (!states.required || states.options.includes(province));
+  const cityDone = !cities.loading && (!cities.required || cities.options.includes(city));
+  const canSubmit = Boolean(location && stateDone && cityDone);
 
   return {
     organizationName,
@@ -61,7 +66,10 @@ const useOrganizationFields = (editing?: OrganizationData | null) => {
     handleLocationChange,
     province,
     setProvince,
-    provincesList,
+    countryNames,
+    states,
+    cities,
+    canSubmit,
     currency,
     setCurrency,
     timeZone,

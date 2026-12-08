@@ -7,9 +7,8 @@ import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
 import getCachedUser from '@/features/auth/hooks/session/useProfile/getCachedUser';
 import showToast from '@/lib/utils/toast';
 import type { OrganizationData } from '@/features/organization/types/organization';
-import { CURRENCIES } from '@/data/organizationSetupData';
 import useOrganizationFields from '@/features/organization/hooks/form/useOrganizationFields';
-import type { ActivePickerType, UseOrganizationFormReturn } from '@/features/organization/types/hooks';
+import type { UseOrganizationFormReturn } from '@/features/organization/types/hooks';
 
 
 const useOrganizationForm = (
@@ -28,7 +27,10 @@ const useOrganizationForm = (
     handleLocationChange,
     province,
     setProvince,
-    provincesList,
+    countryNames,
+    states,
+    cities,
+    canSubmit,
     currency,
     setCurrency,
     timeZone,
@@ -47,14 +49,14 @@ const useOrganizationForm = (
     setError,
   } = useOrganizationFields(editing);
 
-  const [activePicker, setActivePicker] = useState<ActivePickerType>(null);
-
-  const currencyLabel =
-    CURRENCIES.find((c) => c.value === currency)?.label || currency;
-
   const handleSubmit = useCallback(async () => {
     if (!organizationName.trim()) {
       setError('Organization Name is required');
+      return;
+    }
+
+    if (!canSubmit) {
+      setError('Please complete all required fields');
       return;
     }
 
@@ -66,7 +68,7 @@ const useOrganizationForm = (
         ? [streetAddress, city, province, location, zipCode]
             .filter(Boolean)
             .join(', ')
-        : location;
+        : [city, province, location].filter(Boolean).join(', ');
 
       if (isEditing && editing) {
         const res = await axios.put(`/api/organizations/${editing.id}`, {
@@ -76,9 +78,8 @@ const useOrganizationForm = (
           address: fullAddress || undefined,
           businessLocation: location,
           stateProvince: province || undefined,
-          streetAddress: showAddress ? streetAddress : '',
-          city: showAddress ? city : '',
-          zipCode: showAddress ? zipCode : '',
+          city,
+          ...(showAddress ? { streetAddress, zipCode } : {}),
           timeZone,
         });
         const updated = res.data?.organization;
@@ -101,6 +102,7 @@ const useOrganizationForm = (
         address: fullAddress || undefined,
         businessLocation: location,
         stateProvince: province || undefined,
+        city,
         language: 'English',
         timeZone,
       });
@@ -133,6 +135,7 @@ const useOrganizationForm = (
       setLoading(false);
     }
   }, [
+    canSubmit,
     organizationName,
     showAddress,
     streetAddress,
@@ -163,10 +166,11 @@ const useOrganizationForm = (
     handleLocationChange,
     province,
     setProvince,
-    provincesList,
+    countryNames,
+    states,
+    cities,
     currency,
     setCurrency,
-    currencyLabel,
     timeZone,
     setTimeZone,
     showAddress,
@@ -179,8 +183,6 @@ const useOrganizationForm = (
     setZipCode,
     loading,
     error,
-    activePicker,
-    setActivePicker,
     handleSubmit,
     isEditing,
   };

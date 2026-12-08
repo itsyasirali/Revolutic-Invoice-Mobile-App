@@ -1,66 +1,46 @@
 import type { OrganizationData } from '@/features/organization/types/organization';
 
-export type ActivePickerType =
-  | 'industry'
-  | 'location'
-  | 'province'
-  | 'currency'
-  | 'timezone'
-  | null;
+export interface LocationList {
+  options: string[];
+  loading: boolean;
+  required: boolean;
+}
 
-export interface UseOrganizationFormReturn {
+/** What the shared organization fields read and change. */
+export interface OrganizationFieldsState {
   organizationName: string;
   setOrganizationName: (val: string) => void;
   industry: string;
   setIndustry: (val: string) => void;
   location: string;
   handleLocationChange: (val: string) => void;
+  countryNames: string[];
   province: string;
   setProvince: (val: string) => void;
-  provincesList: string[];
+  states: LocationList;
+  city: string;
+  setCity: (val: string) => void;
+  cities: LocationList;
   currency: string;
   setCurrency: (val: string) => void;
-  currencyLabel: string;
   timeZone: string;
   setTimeZone: (val: string) => void;
   showAddress: boolean;
   setShowAddress: (val: boolean) => void;
   streetAddress: string;
   setStreetAddress: (val: string) => void;
-  city: string;
-  setCity: (val: string) => void;
   zipCode: string;
   setZipCode: (val: string) => void;
+}
+
+export interface UseOrganizationFormReturn extends OrganizationFieldsState {
   loading: boolean;
   error: string | null;
-  activePicker: ActivePickerType;
-  setActivePicker: (val: ActivePickerType) => void;
   handleSubmit: () => Promise<void>;
   isEditing: boolean;
 }
 
-export interface UseOrganizationSetupReturn {
-  organizationName: string;
-  setOrganizationName: (val: string) => void;
-  industry: string;
-  setIndustry: (val: string) => void;
-  location: string;
-  handleLocationChange: (val: string) => void;
-  province: string;
-  setProvince: (val: string) => void;
-  provincesList: string[];
-  currency: string;
-  setCurrency: (val: string) => void;
-  timeZone: string;
-  setTimeZone: (val: string) => void;
-  showAddress: boolean;
-  setShowAddress: (val: boolean) => void;
-  streetAddress: string;
-  setStreetAddress: (val: string) => void;
-  city: string;
-  setCity: (val: string) => void;
-  zipCode: string;
-  setZipCode: (val: string) => void;
+export interface UseOrganizationSetupReturn extends OrganizationFieldsState {
   loading: boolean;
   error: string | null;
   isAddingNewOrg: boolean;

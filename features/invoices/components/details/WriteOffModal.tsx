@@ -12,7 +12,7 @@ const WriteOffModal: React.FC<{ writeOff: ReturnType<typeof useWriteOff>; curren
       <Text className="text-sm text-muted mt-1 mb-4">
         Maximum: {currency} {writeOff.max.toFixed(2)}
       </Text>
-      <InputField label="Amount *" value={writeOff.amount} onChangeText={writeOff.setAmount} placeholder="0.00" keyboardType="decimal-pad" />
+      <InputField label="Amount *" value={writeOff.amount} onChangeText={writeOff.setAmount} placeholder="Enter amount" keyboardType="decimal-pad" />
       {!!writeOff.amountError && <Text className="text-xs text-danger-dark -mt-2 mb-3">{writeOff.amountError}</Text>}
       <InputField label="Reason *" value={writeOff.reason} onChangeText={writeOff.setReason} placeholder="Enter reason" multiline />
 

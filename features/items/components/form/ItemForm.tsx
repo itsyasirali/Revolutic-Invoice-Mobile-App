@@ -129,7 +129,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
           label="Selling Price"
           value={sellingPrice}
           onChangeText={(text) => setSellingPrice(sanitizeAmount(text))}
-          placeholder="0.00"
+          placeholder="Enter selling price"
           keyboardType="decimal-pad"
         />
       </View>

@@ -15,7 +15,7 @@ const Forgot = ({ form }: FormProps) => {
       <Text className="text-muted text-sm mb-5">Enter your account email and we will send you a link to choose a new password.</Text>
       <InputField
         label="Email"
-        placeholder="you@company.com"
+        placeholder="Enter your email"
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"

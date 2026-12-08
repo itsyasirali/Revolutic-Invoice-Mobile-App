@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   ActivityIndicator,
   BackHandler,
@@ -11,49 +10,18 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import SearchableDropdown from '@/components/ui/SearchableDropdown';
+import OrganizationFields from '@/features/organization/components/form/OrganizationFields';
 import useOrganizationSetup from '@/features/organization/hooks/form/useOrganizationSetup';
-import {
-  INDUSTRIES,
-  LOCATIONS,
-  CURRENCIES,
-  TIMEZONES,
-} from '@/data/organizationSetupData';
 import { colors } from '@/lib/colors';
 import OrganizationContactForm from '@/features/organization/components/form/OrganizationContactForm';
-import type { LabelProps } from '@/features/organization/types/props';
 
-
-
-const FieldLabel: React.FC<LabelProps> = ({ text, required }) => (
-  <Text className="text-[12px] font-semibold text-ink mb-1.5">
-    {text}
-    {required && <Text className="text-danger"> *</Text>}
-  </Text>
-);
 
 
 const OrganizationSetupScreen = () => {
   const insets = useSafeAreaInsets();
 
-  const {
-    organizationName, setOrganizationName,
-    industry, setIndustry,
-    location, handleLocationChange,
-    province, setProvince,
-    provincesList,
-    currency, setCurrency,
-    timeZone, setTimeZone,
-    showAddress, setShowAddress,
-    streetAddress, setStreetAddress,
-    city, setCity,
-    zipCode, setZipCode,
-    loading, error,
-    isAddingNewOrg,
-    limitReached,
-    handleSubmit,
-    handleBack,
-  } = useOrganizationSetup();
+  const form = useOrganizationSetup();
+  const { loading, error, isAddingNewOrg, limitReached, handleSubmit, handleBack } = form;
 
   // First-time setup has no screen behind it: hardware back asks to exit the app.
   // The login token stays saved, so the next launch opens straight on this screen.
@@ -71,12 +39,6 @@ const OrganizationSetupScreen = () => {
 
   if (limitReached) return <OrganizationContactForm onBack={handleBack} />;
 
-  const toOptions = (list: string[]) => list.map((v) => ({ label: v, value: v }));
-  const industryOptions = toOptions(INDUSTRIES);
-  const locationOptions = toOptions(LOCATIONS);
-  const provinceOptions = toOptions(provincesList);
-  const currencyOptions = CURRENCIES.map((c) => ({ label: c.label, value: c.value }));
-  const timezoneOptions = toOptions(TIMEZONES);
 
   return (
     <View className="flex-1 bg-white">
@@ -139,135 +101,7 @@ const OrganizationSetupScreen = () => {
               </View>
             )}
 
-            {/* ── Organization Name ── */}
-            <View>
-              <FieldLabel text="Organization Name" required />
-              <TextInput
-                className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-                placeholder="e.g. My Business Ltd."
-                placeholderTextColor={colors.icon}
-                value={organizationName}
-                onChangeText={setOrganizationName}
-                autoFocus
-                returnKeyType="next"
-              />
-              {error && !organizationName.trim() && (
-                <Text className="text-danger text-xs mt-1 ml-1">Organization name is required</Text>
-              )}
-            </View>
-
-            {/* ── Industry ── */}
-            <SearchableDropdown
-            label="Industry *"
-            modalTitle="Select Industry"
-            value={industry}
-            options={industryOptions}
-            onSelect={(o) => setIndustry(String(o.value))}
-            containerStyle="mb-0"
-          />
-
-            {/* ── Location + Province row ── */}
-            <View className="flex-row gap-3">
-              <View className="flex-1">
-                <SearchableDropdown
-            label="Location *"
-            modalTitle="Select Location"
-            value={location}
-            options={locationOptions}
-            onSelect={(o) => handleLocationChange(String(o.value))}
-            containerStyle="mb-0"
-          />
-              </View>
-              <View className="flex-1">
-                <SearchableDropdown
-            label="State / Province"
-            modalTitle="Select State / Province"
-            value={province}
-            options={provinceOptions}
-            onSelect={(o) => setProvince(String(o.value))}
-            containerStyle="mb-0"
-          />
-              </View>
-            </View>
-
-            {/* ── Optional Address Toggle ── */}
-            <View>
-              <TouchableOpacity
-                onPress={() => setShowAddress(!showAddress)}
-                className="flex-row items-center gap-1.5"
-              >
-                <Ionicons
-                  name={showAddress ? 'chevron-up-circle' : 'add-circle'}
-                  size={18}
-                  color={colors.primary}
-                />
-                <Text className="text-primary text-sm font-semibold">
-                  {showAddress ? 'Hide Organization Address' : 'Add Organization Address'}
-                </Text>
-              </TouchableOpacity>
-
-              {showAddress && (
-                <View className="mt-3 p-4 rounded-md bg-white border border-slate-200 gap-3">
-                  <View>
-                    <FieldLabel text="Street Address" />
-                    <TextInput
-                      className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-                      placeholder="e.g. Office 402, Business Bay"
-                      placeholderTextColor={colors.icon}
-                      value={streetAddress}
-                      onChangeText={setStreetAddress}
-                    />
-                  </View>
-                  <View className="flex-row gap-3">
-                    <View className="flex-1">
-                      <FieldLabel text="City" />
-                      <TextInput
-                        className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-                        placeholder="e.g. Lahore"
-                        placeholderTextColor={colors.icon}
-                        value={city}
-                        onChangeText={setCity}
-                      />
-                    </View>
-                    <View className="flex-1">
-                      <FieldLabel text="Zip / Postal" />
-                      <TextInput
-                        className="h-14 bg-slate-50 border border-slate-200 rounded-md px-4 text-ink text-base"
-                        placeholder="e.g. 54000"
-                        placeholderTextColor={colors.icon}
-                        value={zipCode}
-                        onChangeText={setZipCode}
-                        keyboardType="numeric"
-                      />
-                    </View>
-                  </View>
-                </View>
-              )}
-            </View>
-
-            {/* ── Currency + Timezone row ── */}
-            <View className="flex-row gap-3">
-              <View className="flex-1">
-                <SearchableDropdown
-            label="Currency *"
-            modalTitle="Select Currency"
-            value={currency}
-            options={currencyOptions}
-            onSelect={(o) => setCurrency(String(o.value))}
-            containerStyle="mb-0"
-          />
-              </View>
-              <View className="flex-1">
-                <SearchableDropdown
-            label="Time Zone *"
-            modalTitle="Select Time Zone"
-            value={timeZone}
-            options={timezoneOptions}
-            onSelect={(o) => setTimeZone(String(o.value))}
-            containerStyle="mb-0"
-          />
-              </View>
-            </View>
+            <OrganizationFields form={form} autoFocus />
 
             {/* ── Divider ── */}
             <View className="border-t border-slate-200" />

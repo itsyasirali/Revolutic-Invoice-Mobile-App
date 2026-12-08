@@ -20,7 +20,7 @@ const Login = ({ form }: FormProps) => {
     <>
       <InputField
         label="Email"
-        placeholder="you@company.com"
+        placeholder="Enter your email"
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"

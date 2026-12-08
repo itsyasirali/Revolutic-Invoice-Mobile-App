@@ -134,7 +134,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
                   label="Reference"
                   value={paymentData.reference}
                   onChangeText={(t) => handleInputChange('reference', t)}
-                  placeholder="Ex. 123456"
+                  placeholder="Enter reference number"
                 />
               </View>
             </View>
@@ -199,7 +199,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
             <InputField
               value={paymentData.description}
               onChangeText={(t) => handleInputChange('description', t)}
-              placeholder="Description"
+              placeholder="Enter description"
               multiline
               numberOfLines={2}
               containerStyle="mb-3"
@@ -209,7 +209,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
             <InputField
               value={paymentData.notes}
               onChangeText={(t) => handleInputChange('notes', t)}
-              placeholder="Notes"
+              placeholder="Enter notes"
               multiline
               numberOfLines={3}
               containerStyle="mb-0"

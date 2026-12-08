@@ -32,8 +32,8 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess 
         onClear={() => setCategoryName('')}
         containerStyle="mb-5"
       />
-      <InputField label="Amount *" value={amount} onChangeText={(v) => setAmount(sanitizeAmount(v))} placeholder="0.00" keyboardType="decimal-pad" />
-      <InputField label="Tax %" value={taxPercent} onChangeText={(v) => setTaxPercent(sanitizeAmount(v))} placeholder="0" keyboardType="decimal-pad" />
+      <InputField label="Amount *" value={amount} onChangeText={(v) => setAmount(sanitizeAmount(v))} placeholder="Enter amount" keyboardType="decimal-pad" />
+      <InputField label="Tax %" value={taxPercent} onChangeText={(v) => setTaxPercent(sanitizeAmount(v))} placeholder="Enter tax %" keyboardType="decimal-pad" />
       <SearchableDropdown
         label="Project"
         value={projectId}
@@ -60,7 +60,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess 
         label="Description"
         value={description}
         onChangeText={setDescription}
-        placeholder="What was this for?"
+        placeholder="Enter description"
         multiline
         numberOfLines={3}
         inputStyle="text-ink text-base flex-1 h-20"
