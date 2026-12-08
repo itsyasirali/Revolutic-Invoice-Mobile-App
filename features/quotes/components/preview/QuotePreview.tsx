@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Print from 'expo-print';
-import axios from '@/lib/api';
+import useQuoteTemplateChoice from '@/features/quotes/hooks/preview/useQuoteTemplateChoice';
 import useQuotePreviewData from '@/features/quotes/hooks/preview/useQuotePreviewData';
 import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
 import { renderPrint } from '@/features/templates/helpers/render';
@@ -23,18 +23,7 @@ const QuotePreview = () => {
 
   const { quote, template, loading } = useQuotePreviewData(quoteId as string);
   const [done, setDone] = useState(false);
-  const [picked, setPicked] = useState<any>(null);
-  const selectTemplate = async (next: any, chosen: boolean) => {
-    setPicked(next);
-    // Only a draft quote can be changed; for others the choice applies to this preview and PDF
-    if (chosen && quote.status === 'Draft') {
-      try {
-        await axios.put(`/api/quotes/${quote.id}`, { templateId: next.id });
-      } catch (e: any) {
-        Alert.alert('Error', e?.response?.data?.message || 'Failed to save the template');
-      }
-    }
-  };
+  const { picked, selectTemplate } = useQuoteTemplateChoice(quote);
   const [fileName, setFileName] = useState('');
 
   const print = useMemo(

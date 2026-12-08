@@ -1,4 +1,5 @@
 // https://docs.expo.dev/guides/using-eslint/
+/* global __dirname */
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const fs = require('fs');
