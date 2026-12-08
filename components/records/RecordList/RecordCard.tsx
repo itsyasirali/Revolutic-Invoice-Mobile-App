@@ -10,7 +10,7 @@ const RecordCard: React.FC<{
   badge?: { label: string; bg: string; border: string; text: string };
   stats: { label: string; value: string }[];
 }> = ({ onPress, initial, title, subtitle, badge, stats }) => (
-  <Pressable onPress={onPress} className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2">
+  <Pressable onPress={onPress} className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2 border border-slate-200">
     <View className="flex-row items-center justify-between mb-3">
       <View className="flex-row items-center flex-1 pr-2">
         <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">

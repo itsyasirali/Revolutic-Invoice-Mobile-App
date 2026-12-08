@@ -110,7 +110,7 @@ const CustomerList = () => {
               renderItem={({ item }) => (
                 <Pressable
                   onPress={() => handleCustomerPress(item)}
-                  className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2"
+                  className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2 border border-slate-200"
                 >
                   <View className="flex-row items-center justify-between mb-3">
                     <View className="flex-row items-center flex-1">

@@ -64,7 +64,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
       >
 
         {/* 1. Customer Selection */}
-        <View className="bg-white p-4 rounded-md mb-4 shadow-sm">
+        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-200">
           <SearchableDropdown
             label="Customer *"
             value={paymentData.customerId}
@@ -80,7 +80,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
         <View pointerEvents={paymentData.customerId ? 'auto' : 'none'}>
 
           {/* 2. Payment Details */}
-          <View style={{ opacity: paymentData.customerId ? 1 : 0.3 }} className="bg-white p-4 rounded-md mb-4 shadow-sm">
+          <View style={{ opacity: paymentData.customerId ? 1 : 0.3 }} className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-200">
             <Text className="font-bold text-base mb-3 text-ink">Payment Details</Text>
 
             <InputField
@@ -163,7 +163,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
 
           {/* 3. Unpaid Invoices */}
           {unpaidInvoices.length > 0 && (
-            <View className="bg-white p-4 rounded-md mb-4 shadow-sm">
+            <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-200">
               <Text className="font-bold text-base mb-3 text-ink">Unpaid Invoices</Text>
               {unpaidInvoices.map((invoice) => (
                 <View key={invoice.id} className="mb-3 p-3 bg-slate-50 rounded-md border border-slate-100">
@@ -194,7 +194,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
           )}
 
           {/* 4. Notes */}
-          <View style={{ opacity: paymentData.customerId ? 1 : 0.3 }} className="bg-white p-4 rounded-md mb-4 shadow-sm">
+          <View style={{ opacity: paymentData.customerId ? 1 : 0.3 }} className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-200">
             <Text className="font-bold text-base mb-3 text-ink">Additional Notes</Text>
             <InputField
               value={paymentData.description}

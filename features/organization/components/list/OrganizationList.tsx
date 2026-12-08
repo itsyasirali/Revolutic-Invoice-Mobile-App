@@ -120,7 +120,7 @@ const OrganizationList = () => {
                 const isCurrent = item.id === organization?.id;
                 const badge = getStatusStyle(isCurrent ? 'Active' : 'Inactive');
                 return (
-                  <View className="bg-white rounded-md mb-4 shadow-sm elevation-2 overflow-hidden">
+                  <View className="bg-white rounded-md mb-4 shadow-sm elevation-2 overflow-hidden border border-slate-200">
                     <Pressable onPress={() => handleOpen(item)} className="p-5">
                       <View className="flex-row items-center justify-between mb-3">
                         <View className="flex-row items-center flex-1">
