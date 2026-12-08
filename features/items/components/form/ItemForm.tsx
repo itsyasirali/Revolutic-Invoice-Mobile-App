@@ -1,11 +1,7 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from "react";
-import {
-  View,
-  Text,
-  Pressable,
-  ScrollView,
-} from "react-native";
+import { View, Text, Pressable, ScrollView } from "react-native";
 import { Item } from "@/features/items/types/items";
 import useItemForm from "@/features/items/hooks/form/useItemForm";
 import InputField from "@/components/ui/InputField";
@@ -59,7 +55,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
         </Pressable>
       </View>
 
-      <ScrollView
+      <KeyboardScrollView
         className="flex-1 bg-slate-100"
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -137,7 +133,7 @@ const ItemForm: React.FC<ItemFormProps> = ({
           keyboardType="decimal-pad"
         />
       </View>
-    </ScrollView>
+    </KeyboardScrollView>
   </View>
   );
 };

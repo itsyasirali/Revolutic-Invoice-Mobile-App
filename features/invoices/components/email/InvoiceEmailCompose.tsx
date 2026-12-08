@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, SafeAreaView, ActivityIndicator, Modal, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, Pressable, SafeAreaView, ActivityIndicator, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import useInvoiceEmail from '@/features/invoices/hooks/email/useInvoiceEmail';
 import { colors } from '@/lib/colors';
@@ -48,7 +49,7 @@ const InvoiceEmailCompose = () => {
 
     return (
         <SafeAreaView className="flex-1 bg-white">
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+            <View style={{ flex: 1 }}>
                 {/* Header */}
                 <View className="flex-row items-center justify-between px-4 pt-8 py-3 border-b border-gray-200">
                     <Pressable onPress={handleGoBack}>
@@ -66,7 +67,7 @@ const InvoiceEmailCompose = () => {
                 </View>
 
 
-                <ScrollView
+                <KeyboardScrollView
                     className="flex-1"
                     keyboardShouldPersistTaps="handled"
                     keyboardDismissMode="interactive"
@@ -177,7 +178,7 @@ const InvoiceEmailCompose = () => {
                             </View>
                         )}
                     </View>
-                </ScrollView>
+                </KeyboardScrollView>
 
                 {/* Email Selector Modal */}
                 <Modal
@@ -216,7 +217,7 @@ const InvoiceEmailCompose = () => {
                         </View>
                     </View>
                 </Modal>
-            </KeyboardAvoidingView>
+            </View>
         </SafeAreaView>
     );
 };

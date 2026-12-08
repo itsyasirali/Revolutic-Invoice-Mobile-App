@@ -1,13 +1,7 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React, { useState } from "react";
 import RenderHtml from "react-native-render-html";
-import {
-  View,
-  Text,
-  Pressable,
-  ScrollView,
-  Modal,
-  ActivityIndicator,
-} from "react-native";
+import { View, Text, Pressable, Modal, ActivityIndicator } from "react-native";
 import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useInvoiceDetails from "@/features/invoices/hooks/details/useInvoiceDetails";
 import StandardModal from "@/components/ui/StandardModal";
@@ -95,7 +89,7 @@ const InvoiceDetail: React.FC = () => {
       </View>
 
       {/* Details Tab Content */}
-      <ScrollView
+      <KeyboardScrollView
         className="flex-1 bg-white"
         contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
       >
@@ -243,7 +237,7 @@ const InvoiceDetail: React.FC = () => {
         </View>
 
         <CommentsCard entityType="invoice" entityId={invoiceData.id} />
-      </ScrollView>
+      </KeyboardScrollView>
 
       {/* Edit Modal */}
       <StandardModal visible={showEditForm} onClose={handleCloseEdit}>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal, View, Pressable, StyleSheet } from 'react-native';
 import { KeyboardProvider, useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import { KeyboardLiftedContext } from '@/components/ui/KeyboardScrollView';
 import { colors } from '@/lib/colors';
 import type { StandardModalProps } from '@/types/components/ui';
 
@@ -48,7 +49,7 @@ const StandardModal: React.FC<StandardModalProps> = ({
                     {/* Modal Sheet Container */}
                     <KeyboardLift style={[styles.sheet, height !== 'auto' ? { height: height as any } : {}]}>
                         <View style={styles.content}>
-                            {children}
+                            <KeyboardLiftedContext.Provider value>{children}</KeyboardLiftedContext.Provider>
                         </View>
                     </KeyboardLift>
                 </View>

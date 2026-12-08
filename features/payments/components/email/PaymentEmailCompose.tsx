@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { View, Text, Pressable, ScrollView, SafeAreaView, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, Pressable, ScrollView, SafeAreaView, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import usePaymentEmail from '@/features/payments/hooks/email/usePaymentEmail';
@@ -56,7 +57,7 @@ const PaymentEmailCompose = () => {
 
     return (
         <SafeAreaView className="flex-1 bg-white">
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+            <View style={{ flex: 1 }}>
                 <View className="flex-row items-center justify-between px-4 pt-8 py-3 border-b border-gray-100 bg-white">
                     <Pressable onPress={handleGoBack}>
                         <Ionicons name="arrow-back" size={24} color={colors.ink} />
@@ -67,7 +68,7 @@ const PaymentEmailCompose = () => {
                     </Pressable>
                 </View>
 
-                <ScrollView className="flex-1 bg-white" contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}>
+                <KeyboardScrollView className="flex-1 bg-white" contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}>
                     {/* To Recipients */}
                     <View className="border-b border-gray-100 px-4 py-3">
                         <View className="flex-row items-start justify-between">
@@ -120,7 +121,7 @@ const PaymentEmailCompose = () => {
                             <Text className="text-slate-700 ml-2 font-medium">Payment-Receipt.pdf</Text>
                         </View>
                     </View>
-                </ScrollView>
+                </KeyboardScrollView>
 
                 {/* Email Selector Modal */}
                 <StandardModal
@@ -173,7 +174,7 @@ const PaymentEmailCompose = () => {
                         )}
                     </View>
                 </StandardModal>
-            </KeyboardAvoidingView>
+            </View>
         </SafeAreaView>
     );
 };

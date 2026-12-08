@@ -1,8 +1,9 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import { PAYMENT_TERMS } from '@/features/invoices/helpers/dueDate';
 import ToggleRow from '@/components/records/FormParts/ToggleRow';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
-import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import useInvoiceForm from '@/features/invoices/hooks/form/useInvoiceForm';
 import { Ionicons } from '@expo/vector-icons';
@@ -71,7 +72,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
         </Pressable>
       </View>
 
-      <ScrollView
+      <KeyboardScrollView
         className="flex-1 px-4 py-4"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -300,7 +301,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
             <Text className="text-white font-bold text-base">Preview Invoice</Text>
           </Pressable>
         )}
-      </ScrollView>
+      </KeyboardScrollView>
     </View>
   );
 };

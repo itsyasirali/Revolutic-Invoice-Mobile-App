@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { View, Text, Pressable, ScrollView } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import useChangePasswordForm from '@/features/settings/hooks/useChangePasswordForm';
 import InputField from '@/components/ui/InputField';
@@ -39,7 +40,7 @@ const ChangePassword: React.FC = () => {
         <Text className="text-xl font-bold text-ink ml-2">Change Password</Text>
       </View>
 
-      <ScrollView className="flex-1 px-4 pt-4" showsVerticalScrollIndicator={false}>
+      <KeyboardScrollView className="flex-1 px-4 pt-4" showsVerticalScrollIndicator={false}>
         <InputField
           label="Current Password"
           value={currentPassword}
@@ -80,7 +81,7 @@ const ChangePassword: React.FC = () => {
           loading={saving}
           className="mt-2 mb-8"
         />
-      </ScrollView>
+      </KeyboardScrollView>
     </View>
   );
 };

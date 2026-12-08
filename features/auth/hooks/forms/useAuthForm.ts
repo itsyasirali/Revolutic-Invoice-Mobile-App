@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Alert, BackHandler, DeviceEventEmitter, Keyboard } from 'react-native';
+import { Alert, BackHandler, DeviceEventEmitter } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import axios from '@/lib/api';
@@ -22,7 +22,6 @@ const useAuthForm = () => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
-  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
   // Email verification (OTP) step shown after signup, or after a login on an unverified account.
   const [step, setStep] = useState<Step>('form');
   const [otp, setOtp] = useState('');
@@ -32,19 +31,6 @@ const useAuthForm = () => {
 
   const router = useRouter();
   const insets = useSafeAreaInsets();
-
-  useEffect(() => {
-    const showListener = Keyboard.addListener("keyboardDidShow", () =>
-      setKeyboardVisible(true),
-    );
-    const hideListener = Keyboard.addListener("keyboardDidHide", () =>
-      setKeyboardVisible(false),
-    );
-    return () => {
-      showListener.remove();
-      hideListener.remove();
-    };
-  }, []);
 
   useEffect(() => {
     if (resendIn <= 0) return;
@@ -319,7 +305,6 @@ const useAuthForm = () => {
     showConfirm,
     loading,
     googleLoading,
-    isKeyboardVisible,
 
     setIsSignup,
     setName,

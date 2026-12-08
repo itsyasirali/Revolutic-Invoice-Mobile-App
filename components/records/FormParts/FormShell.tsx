@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { View, Text, Pressable, ScrollView } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import type { FormShellProps } from '@/types/components/records';
 
 /** Pinned Cancel / Title / Save header + scrolling body, same as ItemForm. */
@@ -16,7 +17,7 @@ const FormShell: React.FC<FormShellProps> = ({ title, saving, isEditing, onCance
         </Text>
       </Pressable>
     </View>
-    <ScrollView
+    <KeyboardScrollView
       className="flex-1 bg-slate-100"
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
@@ -30,7 +31,7 @@ const FormShell: React.FC<FormShellProps> = ({ title, saving, isEditing, onCance
         )}
         {children}
       </View>
-    </ScrollView>
+    </KeyboardScrollView>
   </View>
 );
 

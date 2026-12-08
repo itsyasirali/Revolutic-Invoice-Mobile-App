@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { View, Text, Pressable, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
 import AppSwitch from '@/components/ui/AppSwitch';
@@ -20,7 +21,7 @@ const QuoteEmail = () => {
   }
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1 bg-white">
+    <View className="flex-1 bg-white">
       <View className="flex-row items-center justify-between px-4 pb-3 border-b border-gray-200" style={{ paddingTop: insets.top + 8 }}>
         <Pressable onPress={() => router.back()} hitSlop={8}>
           <Ionicons name="arrow-back" size={24} color={colors.black} />
@@ -31,7 +32,7 @@ const QuoteEmail = () => {
         </Pressable>
       </View>
 
-      <ScrollView className="flex-1 bg-slate-100" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <KeyboardScrollView className="flex-1 bg-slate-100" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">
           <Text className="text-sm font-semibold mb-2 text-ink">To</Text>
           <View className="flex-row flex-wrap mb-2">
@@ -84,8 +85,8 @@ const QuoteEmail = () => {
           </View>
           <AppSwitch value={attachPDF} onValueChange={setAttachPDF} />
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      </KeyboardScrollView>
+    </View>
   );
 };
 

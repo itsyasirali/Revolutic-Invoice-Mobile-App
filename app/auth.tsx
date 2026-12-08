@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, View } from 'react-native';
+import { StatusBar, View } from 'react-native';
 import useAuthForm from '@/features/auth/hooks/forms/useAuthForm';
 import Header from '@/features/auth/components/Header';
 import Login from '@/features/auth/components/Login';
@@ -9,16 +10,16 @@ import ForgotSent from '@/features/auth/components/ForgotSent';
 
 const Auth = () => {
   const form = useAuthForm();
-  const { step, insets, isKeyboardVisible, isSignup } = form;
+  const { step, insets, isSignup } = form;
 
   return (
     <View className="flex-1 bg-primary">
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1">
-        <ScrollView
+      <View className="flex-1">
+        <KeyboardScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ flexGrow: 1, paddingBottom: isKeyboardVisible ? 280 : 0 }}
+          contentContainerStyle={{ flexGrow: 1 }}
         >
           <Header form={form} />
 
@@ -34,8 +35,8 @@ const Auth = () => {
               <Login form={form} />
             )}
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        </KeyboardScrollView>
+      </View>
     </View>
   );
 };

@@ -1,12 +1,7 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import sanitizePhoneInput from '@/lib/utils/sanitizePhoneInput';
 import React from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  ScrollView,
-} from "react-native";
+import { View, Text, TextInput, Pressable } from "react-native";
 import { Customer } from "@/features/customers/types/customer";
 import { MaterialIcons, Ionicons } from "@expo/vector-icons";
 import CustomerDocumentsField from "@/features/customers/components/form/CustomerDocumentsField";
@@ -76,7 +71,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
         </Pressable>
       </View>
 
-      <ScrollView
+      <KeyboardScrollView
         className="flex-1 bg-slate-100"
         contentContainerStyle={{ paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled"
@@ -278,7 +273,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
 
         <CustomerDocumentsField saved={savedDocs} added={newDocs} onSaved={setSavedDocs} onAdded={setNewDocs} />
       </View>
-      </ScrollView>
+      </KeyboardScrollView>
     </View>
   );
 };

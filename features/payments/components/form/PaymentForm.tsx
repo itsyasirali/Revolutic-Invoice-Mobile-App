@@ -1,3 +1,4 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, ScrollView, Pressable, ActivityIndicator } from 'react-native';
@@ -55,7 +56,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
         </Pressable>
       </View>
 
-      <ScrollView
+      <KeyboardScrollView
         className="flex-1 p-4"
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingBottom: 36 }}
@@ -227,7 +228,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
           />
         </View>
 
-      </ScrollView >
+      </KeyboardScrollView>
     </View >
   );
 };

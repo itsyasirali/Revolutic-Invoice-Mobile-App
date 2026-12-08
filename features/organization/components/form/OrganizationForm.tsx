@@ -1,14 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TextInput,
-  TouchableOpacity,
-  Pressable,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import useOrganizationForm from '@/features/organization/hooks/form/useOrganizationForm';
@@ -65,11 +57,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
   const timezoneOptions = toOptions(TIMEZONES);
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1 bg-white"
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? insets.top : 0}
-    >
+    <View className="flex-1 bg-white">
       {/* ── Modal Header (matches CustomerForm pattern) ── */}
       <View className="flex-row justify-between items-center px-4 py-3.5 border-b border-gray-100">
         <Pressable onPress={onCancel} disabled={loading}>
@@ -90,7 +78,7 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
       </View>
 
       {/* ── Form Body ── */}
-      <ScrollView
+      <KeyboardScrollView
         className="flex-1 bg-slate-100"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -246,9 +234,9 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
           />
 
         </View>
-      </ScrollView>
+      </KeyboardScrollView>
 
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 

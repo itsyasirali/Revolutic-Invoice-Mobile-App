@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React, { useState } from 'react';
-import { View, Text, Pressable, ScrollView, Modal, ActivityIndicator } from 'react-native';
+import { View, Text, Pressable, Modal, ActivityIndicator } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DetailPageHeader from '@/components/ui/DetailPageHeader';
@@ -41,7 +42,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
         ))}
       </View>
 
-      <ScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
+      <KeyboardScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
         <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
           <View className="flex-row items-center mb-1">
             <Ionicons name={p.icon} size={20} color={colors.muted} />
@@ -79,7 +80,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
           )}
         </View>
         {p.footer}
-      </ScrollView>
+      </KeyboardScrollView>
 
       {p.modals}
 

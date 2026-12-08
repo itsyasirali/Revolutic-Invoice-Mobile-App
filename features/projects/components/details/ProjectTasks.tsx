@@ -1,5 +1,6 @@
+import { KeyboardAvoidingView, KeyboardProvider } from 'react-native-keyboard-controller';
 import React from 'react';
-import { View, Text, Pressable, Modal, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, Pressable, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
 import TaskTimer from '@/features/projects/components/details/TaskTimer';
@@ -95,8 +96,9 @@ const ProjectTasks: React.FC<ProjectTasksProps> = ({ projectId, tasks, onTasks, 
         </View>
       )}
 
-      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1">
+      <Modal visible={open} statusBarTranslucent navigationBarTranslucent transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+        <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
+        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
           <Pressable className="flex-1 bg-black/40 justify-center px-6" onPress={() => setOpen(false)}>
             <Pressable onPress={(e) => e.stopPropagation()} className="bg-white rounded-md p-5">
               <Text className="text-lg font-bold text-ink mb-4">{editing ? 'Edit Task' : 'Add Task'}</Text>
@@ -122,6 +124,7 @@ const ProjectTasks: React.FC<ProjectTasksProps> = ({ projectId, tasks, onTasks, 
             </Pressable>
           </Pressable>
         </KeyboardAvoidingView>
+        </KeyboardProvider>
       </Modal>
     </View>
   );

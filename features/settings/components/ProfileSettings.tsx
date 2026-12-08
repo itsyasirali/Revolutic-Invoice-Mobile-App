@@ -1,5 +1,6 @@
+import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React from 'react';
-import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import useProfileSettingsForm from '@/features/settings/hooks/useProfileSettingsForm';
 import InputField from '@/components/ui/InputField';
@@ -43,7 +44,7 @@ const ProfileSettings: React.FC = () => {
           <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : (
-        <ScrollView className="flex-1 px-4 pt-4" showsVerticalScrollIndicator={false}>
+        <KeyboardScrollView className="flex-1 px-4 pt-4" showsVerticalScrollIndicator={false}>
           {/* Profile picture: tap to choose a photo from the phone */}
           <View className="items-center mb-6">
             <Pressable onPress={pickAndUpload} disabled={uploading} className="active:opacity-80">
@@ -81,7 +82,7 @@ const ProfileSettings: React.FC = () => {
             loading={saving}
             className="mt-2 mb-8"
           />
-        </ScrollView>
+        </KeyboardScrollView>
       )}
     </View>
   );
