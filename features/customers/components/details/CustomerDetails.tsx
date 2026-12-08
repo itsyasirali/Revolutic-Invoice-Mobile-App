@@ -12,6 +12,7 @@ import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useCustomerDetails from "@/features/customers/hooks/details/useCustomerDetails";
 import DetailTabs from "@/components/ui/DetailTabs";
 import CustomerInfoTab from "@/features/customers/components/details/CustomerInfoTab";
+import CustomerPortalCard from "@/features/customers/components/details/CustomerPortalCard";
 import CustomerStatement from "@/features/customers/components/statement/CustomerStatement";
 import CustomerTransactionsTab from "@/features/customers/components/details/CustomerTransactionsTab";
 import StandardModal from "@/components/ui/StandardModal";
@@ -117,6 +118,12 @@ const CustomerDetails: React.FC = () => {
           setExpandContacts={setExpandContacts}
           handleCall={handleCall}
           handleEmail={handleEmail}
+          footer={
+            <CustomerPortalCard
+              customerId={customerData.id}
+              emails={(customerData.contacts ?? []).map((c: any) => c.email).filter(Boolean)}
+            />
+          }
         />
       )}
 

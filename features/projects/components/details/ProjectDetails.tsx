@@ -1,3 +1,4 @@
+import CommentsCard from '@/components/records/CommentsCard';
 import React from 'react';
 import formatMoney from '@/lib/utils/money/formatMoney';
 import formatDate from '@/lib/utils/money/formatDate';
@@ -49,6 +50,7 @@ const ProjectDetails = () => {
               timerEnabled={project.billingMethod === 'Hourly'}
               onTimerStop={(task, preset) => setTimePreset({ ...preset, taskId: task.id })}
             />
+            <CommentsCard entityType="project" entityId={project.id} />
           </>
         ) : null
       }

@@ -1,3 +1,7 @@
+import useSelection from '@/hooks/common/ui/useSelection';
+import SelectionBar from '@/components/records/SelectionBar';
+import { selectable } from '@/components/records/Selectable';
+import axios from '@/lib/api';
 import React from 'react';
 import { useRouter } from 'expo-router';
 import useQuoteList from '@/features/quotes/hooks/list/useQuoteList';
@@ -22,6 +26,7 @@ const FILTERS = [
 const QuoteList = () => {
   const router = useRouter();
   const { showAdd, setShowAdd, list, rows, menu } = useQuoteList();
+  const selection = useSelection();
 
   return (
     <RecordList
@@ -40,8 +45,9 @@ const QuoteList = () => {
       onFilter={list.setFilter}
       onAdd={() => setShowAdd(true)}
       menu={menu}
+      header={<SelectionBar selection={selection} onDone={list.reload} actions={[{ label: 'Delete', danger: true, run: (ids) => axios.delete('/api/quotes/batch-delete', { data: { quotes: ids } }) }]} />}
       keyOf={(q) => String(q.id)}
-      renderItem={(q) => {
+      renderItem={selectable(selection, (q) => {
         const name = q.customer?.customerName || q.customer?.companyName || 'Customer';
         return (
           <RecordCard
@@ -56,7 +62,7 @@ const QuoteList = () => {
             ]}
           />
         );
-      }}
+      })}
     >
       <StandardModal visible={showAdd} onClose={() => setShowAdd(false)}>
         <QuoteForm

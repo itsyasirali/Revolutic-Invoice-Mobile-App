@@ -15,6 +15,7 @@ import DownloadPopIn from "@/components/ui/DownloadPopIn";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
+import CommentsCard from "@/components/records/CommentsCard";
 import useWriteOff from "@/features/invoices/hooks/actions/useWriteOff";
 import WriteOffModal from "@/features/invoices/components/details/WriteOffModal";
 
@@ -240,6 +241,8 @@ const InvoiceDetail: React.FC = () => {
             </Text>
           )}
         </View>
+
+        <CommentsCard entityType="invoice" entityId={invoiceData.id} />
       </ScrollView>
 
       {/* Edit Modal */}

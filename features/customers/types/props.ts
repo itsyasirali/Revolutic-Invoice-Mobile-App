@@ -21,6 +21,8 @@ export interface CustomerInfoTabProps {
     setExpandContacts: (val: boolean) => void;
     handleCall: (number?: string) => void;
     handleEmail: (email?: string) => void;
+    /** Extra cards under the information. */
+    footer?: React.ReactNode;
 }
 
 export interface CustomerInvoicesTabProps {

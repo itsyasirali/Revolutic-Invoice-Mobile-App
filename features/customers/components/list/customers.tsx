@@ -1,3 +1,7 @@
+import useSelection from '@/hooks/common/ui/useSelection';
+import SelectionBar from '@/components/records/SelectionBar';
+import { selectable } from '@/components/records/Selectable';
+import axios from '@/lib/api';
 import React from 'react';
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
@@ -28,11 +32,13 @@ const CustomerList = () => {
     handleSaveSuccess,
   } = useCustomerList();
   const { rows: displayCustomers, menu } = useCustomerListMenu(unsorted, refetch);
+  const selection = useSelection();
 
 
   return (
     <View className="flex-1 bg-slate-100">
       <ListPageHeader title="Customers" onAddPress={handleOpenAdd} menu={menu} />
+      <SelectionBar selection={selection} onDone={refetch} actions={[{ label: 'Mark Active', run: (ids) => axios.put('/api/customers/batch-update', { customers: ids, status: 'active' }) }, { label: 'Mark Inactive', run: (ids) => axios.put('/api/customers/batch-update', { customers: ids, status: 'inactive' }) }, { label: 'Delete', danger: true, run: (ids) => axios.delete('/api/customers/batch-delete', { data: { customers: ids } }) }]} />
 
 
       {/* Search Bar */}
@@ -104,7 +110,7 @@ const CustomerList = () => {
                 </Text>
               </View>
             }
-            renderItem={({ item }) => (
+            renderItem={selectable(selection, ({ item }) => (
               <Pressable
                 onPress={() => handleCustomerPress(item)}
                 className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2"
@@ -155,7 +161,7 @@ const CustomerList = () => {
                   </View>
                 </View>
               </Pressable>
-            )}
+            ))}
           />
         )}
       </View>

@@ -1,3 +1,7 @@
+import useSelection from '@/hooks/common/ui/useSelection';
+import SelectionBar from '@/components/records/SelectionBar';
+import { selectable } from '@/components/records/Selectable';
+import deleteEach from '@/lib/utils/deleteEach';
 import React from 'react';
 import { useRouter } from 'expo-router';
 import useProjectList from '@/features/projects/hooks/list/useProjectList';
@@ -10,6 +14,7 @@ import ProjectForm from '@/features/projects/components/form/ProjectForm';
 const ProjectList = () => {
   const router = useRouter();
   const { showAdd, setShowAdd, list, rows, menu } = useProjectList();
+  const selection = useSelection();
 
   return (
     <RecordList
@@ -25,8 +30,9 @@ const ProjectList = () => {
       onSearch={list.setSearch}
       onAdd={() => setShowAdd(true)}
       menu={menu}
+      header={<SelectionBar selection={selection} onDone={list.reload} actions={[{ label: 'Delete', danger: true, run: (ids) => deleteEach('/api/projects', ids) }]} />}
       keyOf={(p) => String(p.id)}
-      renderItem={(p) => {
+      renderItem={selectable(selection, (p) => {
         const rate = p.billingMethod === 'Fixed' ? p.fixedAmount : p.hourlyRate;
         return (
           <RecordCard
@@ -40,7 +46,7 @@ const ProjectList = () => {
             ]}
           />
         );
-      }}
+      })}
     >
       <StandardModal visible={showAdd} onClose={() => setShowAdd(false)}>
         <ProjectForm

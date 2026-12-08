@@ -15,6 +15,7 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
     setExpandContacts,
     handleCall,
     handleEmail,
+    footer,
 }) => {
     return (
         <ScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
@@ -104,6 +105,7 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
                     </View>
                 )}
             </View>
+            {footer}
         </ScrollView>
     );
 };

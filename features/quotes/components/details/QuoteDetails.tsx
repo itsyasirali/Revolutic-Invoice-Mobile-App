@@ -1,3 +1,4 @@
+import CommentsCard from '@/components/records/CommentsCard';
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import { View, Text } from 'react-native';
 import formatMoney from '@/lib/utils/money/formatMoney';
@@ -48,7 +49,8 @@ const QuoteDetails = () => {
       badge={quote ? { label: status, ...getStatusStyle(status) } : undefined}
       description={quote?.notes}
       extra={
-        items.length > 0 ? (
+        <>
+        {items.length > 0 ? (
           <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 p-4">
             <Text className="text-lg font-semibold text-ink mb-2">Items</Text>
             {items.map((it, i) => (
@@ -63,7 +65,9 @@ const QuoteDetails = () => {
               </View>
             ))}
           </View>
-        ) : null
+        ) : null}
+        {!!quote?.id && <CommentsCard entityType="quote" entityId={quote.id} />}
+        </>
       }
       rows={[
         { label: 'Quote Number', value: quote?.quoteNumber },

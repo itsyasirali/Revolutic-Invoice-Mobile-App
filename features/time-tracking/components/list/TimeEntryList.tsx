@@ -1,3 +1,8 @@
+import useSelection from '@/hooks/common/ui/useSelection';
+import SelectionBar from '@/components/records/SelectionBar';
+import Selectable from '@/components/records/Selectable';
+import TimerPanel from '@/features/time-tracking/components/timer/TimerPanel';
+import axios from '@/lib/api';
 import React from 'react';
 import { useRouter } from 'expo-router';
 import useTimeEntryList from '@/features/time-tracking/hooks/list/useTimeEntryList';
@@ -22,6 +27,7 @@ const TimeEntryList = () => {
   const { showAdd, setShowAdd, list, rows, menu } = useTimeEntryList();
 
   const close = () => setShowAdd(false);
+  const selection = useSelection();
 
   return (
     <RecordList
@@ -40,8 +46,19 @@ const TimeEntryList = () => {
       onFilter={list.setFilter}
       onAdd={() => setShowAdd(true)}
       menu={menu}
+      header={
+        <>
+          <TimerPanel onSaved={list.reload} />
+          <SelectionBar
+            selection={selection}
+            onDone={list.reload}
+            actions={[{ label: 'Delete', danger: true, run: (ids) => axios.delete('/api/time-tracking/batch-delete', { data: { timeEntries: ids } }) }]}
+          />
+        </>
+      }
       keyOf={(t) => String(t.id)}
       renderItem={(t) => (
+        <Selectable selection={selection} id={t.id}>
         <RecordCard
           onPress={() => router.push({ pathname: '/time-tracking/[id]' as any, params: { id: String(t.id), record: JSON.stringify(t) } })}
           initial={(t.project?.[0] || t.customer?.customerName?.[0] || 'T').toUpperCase()}
@@ -53,6 +70,7 @@ const TimeEntryList = () => {
             { label: 'Amount', value: formatMoney(t.amount, t.customer?.currency) },
           ]}
         />
+        </Selectable>
       )}
     >
       <StandardModal visible={showAdd} onClose={close}>
