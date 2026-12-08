@@ -59,8 +59,8 @@ const CustomerStatementEmail = () => {
               </Pressable>
             }
           />
-          <InputField label="Cc" value={cc} onChangeText={setCc} placeholder="Comma separated" keyboardType="email-address" autoCapitalize="none" />
-          <InputField label="Bcc" value={bcc} onChangeText={setBcc} placeholder="Comma separated" keyboardType="email-address" autoCapitalize="none" containerStyle="mb-0" />
+          <InputField label="Cc" value={cc} onChangeText={setCc} placeholder="Add CC email" keyboardType="email-address" autoCapitalize="none" />
+          <InputField label="Bcc" value={bcc} onChangeText={setBcc} placeholder="Add BCC email" keyboardType="email-address" autoCapitalize="none" containerStyle="mb-0" />
         </View>
 
         <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">

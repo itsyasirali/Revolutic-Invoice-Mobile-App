@@ -3,6 +3,7 @@ import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-nati
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import StatementTable from '@/features/customers/components/statement/StatementTable';
 import StatementDateField from '@/features/customers/components/statement/StatementDateField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import formatMoney from '@/lib/utils/money/formatMoney';
@@ -83,6 +84,12 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
         </View>
 
         <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">
+          {rows[0]?.type === 'Opening Balance' && (
+            <View className="flex-row justify-between mb-1">
+              <Text className="text-muted">Opening Balance</Text>
+              <Text className="text-ink font-medium">{formatMoney(rows[0].balance, currency)}</Text>
+            </View>
+          )}
           <View className="flex-row justify-between mb-1">
             <Text className="text-muted">Invoiced</Text>
             <Text className="text-ink font-medium">{formatMoney(totals.invoiced, currency)}</Text>
@@ -97,25 +104,8 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
           </View>
         </View>
 
-        <View className="bg-white rounded-md border border-slate-100">
-          {rows.length === 0 ? (
-            <Text className="text-center text-muted p-6">No transactions</Text>
-          ) : (
-            rows.map((r, i) => (
-              <View key={r.id} className={`px-4 py-3 ${i > 0 ? 'border-t border-slate-100' : ''}`}>
-                <View className="flex-row justify-between">
-                  <Text className="text-ink font-semibold">{r.type === 'Opening Balance' ? r.type : r.reference}</Text>
-                  <Text className="text-muted">{r.date}</Text>
-                </View>
-                <View className="flex-row justify-between mt-1">
-                  <Text className="text-muted">
-                    {r.type === 'Invoice' ? `Invoiced ${formatMoney(r.debit)}` : r.type === 'Payment' ? `Paid ${formatMoney(r.credit)}` : ''}
-                  </Text>
-                  <Text className="text-ink">Balance {formatMoney(r.balance)}</Text>
-                </View>
-              </View>
-            ))
-          )}
+        <View className="bg-white rounded-md border border-slate-100 overflow-hidden">
+          <StatementTable rows={rows} />
         </View>
       </ScrollView>
     </View>
