@@ -41,6 +41,19 @@ const usePaymentPreview = () => {
         }
     }, [paymentData]);
 
+    const selectTemplate = async (picked: any, chosen: boolean) => {
+        setTemplate(picked);
+        if (!chosen) return;
+        setPayment((prev: any) => ({ ...prev, templateId: picked.id }));
+        if (Number(payment?.id) > 0) {
+            try {
+                await axios.put(`/api/payments/${payment.id}`, { templateId: picked.id });
+            } catch (e: any) {
+                Alert.alert("Error", e.response?.data?.message || "Failed to save the template");
+            }
+        }
+    };
+
     const handleGeneratePDF = async () => {
         if (!payment) return;
         try {
@@ -116,6 +129,7 @@ const usePaymentPreview = () => {
     return {
         payment,
         template,
+        selectTemplate,
         loading,
         isDraft,
         paymentHTML,

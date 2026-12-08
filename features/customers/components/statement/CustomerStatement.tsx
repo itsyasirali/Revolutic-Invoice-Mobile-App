@@ -12,11 +12,12 @@ import type { StatementRange } from '@/features/customers/types/statement';
 import { colors } from '@/lib/colors';
 
 /** Statement of account: pick a period, review the ledger, download the PDF or email it. */
-const CustomerStatement = () => {
+const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams();
-  const customerId = Array.isArray(id) ? id[0] : id;
+  // Inside the customer's tabs the id is passed in and there is no screen header
+  const customerId = embeddedId ?? (Array.isArray(id) ? id[0] : id);
   const { loading, rows, hasData, totals, currency, customerName, periodLabel, downloading, range, setRange, from, setFrom, to, setTo, handleDownload } =
     useCustomerStatement(customerId);
 
@@ -28,29 +29,35 @@ const CustomerStatement = () => {
     );
   }
 
+  const actions = hasData && (
+          <>
+          <Pressable onPress={handleDownload} disabled={downloading} hitSlop={8} className="mr-4">
+            {downloading ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="download-outline" size={24} color={colors.primary} />}
+          </Pressable>
+          <Pressable
+            onPress={() => router.push({ pathname: '/customers/statement-email' as any, params: { id: String(customerId), range, from, to } })}
+            hitSlop={8}
+          >
+            <Ionicons name="mail-outline" size={24} color={colors.primary} />
+          </Pressable>
+          </>
+  );
+
   return (
     <View className="flex-1 bg-white">
-      <View className="flex-row items-center justify-between px-4 pb-3 border-b border-gray-200" style={{ paddingTop: insets.top + 8 }}>
-        <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Ionicons name="arrow-back" size={24} color={colors.black} />
-        </Pressable>
-        <Text className="text-xl font-bold">Statement</Text>
-        <View className="flex-row items-center min-w-6">
-          {hasData && (
-            <>
-            <Pressable onPress={handleDownload} disabled={downloading} hitSlop={8} className="mr-4">
-              {downloading ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="download-outline" size={24} color={colors.primary} />}
-            </Pressable>
-            <Pressable
-              onPress={() => router.push({ pathname: '/customers/statement-email' as any, params: { id: String(customerId), range, from, to } })}
-              hitSlop={8}
-            >
-              <Ionicons name="mail-outline" size={24} color={colors.primary} />
-            </Pressable>
-            </>
-          )}
+      {embeddedId ? (
+        hasData && <View className="flex-row justify-end px-4 py-3 border-b border-gray-200">{actions}</View>
+      ) : (
+        <View className="flex-row items-center justify-between px-4 pb-3 border-b border-gray-200" style={{ paddingTop: insets.top + 8 }}>
+          <Pressable onPress={() => router.back()} hitSlop={8}>
+            <Ionicons name="arrow-back" size={24} color={colors.black} />
+          </Pressable>
+          <Text className="text-xl font-bold">Statement</Text>
+          <View className="flex-row items-center min-w-6">
+            {actions}
+          </View>
         </View>
-      </View>
+      )}
 
       <ScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <View className="bg-white rounded-md border border-slate-100 p-4 mb-4">

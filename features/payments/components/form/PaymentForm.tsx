@@ -8,7 +8,6 @@ import StandardButton from '@/components/ui/StandardButton';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { colors } from '@/lib/colors';
 import type { PaymentFormProps } from '@/features/payments/types/props';
-import TemplatePicker from '@/features/templates/components/TemplatePicker';
 
 
 const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, loading }) => {
@@ -26,10 +25,8 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
     handleSubmit,
     handlePreview,
     customerOptions,
-    templateOptions,
     paymentMethods,
     handleSelectCustomerOption,
-    handleSelectTemplateOption,
     isLoading: isFormLoading,
   } = usePaymentForm(payment, onSave, onCancel);
 
@@ -220,13 +217,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
             />
           </View>
 
-          {/* 5. Template */}
-          <View style={{ opacity: paymentData.customerId ? 1 : 0.3 }} className="bg-white p-4 rounded-md mb-4 shadow-sm">
-            <TemplatePicker label="Template" value={paymentData.templateId ?? ""} options={templateOptions} onSelect={handleSelectTemplateOption} />
-          </View>
-
-
-          {/* 6. Preview Button (Bottom) */}
+          {/* 5. Preview Button (Bottom) */}
           <StandardButton
             title="Preview Payment"
             onPress={handlePreview}

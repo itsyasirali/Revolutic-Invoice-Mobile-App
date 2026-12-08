@@ -90,6 +90,20 @@ const useInvoicePreview = () => {
         };
     }, [id, invoiceData, templateParam]);
 
+    const selectTemplate = async (picked: any, chosen: boolean) => {
+        setTemplate(picked);
+        if (!chosen) return;
+        setDisplayInvoice((prev: any) => ({ ...prev, templateId: picked.id }));
+        // The template may change even after sending; an unsaved preview keeps it until Save
+        if (Number(displayInvoice?.id) > 0) {
+            try {
+                await axios.put(`/api/invoices/${displayInvoice.id}`, { templateId: picked.id });
+            } catch (e: any) {
+                Alert.alert("Error", e.response?.data?.message || "Failed to save the template");
+            }
+        }
+    };
+
     const handleGeneratePDF = async () => {
         if (!displayInvoice) return;
         try {
@@ -123,6 +137,7 @@ const useInvoicePreview = () => {
             const payload = {
                 ...displayInvoice,
                 status: statusToSave,
+                templateId: displayInvoice.templateId?.id || displayInvoice.templateId,
                 customerId: displayInvoice.customerId?.id || displayInvoice.customerId,
                 items: displayInvoice.items.map((item: any) => ({
                     itemId: item.itemId?.id || item.itemId || undefined,
@@ -186,6 +201,7 @@ const useInvoicePreview = () => {
 
     return {
         displayInvoice,
+        selectTemplate,
         template,
         fetching,
         isSaving,

@@ -12,6 +12,7 @@ import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useCustomerDetails from "@/features/customers/hooks/details/useCustomerDetails";
 import DetailTabs from "@/components/ui/DetailTabs";
 import CustomerInfoTab from "@/features/customers/components/details/CustomerInfoTab";
+import CustomerStatement from "@/features/customers/components/statement/CustomerStatement";
 import CustomerTransactionsTab from "@/features/customers/components/details/CustomerTransactionsTab";
 import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
@@ -83,6 +84,7 @@ const CustomerDetails: React.FC = () => {
       tabs={[
         { key: "details", label: "Details" },
         { key: "transactions", label: "Transactions" },
+        { key: "statement", label: "Statement" },
       ]}
       active={activeTab}
       onChange={(k) => setActiveTab(k as any)}
@@ -128,6 +130,8 @@ const CustomerDetails: React.FC = () => {
         />
       )}
 
+      {activeTab === "statement" && <CustomerStatement embeddedId={String(customerData.id)} />}
+
       {/* Modals */}
       <StandardModal visible={showEditForm} onClose={handleEditFormCancel}>
         <CustomerForm customer={customerData} onCancel={handleEditFormCancel} onSaveSuccess={handleEditSuccess} />
@@ -164,16 +168,6 @@ const CustomerDetails: React.FC = () => {
             >
               <Text className="text-base text-ink">New Transaction</Text>
               <MaterialIcons name="arrow-right" size={24} color={colors.muted} />
-            </Pressable>
-
-            <Pressable
-              onPress={() => {
-                handleCloseMenu();
-                router.push({ pathname: '/customers/statement' as any, params: { id: String(customerData.id) } });
-              }}
-              className="px-4 py-3.5"
-            >
-              <Text className="text-base text-ink">Statement</Text>
             </Pressable>
 
             <Pressable

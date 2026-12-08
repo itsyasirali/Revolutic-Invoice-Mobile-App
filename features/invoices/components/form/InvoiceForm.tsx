@@ -8,7 +8,6 @@ import InputField from '@/components/ui/InputField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { InvoiceFormProps } from '@/features/invoices/types/invoice/form';
 import { colors } from '@/lib/colors';
-import TemplatePicker from '@/features/templates/components/TemplatePicker';
 
 const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourceBody, onCancel, onSaveSuccess }) => {
   const {
@@ -18,7 +17,6 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
     invoiceDate,
     dueDate,
     customer,
-    templateId,
     discountPercent,
     shipping,
     setShipping,
@@ -32,7 +30,6 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
     loading,
     customerOptions,
     itemDropdownOptions,
-    templateOptions,
     showInvoiceDatePicker,
     setShowInvoiceDatePicker,
     showDueDatePicker,
@@ -40,7 +37,6 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
     handleDateChange,
     handleCustomerSelect,
     handleClearCustomer,
-    handleTemplateSelect,
     handleItemSelect,
     handleItemChange,
     addItemRow,
@@ -210,10 +206,6 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
             textAlignVertical="top"
             containerStyle="mb-0"
           />
-        </View>
-
-        <View className="bg-white p-4 rounded-md mb-4 shadow-sm border border-slate-100">
-          <TemplatePicker label="Template" value={templateId || ''} options={templateOptions} onSelect={handleTemplateSelect} />
         </View>
 
         <View className="mb-20 px-2">

@@ -57,15 +57,6 @@ const useInvoiceForm = (
         }));
     }, [itemOptions]);
 
-    const templateOptions = useMemo(() => {
-        return templates.map(t => ({
-            label: t.name || 'Unnamed Template',
-            value: t.id,
-            sublabel: t.paperSize ? `${t.paperSize} • ${t.orientation || 'Portrait'}` : undefined,
-            badge: t.isDefault ? 'Default' : undefined,
-            swatch: t.raw?.primaryColor,
-        }));
-    }, [templates]);
 
     // Initialize logic
     useEffect(() => {
@@ -172,9 +163,6 @@ const useInvoiceForm = (
         setCustomer(null);
     };
 
-    const handleTemplateSelect = (opt: any) => {
-        setTemplateId(opt ? String(opt.value) : '');
-    };
 
     const calculateSubTotal = useCallback(() => {
         return items.reduce((acc, item) => acc + (item.amount || 0), 0);
@@ -383,7 +371,6 @@ const useInvoiceForm = (
         // Options
         customerOptions,
         itemDropdownOptions,
-        templateOptions,
 
         // Date Picker
         showInvoiceDatePicker,
@@ -394,7 +381,6 @@ const useInvoiceForm = (
         // Selection actions
         handleCustomerSelect,
         handleClearCustomer,
-        handleTemplateSelect,
         handleItemSelect,
         handleItemChange,
         addItemRow,

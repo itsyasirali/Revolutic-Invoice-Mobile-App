@@ -12,7 +12,7 @@ const useCustomerDetails = () => {
     const router = useRouter();
 
     const [customerData, setCustomerData] = useState<Customer | null>(null);
-    const [activeTab, setActiveTab] = useState<'details' | 'transactions'>('details');
+    const [activeTab, setActiveTab] = useState<'details' | 'transactions' | 'statement'>('details');
     const [showEditForm, setShowEditForm] = useState(false);
     const [showNewInvoiceForm, setShowNewInvoiceForm] = useState(false);
     const [showMenu, setShowMenu] = useState(false);

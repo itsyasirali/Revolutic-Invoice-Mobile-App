@@ -4,11 +4,13 @@ import { Ionicons } from '@expo/vector-icons';
 import useInvoicePreview from "@/features/invoices/hooks/preview/useInvoicePreview";
 import DownloadPopIn from "@/components/ui/DownloadPopIn";
 import { colors } from '@/lib/colors';
+import PreviewTemplatePicker from '@/features/templates/components/PreviewTemplatePicker';
 import DocumentPreview from '@/features/templates/components/DocumentPreview';
 
 const PreviewScreen = () => {
   const {
     displayInvoice,
+    selectTemplate,
     fetching,
     isSaving,
     invoiceHTML,
@@ -52,6 +54,8 @@ const PreviewScreen = () => {
           <Text className="text-primary font-bold">{isSaving ? 'Saving...' : 'Save'}</Text>
         </Pressable>
       </View>
+
+      <PreviewTemplatePicker templateId={displayInvoice.templateId} onChange={selectTemplate} />
 
       <View className="flex-1 bg-slate-100 relative pb-24">
         <View className="flex-1">

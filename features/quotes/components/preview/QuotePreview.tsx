@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Print from 'expo-print';
+import axios from '@/lib/api';
 import useQuotePreviewData from '@/features/quotes/hooks/preview/useQuotePreviewData';
 import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
 import { renderPrint } from '@/features/templates/helpers/render';
@@ -11,6 +12,7 @@ import quoteToInvoiceDocument from '@/features/quotes/helpers/quoteDocument/quot
 import quoteTemplate from '@/features/quotes/helpers/quoteDocument/quoteTemplate';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
 import { colors } from '@/lib/colors';
+import PreviewTemplatePicker from '@/features/templates/components/PreviewTemplatePicker';
 import DocumentPreview from '@/features/templates/components/DocumentPreview';
 
 const QuotePreview = () => {
@@ -21,11 +23,23 @@ const QuotePreview = () => {
 
   const { quote, template, loading } = useQuotePreviewData(quoteId as string);
   const [done, setDone] = useState(false);
+  const [picked, setPicked] = useState<any>(null);
+  const selectTemplate = async (next: any, chosen: boolean) => {
+    setPicked(next);
+    // Only a draft quote can be changed; for others the choice applies to this preview and PDF
+    if (chosen && quote.status === 'Draft') {
+      try {
+        await axios.put(`/api/quotes/${quote.id}`, { templateId: next.id });
+      } catch (e: any) {
+        Alert.alert('Error', e?.response?.data?.message || 'Failed to save the template');
+      }
+    }
+  };
   const [fileName, setFileName] = useState('');
 
   const print = useMemo(
-    () => (quote ? renderPrint(quoteToInvoiceDocument(quote), quoteTemplate(template)) : null),
-    [quote, template]
+    () => (quote ? renderPrint(quoteToInvoiceDocument(quote), quoteTemplate(picked ?? template)) : null),
+    [quote, template, picked]
   );
   const html = print?.html ?? '';
 
@@ -76,6 +90,8 @@ const QuotePreview = () => {
         <Text className="font-bold text-lg text-ink">{quote.quoteNumber}</Text>
         <View className="w-6" />
       </View>
+
+      <PreviewTemplatePicker templateId={quote.templateId} onChange={selectTemplate} />
 
       <View className="flex-1">
         <DocumentPreview html={html} />

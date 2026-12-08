@@ -339,13 +339,6 @@ const usePaymentForm = (
 
     const customerOptions = activeCustomers.map(toCustomerOption);
 
-    const templateOptions = templates.map((t: any) => ({
-        label: t.name || 'Unnamed Template',
-        value: t.id,
-        sublabel: t.paperSize ? `${t.paperSize} • ${t.orientation || 'Portrait'}` : undefined,
-        badge: t.isDefault ? 'Default' : undefined,
-        swatch: t.raw?.primaryColor,
-    }));
 
     const paymentMethods = ['Cash', 'Bank Transfer', 'Credit Card', 'Check', 'Other'];
 
@@ -354,9 +347,6 @@ const usePaymentForm = (
         if (selected) selectCustomer(selected);
     };
 
-    const handleSelectTemplateOption = (opt: any) => {
-        handleInputChange('templateId', String(opt.value));
-    };
 
     const handleSubmit = () => submitPayment(onSave, onCancel);
     const handlePreview = () => previewPayment(onSave, onCancel);
@@ -382,14 +372,12 @@ const usePaymentForm = (
         isLoading: isSubmitting || isSaving,
         filteredCustomers,
         customerOptions,
-        templateOptions,
         paymentMethods,
         totalApplied,
         amountInExcess,
         selectCustomer,
         clearCustomer,
         handleSelectCustomerOption,
-        handleSelectTemplateOption,
         handlePayAllRemainingToggle,
         handleAppliedAmountChange,
         handlePayInFull,

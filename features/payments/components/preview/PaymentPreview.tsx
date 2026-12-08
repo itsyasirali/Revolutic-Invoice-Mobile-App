@@ -2,6 +2,7 @@ import { View, Text, Pressable, ActivityIndicator, SafeAreaView } from "react-na
 import { Ionicons } from '@expo/vector-icons';
 import usePaymentPreview from "@/features/payments/hooks/preview/usePaymentPreview";
 import { colors } from '@/lib/colors';
+import PreviewTemplatePicker from '@/features/templates/components/PreviewTemplatePicker';
 import DocumentPreview from '@/features/templates/components/DocumentPreview';
 
 const PaymentPreview = () => {
@@ -14,7 +15,8 @@ const PaymentPreview = () => {
         handleSendEmailContext,
         handleSave,
         isDraft,
-        goBack
+        goBack,
+        selectTemplate
     } = usePaymentPreview();
 
     if (fetching && !displayPayment) {
@@ -54,6 +56,8 @@ const PaymentPreview = () => {
                     </Pressable>
                 )}
             </View>
+
+            <PreviewTemplatePicker templateId={displayPayment.templateId} onChange={selectTemplate} />
 
             <View className="flex-1 bg-slate-100 relative">
                 <DocumentPreview html={paymentHTML} />
