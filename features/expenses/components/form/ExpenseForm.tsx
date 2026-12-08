@@ -1,3 +1,4 @@
+import DateTimeField from '@/components/ui/DateTimeField';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
@@ -15,7 +16,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ expense, onCancel, onSuccess 
 
   return (
     <FormShell title={isEditing ? 'Edit Expense' : 'Add Expense'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
-      <InputField label="Date *" value={expenseDate} onChangeText={setExpenseDate} placeholder="YYYY-MM-DD" />
+      <DateTimeField label="Date *" value={expenseDate} onChange={setExpenseDate} />
       <SearchableDropdown
         label="Category"
         searchPlaceholder="Search or type a new category"

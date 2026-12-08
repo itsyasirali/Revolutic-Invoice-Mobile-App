@@ -1,3 +1,4 @@
+import DateTimeField from '@/components/ui/DateTimeField';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
@@ -14,7 +15,7 @@ import type { ProjectFormProps } from '@/features/projects/types/props';
 const BILLING = ['Hourly', 'Fixed'] as const;
 
 const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess }) => {
-  const { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, tasks, setTasks, saving, error, handleSave } = useProjectForm({ project, onSuccess });
+  const { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, startDate, setStartDate, endDate, setEndDate, tasks, setTasks, saving, error, handleSave } = useProjectForm({ project, onSuccess });
 
   return (
     <FormShell title={isEditing ? 'Edit Project' : 'Add Project'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
@@ -43,6 +44,14 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ project, onCancel, onSuccess 
       ) : (
         <InputField label="Fixed Amount" value={Number(fixedAmount) === 0 && !fixedAmount.includes(".") ? "" : fixedAmount} onChangeText={(v) => setFixedAmount(sanitizeAmount(v))} placeholder="0.00" keyboardType="decimal-pad" />
       )}
+      <View className="flex-row gap-3">
+        <View className="flex-1">
+          <DateTimeField label="Start Date" value={startDate} onChange={setStartDate} />
+        </View>
+        <View className="flex-1">
+          <DateTimeField label="End Date" value={endDate} onChange={setEndDate} minimumDate={startDate ? new Date(`${startDate}T00:00:00`) : undefined} />
+        </View>
+      </View>
       {!isEditing && (
         <View className="mb-2">
           <Text className="text-sm font-semibold mb-2 text-ink">Task Details</Text>

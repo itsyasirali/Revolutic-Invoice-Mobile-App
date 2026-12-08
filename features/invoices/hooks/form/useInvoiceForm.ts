@@ -1,3 +1,4 @@
+import { calculateDueDate } from '@/features/invoices/helpers/dueDate';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import toCustomerOption from '@/lib/utils/customerOption';
 import { Alert } from 'react-native';
@@ -21,7 +22,7 @@ const useInvoiceForm = (
     const { items: itemOptions } = useItemList();
     const { templates } = useTemplatesList();
 
-    const [invoiceNumber, setInvoiceNumber] = useState<string>('00001');
+    const [invoiceNumber, setInvoiceNumber] = useState<string>('');
     const [invoiceDate, setInvoiceDate] = useState<string>(new Date().toISOString().slice(0, 10));
     const [dueDate, setDueDate] = useState<string>(new Date().toISOString().slice(0, 10));
     const [customer, setCustomer] = useState<any | null>(null);
@@ -34,6 +35,9 @@ const useInvoiceForm = (
         { id: 1, itemId: '', title: '', description: '', quantity: 1, rate: 0, amount: 0, unit: '' },
     ]);
     const [previousDue, setPreviousDue] = useState<number>(0);
+    const [includePrevious, setIncludePrevious] = useState(true);
+    const [terms, setTerms] = useState('Due on Receipt');
+    const appliedPrevious = includePrevious ? previousDue : 0;
     const [loading, setLoading] = useState(false);
 
     // Date Picker States
@@ -61,7 +65,7 @@ const useInvoiceForm = (
     // Initialize logic
     useEffect(() => {
         if (initialData && customers.length > 0) {
-            setInvoiceNumber(initialData.invoiceNumber || (sourceUrl ? '' : '00001'));
+            setInvoiceNumber(initialData.invoiceNumber || '');
             setInvoiceDate(initialData.invoiceDate ? new Date(initialData.invoiceDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
             setDueDate(initialData.dueDate ? new Date(initialData.dueDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
             setTemplateId(initialData.templateId?.id || initialData.templateId || '');
@@ -69,6 +73,7 @@ const useInvoiceForm = (
             setTaxPercent(Number(initialData.taxPercent) ? String(initialData.taxPercent) : '');
             setShipping(Number(initialData.shipping) ? String(initialData.shipping) : '');
             setNotes(initialData.notes || '');
+            setTerms(initialData.terms || (initialData.id ? 'Custom' : 'Due on Receipt'));
 
             if (String(initialData.status).toLowerCase().includes('partially paid')) {
                 setPreviousDue(0);
@@ -96,7 +101,7 @@ const useInvoiceForm = (
                 })));
             }
         }
-    }, [initialData, customers, sourceUrl]);
+    }, [initialData, customers]);
 
     // Handle Customer Change (Create Mode)
     useEffect(() => {
@@ -142,10 +147,14 @@ const useInvoiceForm = (
     const handleDateChange = (event: any, selectedDate?: Date) => {
         const currentDate = selectedDate || new Date();
         if (showInvoiceDatePicker) {
-            setInvoiceDate(currentDate.toISOString().slice(0, 10));
+            const next = currentDate.toISOString().slice(0, 10);
+            setInvoiceDate(next);
+            // A hand-picked due date is kept unless it would fall before the new invoice date
+            setDueDate((due) => (terms === 'Custom' ? (due < next ? next : due) : calculateDueDate(terms, next)));
             setShowInvoiceDatePicker(false);
         } else if (showDueDatePicker) {
             setDueDate(currentDate.toISOString().slice(0, 10));
+            setTerms('Custom');
             setShowDueDatePicker(false);
         }
     };
@@ -213,7 +222,8 @@ const useInvoiceForm = (
                 amount: item.amount,
                 unit: item.unit
             })),
-            previousRemaining: previousDue,
+            previousRemaining: appliedPrevious,
+            terms,
             subTotal: calculateSubTotal(),
             total: calculateTotalAmount(),
             status: initialData?.status || 'Draft'
@@ -340,7 +350,7 @@ const useInvoiceForm = (
     };
 
     const subTotalFormatted = Number(calculateSubTotal() || 0).toFixed(2);
-    const grandTotalFormatted = (Number(previousDue || 0) + calculateTotalAmount()).toFixed(2);
+    const grandTotalFormatted = (Number(appliedPrevious || 0) + calculateTotalAmount()).toFixed(2);
 
     return {
         isEditing,
@@ -366,6 +376,13 @@ const useInvoiceForm = (
         items,
         setItems,
         previousDue,
+        includePrevious,
+        setIncludePrevious,
+        terms,
+        changeTerms: (next: string) => {
+            setTerms(next);
+            if (next !== 'Custom') setDueDate(calculateDueDate(next, invoiceDate));
+        },
         loading,
 
         // Options

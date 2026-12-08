@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import RenderHtml from "react-native-render-html";
 import {
   View,
@@ -45,6 +45,14 @@ const InvoiceDetail: React.FC = () => {
     reload,
   } = useInvoiceDetails();
   const writeOff = useWriteOff(invoiceData, reload);
+  // A new invoice pre-filled from this one; nothing is saved until Create is pressed
+  const [clone, setClone] = useState<any>(null);
+  const openClone = () => {
+    handleCloseMenu();
+    const today = new Date().toISOString().slice(0, 10);
+    const { id, status, previousRemaining, received, remaining, createdAt, updatedAt, writeOffs, ...copy } = invoiceData;
+    setClone({ ...copy, invoiceNumber: '', invoiceDate: today, dueDate: today, terms: 'Due on Receipt' });
+  };
 
   if (!invoiceData) {
     return (
@@ -303,12 +311,20 @@ const InvoiceDetail: React.FC = () => {
               </Pressable>
             )}
 
+            <Pressable onPress={openClone} className="px-4 py-3.5">
+              <Text className="text-base text-ink">Clone Invoice</Text>
+            </Pressable>
+
             <Pressable onPress={handleDelete} className="px-4 py-3.5">
               <Text className="text-base text-danger-dark">Delete</Text>
             </Pressable>
           </View>
         </Pressable>
       </Modal>
+
+      <StandardModal visible={!!clone} onClose={() => setClone(null)}>
+        {clone ? <InvoiceForm initialData={clone} onCancel={() => setClone(null)} onSaveSuccess={() => setClone(null)} /> : null}
+      </StandardModal>
 
       <WriteOffModal writeOff={writeOff} currency={invoiceData.currency} />
 

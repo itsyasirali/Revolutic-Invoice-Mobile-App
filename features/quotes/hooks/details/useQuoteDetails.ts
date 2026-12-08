@@ -1,3 +1,4 @@
+import axios from '@/lib/api';
 import useConvertToInvoice from '@/features/invoices/hooks/form/useConvertToInvoice';
 import { useState } from 'react';
 import { Alert } from 'react-native';
@@ -54,6 +55,16 @@ const useQuoteDetails = () => {
   const { conversion, startConversion, closeConversion } = useConvertToInvoice();
   const handleConvert = () => startConversion(`/api/quotes/${quote.id}/convert`);
 
+  const handleCreateProject = async () => {
+    try {
+      const res = await axios.post(`/api/quotes/${quote.id}/project`);
+      await reload();
+      router.push({ pathname: '/projects/[id]' as any, params: { id: String(res.data.project.id) } });
+    } catch (e: any) {
+      Alert.alert('Error', e?.response?.data?.message || 'Failed to create the project');
+    }
+  };
+
   const handleClone = () =>
     run(async () => {
       const res = await cloneQuote(quote.id);
@@ -70,7 +81,7 @@ const useQuoteDetails = () => {
         }, 'Delete failed'),
     });
 
-  return { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleDelete, conversion, closeConversion };
+  return { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleCreateProject, handleDelete, conversion, closeConversion };
 };
 
 export default useQuoteDetails;

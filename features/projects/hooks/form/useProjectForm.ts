@@ -14,6 +14,8 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
   const [billingMethod, setBillingMethod] = useState<string>(project?.billingMethod || 'Hourly');
   const [hourlyRate, setHourlyRate] = useState(String(project?.hourlyRate ?? ''));
   const [fixedAmount, setFixedAmount] = useState(String(project?.fixedAmount ?? ''));
+  const [startDate, setStartDate] = useState(project?.startDate ? String(project.startDate).slice(0, 10) : '');
+  const [endDate, setEndDate] = useState(project?.endDate ? String(project.endDate).slice(0, 10) : '');
   const [tasks, setTasks] = useState([{ name: '', description: '', billable: true }]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +23,7 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
   const handleSave = async () => {
     if (!name.trim()) return setError('Project name is required');
     if (!customerId) return setError('Select a customer');
+    if (startDate && endDate && endDate < startDate) return setError('End date cannot be before the start date');
     setSaving(true);
     setError(null);
     try {
@@ -31,6 +34,8 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
         billingMethod,
         hourlyRate: Number(hourlyRate) || 0,
         fixedAmount: Number(fixedAmount) || 0,
+        startDate: startDate || null,
+        endDate: endDate || null,
       };
       if (isEditing) await updateProject(project.id, body);
       else await createProject({ ...body, tasks: tasks.filter((t) => t.name.trim()) });
@@ -43,7 +48,7 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
     }
   };
 
-  return { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, tasks, setTasks, saving, error, handleSave };
+  return { isEditing, options, name, setName, description, setDescription, customerId, setCustomerId, billingMethod, setBillingMethod, hourlyRate, setHourlyRate, fixedAmount, setFixedAmount, startDate, setStartDate, endDate, setEndDate, tasks, setTasks, saving, error, handleSave };
 };
 
 export default useProjectForm;

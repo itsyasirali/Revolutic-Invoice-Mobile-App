@@ -1,3 +1,5 @@
+import { PAYMENT_TERMS } from '@/features/invoices/helpers/dueDate';
+import ToggleRow from '@/components/records/FormParts/ToggleRow';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
@@ -16,6 +18,10 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
     setInvoiceNumber,
     invoiceDate,
     dueDate,
+    terms,
+    changeTerms,
+    includePrevious,
+    setIncludePrevious,
     customer,
     discountPercent,
     shipping,
@@ -75,7 +81,15 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
             label="Invoice Number"
             value={invoiceNumber}
             onChangeText={setInvoiceNumber}
-            placeholder="INV-0001"
+            placeholder="Auto (INV-0001)"
+            containerStyle="mb-3"
+          />
+
+          <SearchableDropdown
+            label="Payment Terms"
+            value={terms}
+            options={PAYMENT_TERMS.map((t) => ({ label: t, value: t }))}
+            onSelect={(o) => changeTerms(String(o.value))}
             containerStyle="mb-3"
           />
 
@@ -260,9 +274,12 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
           {customer && (
             <>
               <View className="flex-row justify-between items-center mb-1">
-                <Text className="text-gray-500 text-sm font-semibold">Previous Due</Text>
+                <Text className="text-gray-500 text-sm font-semibold">Previous Remaining</Text>
                 <Text className="text-ink text-sm font-bold">{previousDueFormatted}</Text>
               </View>
+              {Number(previousDueFormatted) > 0 && (
+                <ToggleRow label="Include previous remaining" value={includePrevious} onChange={setIncludePrevious} />
+              )}
               <View className="flex-row justify-between items-center mb-2 px-1 pt-2 border-t border-slate-200">
                 <Text className="text-ink font-bold text-base">Grand Total</Text>
                 <Text className="text-danger-dark font-extrabold text-base">

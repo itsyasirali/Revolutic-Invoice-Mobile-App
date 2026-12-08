@@ -11,7 +11,7 @@ import ConvertInvoiceModal from '@/features/invoices/components/form/ConvertInvo
 import useQuoteDetails from '@/features/quotes/hooks/details/useQuoteDetails';
 
 const QuoteDetails = () => {
-  const { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleDelete, conversion, closeConversion } = useQuoteDetails();
+  const { loading, reload, showEdit, setShowEdit, saved, setSaved, savedName, quote, handleBack, transition, handleSend, handleDownload, handlePreview, handleConvert, handleClone, handleCreateProject, handleDelete, conversion, closeConversion } = useQuoteDetails();
 
   if (!loading && !quote) return null;
   const status: string = quote?.status || '';
@@ -26,6 +26,7 @@ const QuoteDetails = () => {
     actions.push({ label: 'Mark as Declined', icon: 'cancel', onPress: () => transition('decline', 'declined') });
   }
   if (['Draft', 'Sent', 'Viewed', 'Accepted'].includes(status) && !quote?.convertedInvoiceId) actions.push({ label: 'Convert to Invoice', icon: 'receipt', onPress: handleConvert });
+  if (['Sent', 'Viewed', 'Accepted', 'Converted'].includes(status) && !quote?.projectId) actions.push({ label: 'Create Project', icon: 'work-outline', onPress: handleCreateProject });
   actions.push({ label: 'Clone Quote', icon: 'content-copy', onPress: handleClone });
   actions.push({ label: 'Delete', icon: 'delete-outline', danger: true, onPress: handleDelete });
 

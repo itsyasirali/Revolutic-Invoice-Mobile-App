@@ -1,3 +1,4 @@
+import DateTimeField from '@/components/ui/DateTimeField';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
@@ -26,10 +27,10 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
       />
       <View className="flex-row gap-3">
         <View className="flex-1">
-          <InputField label="Quote Date *" value={quoteDate} onChangeText={setQuoteDate} placeholder="YYYY-MM-DD" />
+          <DateTimeField label="Quote Date *" value={quoteDate} onChange={setQuoteDate} />
         </View>
         <View className="flex-1">
-          <InputField label="Expiry Date *" value={expiryDate} onChangeText={setExpiryDate} placeholder="YYYY-MM-DD" />
+          <DateTimeField label="Expiry Date *" value={expiryDate} onChange={setExpiryDate} minimumDate={quoteDate ? new Date(`${quoteDate}T00:00:00`) : undefined} />
         </View>
       </View>
       <InputField label="Reference Number" value={referenceNumber} onChangeText={setReferenceNumber} placeholder="Optional" />

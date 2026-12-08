@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StatementTable from '@/features/customers/components/statement/StatementTable';
-import StatementDateField from '@/features/customers/components/statement/StatementDateField';
+import DateTimeField from '@/components/ui/DateTimeField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import formatMoney from '@/lib/utils/money/formatMoney';
 import statementRangeOptions from '@/features/customers/helpers/statement/statementRangeOptions';
@@ -74,10 +74,10 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
           {range === 'custom' && (
             <View className="flex-row gap-3">
               <View className="flex-1">
-                <StatementDateField label="From" value={from} onChange={setFrom} maximumDate={to ? new Date(`${to}T00:00:00`) : undefined} />
+                <DateTimeField label="From" value={from} onChange={setFrom} maximumDate={to ? new Date(`${to}T00:00:00`) : undefined} />
               </View>
               <View className="flex-1">
-                <StatementDateField label="To" value={to} onChange={setTo} minimumDate={from ? new Date(`${from}T00:00:00`) : undefined} />
+                <DateTimeField label="To" value={to} onChange={setTo} minimumDate={from ? new Date(`${from}T00:00:00`) : undefined} />
               </View>
             </View>
           )}

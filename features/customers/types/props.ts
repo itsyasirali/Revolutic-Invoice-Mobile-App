@@ -46,3 +46,9 @@ export interface CustomerRecordRow {
     amount: string;
     status: string;
 }
+
+export interface PickedDocument {
+    uri: string;
+    name: string;
+    type: string;
+}

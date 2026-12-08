@@ -1,5 +1,7 @@
+import DateTimeField from '@/components/ui/DateTimeField';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import React from 'react';
+import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
@@ -9,10 +11,10 @@ import { colors } from '@/lib/colors';
 import useTimeEntryForm from '@/features/time-tracking/hooks/form/useTimeEntryForm/useTimeEntryForm';
 import type { TimeEntryFormProps } from '@/features/time-tracking/types/props';
 
-/** Manual time entry: pick the project, then the task, enter the hours and add. */
+/** Manual time entry: project, optional task, date and the start and end time. */
 
 const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, onSuccess }) => {
-  const { isEditing, projectOptions, projectId, taskId, setTaskId, taskOptions, tasksLoaded, hours, setHours, date, setDate, hourlyRate, setHourlyRate, fixedPrice, billable, setBillable, description, setDescription, saving, error, pickProject, handleSave } = useTimeEntryForm({ entry, preset, onSuccess });
+  const { isEditing, projectOptions, projectId, taskId, setTaskId, taskOptions, tasksLoaded, startTime, setStartTime, endTime, setEndTime, timeError, date, setDate, hourlyRate, setHourlyRate, fixedPrice, billable, setBillable, description, setDescription, saving, error, pickProject, handleSave } = useTimeEntryForm({ entry, preset, onSuccess });
 
   return (
     <FormShell title={isEditing ? 'Edit Time Entry' : 'Add Time Entry'} saving={saving} isEditing={isEditing} onCancel={onCancel} onSave={handleSave} error={error}>
@@ -25,7 +27,7 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, 
         containerStyle="mb-5"
       />
       <SearchableDropdown
-        label={`Task${tasksLoaded && taskOptions.length > 0 ? ' *' : ''}`}
+        label="Task"
         placeholder={projectId ? 'Select Task...' : 'Select a project first'}
         value={taskId}
         options={taskOptions}
@@ -37,15 +39,16 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, 
         leftIcon={<Ionicons name="checkbox-outline" size={18} color={colors.primary} />}
         containerStyle="mb-5"
       />
-      <InputField
-        label="Hours *"
-        value={hours}
-        onChangeText={setHours}
-        placeholder="e.g. 1.5 or 1:30"
-        keyboardType="numbers-and-punctuation"
-        leftIcon={<Ionicons name="time-outline" size={18} color={colors.primary} />}
-      />
-      <InputField label="Date *" value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" />
+      <DateTimeField label="Date *" value={date} onChange={setDate} />
+      <View className="flex-row gap-3">
+        <View className="flex-1">
+          <DateTimeField label="Start Time *" mode="time" value={startTime} onChange={setStartTime} />
+        </View>
+        <View className="flex-1">
+          <DateTimeField label="End Time *" mode="time" value={endTime} onChange={setEndTime} />
+        </View>
+      </View>
+      {!!timeError && <Text className="text-xs text-danger-dark -mt-3 mb-4">{timeError}</Text>}
       {!fixedPrice && (
         <InputField label="Hourly Rate" value={hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="Defaults to the project rate" keyboardType="numeric" />
       )}

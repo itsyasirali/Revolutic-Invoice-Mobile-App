@@ -1,3 +1,4 @@
+import type { PickedDocument } from '@/features/customers/types/props';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Alert, TextInput } from 'react-native';
 import { Customer, Contact, CustomerType } from '@/features/customers/types/customer';
@@ -15,6 +16,8 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
     const [address, setAddress] = useState('');
     const [remarks, setRemarks] = useState('');
     const [contacts, setContacts] = useState<Contact[]>([]);
+    const [savedDocs, setSavedDocs] = useState<string[]>([]);
+    const [newDocs, setNewDocs] = useState<PickedDocument[]>([]);
 
     // Contact Input State
     const [contactFirstName, setContactFirstName] = useState('');
@@ -38,6 +41,7 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
             setAddress(customer.address || '');
             setRemarks(customer.remarks || '');
             setContacts(customer.contacts || []);
+            setSavedDocs(customer.documents || []);
         }
     }, [customer]);
 
@@ -91,7 +95,13 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
         if (customerType === 'Business' && !companyName) return Alert.alert('Error', 'Company name is required for business customers');
 
 
-        const emails = contacts.map((c) => (c.email || '').trim().toLowerCase()).filter(Boolean);
+        // A contact still in the input boxes is saved too, so nothing typed is lost
+        const typed = contactFirstName || contactLastName || contactEmail || contactPhone;
+        const allContacts = typed
+            ? [...contacts, { firstName: contactFirstName, lastName: contactLastName, email: contactEmail, contact: contactPhone }]
+            : contacts;
+
+        const emails = allContacts.map((c) => (c.email || '').trim().toLowerCase()).filter(Boolean);
         if (new Set(emails).size !== emails.length) {
             return Alert.alert('Error', 'Each contact must have a different email address');
         }
@@ -103,14 +113,15 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
             currency,
             address,
             remarks,
-            contacts,
+            contacts: allContacts,
         };
+        const files = { added: newDocs, kept: isEditing ? savedDocs : undefined };
 
         let result;
         if (isEditing && customer?.id) {
-            result = await updateCustomer(customer.id, payload);
+            result = await updateCustomer(customer.id, payload, files);
         } else {
-            result = await createCustomer(payload);
+            result = await createCustomer(payload, files);
         }
 
 
@@ -143,6 +154,10 @@ const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Cu
         address,
         remarks,
         contacts,
+        savedDocs,
+        setSavedDocs,
+        newDocs,
+        setNewDocs,
         contactFirstName,
         contactLastName,
         contactEmail,

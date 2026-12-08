@@ -1,3 +1,4 @@
+import type { PickedDocument } from '@/features/customers/types/props';
 import { useState } from 'react';
 import axios from '@/lib/api';
 import type { Customer } from '@/features/customers/types/customer';
@@ -11,11 +12,14 @@ const useCustomerSave = () => {
         method: 'post' | 'put',
         url: string,
         data: Partial<Customer>,
+        files?: { added: PickedDocument[]; kept?: string[] },
         isUpdate = false
     ) => {
         try {
             setLoading(true);
             const formData = buildCustomerFormData(data);
+            if (files?.kept) formData.append('existingDocuments', JSON.stringify(files.kept));
+            files?.added.forEach((doc) => formData.append('documents', doc as any));
             const res = await axios[method](url, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
@@ -28,8 +32,9 @@ const useCustomerSave = () => {
         }
     };
 
-    const createCustomer = (data: Partial<Customer>) => send('post', '/api/customers', data);
-    const updateCustomer = (id: string, data: Partial<Customer>) => send('put', `/api/customers/${id}`, data, true);
+    const createCustomer = (data: Partial<Customer>, files?: { added: PickedDocument[] }) => send('post', '/api/customers', data, files);
+    const updateCustomer = (id: string, data: Partial<Customer>, files?: { added: PickedDocument[]; kept?: string[] }) =>
+        send('put', `/api/customers/${id}`, data, files, true);
 
     return { loading, createCustomer, updateCustomer };
 };

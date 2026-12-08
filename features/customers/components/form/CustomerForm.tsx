@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { Customer } from "@/features/customers/types/customer";
 import { MaterialIcons, Ionicons } from "@expo/vector-icons";
+import CustomerDocumentsField from "@/features/customers/components/form/CustomerDocumentsField";
 import useCustomerForm from "@/features/customers/hooks/form/useCustomerForm";
 import InputField from "@/components/ui/InputField";
 import StandardButton from "@/components/ui/StandardButton";
@@ -33,6 +34,10 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
     contactPhone,
     loading,
     currencyOptions,
+    savedDocs,
+    setSavedDocs,
+    newDocs,
+    setNewDocs,
 
     setCompanyName,
     setCustomerName,
@@ -184,7 +189,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
           {/* Remarks */}
           <View className="mb-4">
             <Text className="text-sm font-semibold mb-2 text-ink">
-              Remarks
+              Remarks (Internal)
             </Text>
             <TextInput
               className="p-3 rounded-md border bg-slate-50 border-slate-200 text-ink h-20 text-top"
@@ -270,6 +275,8 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
             </View>
           ))}
         </View>
+
+        <CustomerDocumentsField saved={savedDocs} added={newDocs} onSaved={setSavedDocs} onAdded={setNewDocs} />
       </View>
       </ScrollView>
     </View>
