@@ -103,7 +103,7 @@ const OrganizationList = () => {
         ) : (
           <KeyboardLift>
             <FlatList
-              keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+              keyboardShouldPersistTaps="handled"
               data={displayOrganizations}
               keyExtractor={(item) => String(item.id)}
               contentContainerStyle={{ padding: 16, paddingBottom: 24 }}

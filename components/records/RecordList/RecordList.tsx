@@ -57,7 +57,7 @@ function RecordList<T>(p: RecordListProps<T>) {
         ) : (
           <KeyboardLift>
             <FlatList
-              keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+              keyboardShouldPersistTaps="handled"
               data={p.data}
               keyExtractor={p.keyOf}
               contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
