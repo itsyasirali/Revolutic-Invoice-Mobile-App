@@ -15,6 +15,8 @@ import DownloadPopIn from "@/components/ui/DownloadPopIn";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
+import useWriteOff from "@/features/invoices/hooks/actions/useWriteOff";
+import WriteOffModal from "@/features/invoices/components/details/WriteOffModal";
 
 const InvoiceDetail: React.FC = () => {
   const insets = useSafeAreaInsets();
@@ -40,7 +42,9 @@ const InvoiceDetail: React.FC = () => {
     handleOpenEmail,
     handleOpenPreview,
     width,
+    reload,
   } = useInvoiceDetails();
+  const writeOff = useWriteOff(invoiceData, reload);
 
   if (!invoiceData) {
     return (
@@ -188,6 +192,15 @@ const InvoiceDetail: React.FC = () => {
               {Number(invoiceData.subTotal || invoiceData.total || 0).toFixed(2)}
             </Text>
           </View>
+          {writeOff.writtenOff > 0 && (
+            <View className="flex-row justify-between mb-3">
+              <Text className="text-slate-600 font-medium text-base">Written Off</Text>
+              <Text className="text-ink font-bold text-base">
+                {invoiceData.currency}
+                {writeOff.writtenOff.toFixed(2)}
+              </Text>
+            </View>
+          )}
           <View className="flex-row justify-between pt-3 border-t border-slate-100">
             <Text className="text-ink font-bold text-xl">Total</Text>
             <Text className="text-ink font-bold text-xl">
@@ -267,12 +280,37 @@ const InvoiceDetail: React.FC = () => {
 
             <View className="h-[1px] bg-slate-100 my-1" />
 
+            {writeOff.canWriteOff && (
+              <Pressable
+                onPress={() => {
+                  handleCloseMenu();
+                  writeOff.openWriteOff();
+                }}
+                className="px-4 py-3.5"
+              >
+                <Text className="text-base text-ink">Write Off</Text>
+              </Pressable>
+            )}
+            {writeOff.writtenOff > 0 && (
+              <Pressable
+                onPress={() => {
+                  handleCloseMenu();
+                  writeOff.reverse();
+                }}
+                className="px-4 py-3.5"
+              >
+                <Text className="text-base text-ink">Reverse Write-off</Text>
+              </Pressable>
+            )}
+
             <Pressable onPress={handleDelete} className="px-4 py-3.5">
               <Text className="text-base text-danger-dark">Delete</Text>
             </Pressable>
           </View>
         </Pressable>
       </Modal>
+
+      <WriteOffModal writeOff={writeOff} currency={invoiceData.currency} />
 
       <DownloadPopIn
         visible={downloadSuccess}

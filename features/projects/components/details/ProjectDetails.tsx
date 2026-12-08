@@ -6,12 +6,16 @@ import RecordDetails from '@/components/records/RecordDetails';
 import ProjectForm from '@/features/projects/components/form/ProjectForm';
 import ProjectTasks from '@/features/projects/components/details/ProjectTasks';
 import TimeEntryForm from '@/features/time-tracking/components/form/TimeEntryForm';
+import ConvertInvoiceModal from '@/features/invoices/components/form/ConvertInvoiceModal';
+import useConvertToInvoice from '@/features/invoices/hooks/form/useConvertToInvoice';
 import useProjectDetails from '@/features/projects/hooks/details/useProjectDetails';
 
 const hours = (minutes?: number) => `${((minutes || 0) / 60).toFixed(1)} h`;
 
 const ProjectDetails = () => {
   const { setPayload, loading, reload, showEdit, setShowEdit, timePreset, setTimePreset, project, tasks, handleBack, handleDelete } = useProjectDetails();
+
+  const { conversion, startConversion, closeConversion } = useConvertToInvoice();
 
   if (!loading && !project) return null;
   const stats = project?.stats || {};
@@ -24,6 +28,8 @@ const ProjectDetails = () => {
       onBack={handleBack}
       onEdit={() => setShowEdit(true)}
       actions={[
+        // Opens the invoice form with the unbilled time, expenses and fixed fee
+        { label: 'Create Invoice', icon: 'receipt' as const, onPress: () => startConversion(`/api/projects/${project.id}/invoice`) },
         { label: 'Delete', icon: 'delete-outline' as const, danger: true, onPress: handleDelete },
       ]}
       stats={[
@@ -62,6 +68,7 @@ const ProjectDetails = () => {
       ]}
       modals={
         <>
+        <ConvertInvoiceModal conversion={conversion} onClose={closeConversion} onCreated={reload} />
         <StandardModal visible={!!timePreset} onClose={() => setTimePreset(null)}>
           <TimeEntryForm
             preset={timePreset ? { ...timePreset, projectId: project?.id } : null}

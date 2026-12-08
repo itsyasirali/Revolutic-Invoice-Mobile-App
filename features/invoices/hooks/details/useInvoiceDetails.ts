@@ -65,6 +65,22 @@ const useInvoiceDetails = () => {
         loadData();
     }, [id, invoice, invoiceDataParam]);
 
+    // The list copy has no write-offs, so the latest invoice is loaded when the screen opens.
+    const reload = async () => {
+        const invoiceId = Array.isArray(id) ? id[0] : id;
+        if (!invoiceId) return;
+        try {
+            const res = await axios.get(`/api/invoices/${invoiceId}`);
+            if (res.data?.invoice) setInvoiceData((prev: any) => ({ ...prev, ...res.data.invoice }));
+        } catch (err) {
+            console.error('Failed to refresh invoice:', err);
+        }
+    };
+
+    useEffect(() => {
+        reload();
+    }, [id]);
+
     const handleSaveSuccess = (updatedInvoice: any) => {
         setInvoiceData((prev: any) => ({ ...prev, ...updatedInvoice }));
         setShowEditForm(false);
@@ -208,6 +224,7 @@ const useInvoiceDetails = () => {
 
     return {
         invoiceData,
+        reload,
         loading,
         showEditForm,
         showMenu,
