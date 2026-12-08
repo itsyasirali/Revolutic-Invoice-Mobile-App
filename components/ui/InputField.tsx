@@ -12,7 +12,7 @@ const InputField: React.FC<InputFieldProps> = ({
     keyboardType = 'default',
     error,
     containerStyle = 'mb-4',
-    inputStyle = 'text-ink text-base flex-1', // Default inner input style
+    inputStyle = '',
     labelStyle = 'text-sm font-semibold mb-2 text-ink',
     leftIcon,
     rightIcon,
@@ -28,7 +28,7 @@ const InputField: React.FC<InputFieldProps> = ({
             <View className={`flex-row items-center px-4 ${props.multiline ? 'py-1.5' : 'h-14'} rounded-md border bg-slate-50 border-slate-200 ${error ? 'border-danger' : ''}`}>
                 {leftIcon && <View className="mr-3">{leftIcon}</View>}
                 <TextInput
-                    className={inputStyle}
+                    className={`flex-1 self-stretch ${inputStyle || 'text-ink text-base'}`}
                     value={value}
                     onChangeText={onChangeText}
                     placeholder={placeholder}

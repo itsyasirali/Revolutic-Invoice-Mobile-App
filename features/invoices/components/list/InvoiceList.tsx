@@ -45,7 +45,7 @@ const InvoiceList = () => {
                     value={searchQuery}
                     onChangeText={setSearchQuery}
                     containerStyle="mb-0"
-                    inputStyle="bg-slate-50"
+                    inputStyle="bg-slate-50 text-ink text-base"
                     leftIcon={<Ionicons name="search" size={20} color={palette.icon} />}
                 />
             </View>
