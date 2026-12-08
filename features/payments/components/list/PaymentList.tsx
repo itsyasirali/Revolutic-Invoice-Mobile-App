@@ -92,7 +92,7 @@ const PaymentList = () => {
               keyboardShouldPersistTaps="handled"
               data={payments}
               keyExtractor={(item) => item.id}
-              contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
+              contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
               refreshControl={
                 <RefreshControl
                   refreshing={refreshing}

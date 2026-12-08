@@ -93,7 +93,7 @@ const InvoiceDetail: React.FC = () => {
       <KeyboardLift>
         <KeyboardScrollView
           className="flex-1 bg-white"
-          contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
+          contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
         >
           {/* Customer Profile Card */}
           <View className="bg-white rounded-md mb-4 border border-primary/20 p-5">

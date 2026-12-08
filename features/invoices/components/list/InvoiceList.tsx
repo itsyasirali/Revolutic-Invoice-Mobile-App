@@ -90,7 +90,7 @@ const InvoiceList = () => {
                         keyboardShouldPersistTaps="handled"
                           data={invoices}
                           keyExtractor={(item, index) => item.id?.toString() || index.toString()}
-                          contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
+                          contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
                           refreshControl={
                               <RefreshControl
                                   refreshing={refreshing}

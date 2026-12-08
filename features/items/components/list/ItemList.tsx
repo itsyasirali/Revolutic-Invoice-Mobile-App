@@ -98,7 +98,7 @@ const ItemList: React.FC = () => {
               keyboardShouldPersistTaps="handled"
               data={displayItems}
               keyExtractor={(item, index) => item.id || index.toString()}
-              contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
+              contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
               refreshControl={
                 <RefreshControl
                   refreshing={refreshing}
