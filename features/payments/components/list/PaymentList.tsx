@@ -1,3 +1,4 @@
+import KeyboardLift from '@/components/ui/KeyboardLift';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePaymentList';
@@ -86,80 +87,83 @@ const PaymentList = () => {
             <ActivityIndicator size="large" color={palette.primary} />
           </View>
         ) : (
-          <FlatList
-            data={payments}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={refreshPayments}
-                tintColor={palette.primary}
-                colors={[palette.primary]}
-              />
-            }
-            ListEmptyComponent={
-              <View className="py-8 items-center">
-                <Ionicons name="cash-outline" size={48} color={palette.icon} />
-                <Text className="text-center text-lg mt-2 text-muted">
-                  No payments found
-                </Text>
-              </View>
-            }
-            renderItem={({ item }) => {
-              const statusStyle = getStatusStyle(item.paymentMode || item.status);
-              return (
-                <Pressable
-                  onPress={() => handlePaymentPress(item)}
-                  className="bg-white rounded-md mb-4 p-5 shadow-sm border border-slate-100"
-                >
-                  <View className="flex-row items-center justify-between mb-3">
-                    <View className="flex-row items-center flex-1">
-                      <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
-                        <Ionicons name="card-outline" size={24} color={palette.primary} />
+          <KeyboardLift>
+            <FlatList
+              keyboardShouldPersistTaps="handled"
+              data={payments}
+              keyExtractor={(item) => item.id}
+              contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={refreshPayments}
+                  tintColor={palette.primary}
+                  colors={[palette.primary]}
+            />
+              }
+              ListEmptyComponent={
+                <View className="py-8 items-center">
+                  <Ionicons name="cash-outline" size={48} color={palette.icon} />
+                  <Text className="text-center text-lg mt-2 text-muted">
+                    No payments found
+                  </Text>
+                </View>
+              }
+              renderItem={({ item }) => {
+                const statusStyle = getStatusStyle(item.paymentMode || item.status);
+                return (
+                  <Pressable
+                    onPress={() => handlePaymentPress(item)}
+                    className="bg-white rounded-md mb-4 p-5 shadow-sm border border-slate-100"
+                  >
+                    <View className="flex-row items-center justify-between mb-3">
+                      <View className="flex-row items-center flex-1">
+                        <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
+                          <Ionicons name="card-outline" size={24} color={palette.primary} />
+                        </View>
+                        <View className="flex-1">
+                          <Text className="text-lg font-bold text-ink">
+                            {getCustomerName(item)}
+                          </Text>
+                          <Text className="text-sm text-muted">
+                            {new Date(item.paymentDate).toLocaleDateString()}
+                          </Text>
+                        </View>
                       </View>
-                      <View className="flex-1">
-                        <Text className="text-lg font-bold text-ink">
-                          {getCustomerName(item)}
+
+                      {/* Status Badge */}
+                      <View className={`px-3 py-1 rounded-full flex-row items-center ${statusStyle.bg}`}>
+                        <Text className={`text-xs font-bold ${statusStyle.text}`}>
+                          {item.paymentMode || item.status}
                         </Text>
-                        <Text className="text-sm text-muted">
+                      </View>
+                    </View>
+
+                    {/* Divider */}
+                    <View className="mt-3 pt-3 flex-row justify-between border-t border-slate-100">
+                      <View>
+                        <Text className="text-xs font-bold text-icon uppercase">
+                          Payment Date
+                        </Text>
+                        <Text className="text-base font-bold text-ink">
                           {new Date(item.paymentDate).toLocaleDateString()}
                         </Text>
                       </View>
-                    </View>
 
-                    {/* Status Badge */}
-                    <View className={`px-3 py-1 rounded-full flex-row items-center ${statusStyle.bg}`}>
-                      <Text className={`text-xs font-bold ${statusStyle.text}`}>
-                        {item.paymentMode || item.status}
-                      </Text>
+                      <View className="items-end">
+                        <Text className="text-xs font-bold text-icon uppercase">
+                          Amount
+                        </Text>
+                        <Text className="text-xl font-bold text-primary">
+                          {item.currency} {Number(item.amountReceived ?? item.amount ?? 0).toFixed(2)}
+                        </Text>
+                      </View>
                     </View>
-                  </View>
-
-                  {/* Divider */}
-                  <View className="mt-3 pt-3 flex-row justify-between border-t border-slate-100">
-                    <View>
-                      <Text className="text-xs font-bold text-icon uppercase">
-                        Payment Date
-                      </Text>
-                      <Text className="text-base font-bold text-ink">
-                        {new Date(item.paymentDate).toLocaleDateString()}
-                      </Text>
-                    </View>
-
-                    <View className="items-end">
-                      <Text className="text-xs font-bold text-icon uppercase">
-                        Amount
-                      </Text>
-                      <Text className="text-xl font-bold text-primary">
-                        {item.currency} {Number(item.amountReceived ?? item.amount ?? 0).toFixed(2)}
-                      </Text>
-                    </View>
-                  </View>
-                </Pressable>
-              );
-            }}
-          />
+                  </Pressable>
+                );
+              }}
+            />
+          </KeyboardLift>
         )}
       </View>
 

@@ -1,21 +1,9 @@
 import React from 'react';
 import { Modal, View, Pressable, StyleSheet } from 'react-native';
-import { KeyboardProvider, useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { KeyboardLiftedContext } from '@/components/ui/KeyboardScrollView';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import KeyboardLift from '@/components/ui/KeyboardLift';
 import { colors } from '@/lib/colors';
 import type { StandardModalProps } from '@/types/components/ui';
-
-/**
- * Lifts the sheet with the keyboard frame by frame (native animation),
- * instead of waiting for keyboardDidShow / keyboardDidHide to fire.
- */
-const KeyboardLift: React.FC<{ style?: object | object[]; children: React.ReactNode }> = ({ style, children }) => {
-    const { height } = useReanimatedKeyboardAnimation();
-    // height is negative while the keyboard is open
-    const lift = useAnimatedStyle(() => ({ paddingBottom: -height.value }));
-    return <Animated.View style={[style, lift]}>{children}</Animated.View>;
-};
 
 const StandardModal: React.FC<StandardModalProps> = ({
     visible,
@@ -49,7 +37,7 @@ const StandardModal: React.FC<StandardModalProps> = ({
                     {/* Modal Sheet Container */}
                     <KeyboardLift style={[styles.sheet, height !== 'auto' ? { height: height as any } : {}]}>
                         <View style={styles.content}>
-                            <KeyboardLiftedContext.Provider value>{children}</KeyboardLiftedContext.Provider>
+                            {children}
                         </View>
                     </KeyboardLift>
                 </View>

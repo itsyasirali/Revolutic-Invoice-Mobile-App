@@ -1,3 +1,4 @@
+import KeyboardLift from '@/components/ui/KeyboardLift';
 import React from "react";
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import {
@@ -92,77 +93,80 @@ const ItemList: React.FC = () => {
             <ActivityIndicator size="large" color={palette.primary} />
           </View>
         ) : (
-          <FlatList
-            data={displayItems}
-            keyExtractor={(item, index) => item.id || index.toString()}
-            contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={refetch}
-                tintColor={palette.primary}
-                colors={[palette.primary]}
-              />
-            }
-            ListEmptyComponent={
-              <View className="py-8 items-center">
-                <MaterialIcons name="inventory-2" size={48} color={palette.icon} />
-                <Text className="text-center text-lg mt-2 text-muted">
-                  No {filter === "all" ? "" : filter} items found
-                </Text>
-              </View>
-            }
-            renderItem={({ item }) => (
-              <Pressable
-                onPress={() => handleItemPress(item)}
-                className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2"
-              >
-                <View className="flex-row items-center justify-between mb-3">
-                  <View className="flex-row items-center flex-1">
-                    <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
-                      <Text className="text-2xl font-extrabold text-primary">
-                        {item.name?.[0]?.toUpperCase()}
+          <KeyboardLift>
+            <FlatList
+              keyboardShouldPersistTaps="handled"
+              data={displayItems}
+              keyExtractor={(item, index) => item.id || index.toString()}
+              contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={refetch}
+                  tintColor={palette.primary}
+                  colors={[palette.primary]}
+            />
+              }
+              ListEmptyComponent={
+                <View className="py-8 items-center">
+                  <MaterialIcons name="inventory-2" size={48} color={palette.icon} />
+                  <Text className="text-center text-lg mt-2 text-muted">
+                    No {filter === "all" ? "" : filter} items found
+                  </Text>
+                </View>
+              }
+              renderItem={({ item }) => (
+                <Pressable
+                  onPress={() => handleItemPress(item)}
+                  className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2"
+                >
+                  <View className="flex-row items-center justify-between mb-3">
+                    <View className="flex-row items-center flex-1">
+                      <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
+                        <Text className="text-2xl font-extrabold text-primary">
+                          {item.name?.[0]?.toUpperCase()}
+                        </Text>
+                      </View>
+
+                      <View className="flex-1">
+                        <Text className="text-xl font-bold mb-1 text-ink">
+                          {item.name}
+                        </Text>
+                      </View>
+                    </View>
+
+                    <View
+                      className={`px-3 py-1 rounded-full border ${getStatusStyle(item.status || "Active").bg} ${getStatusStyle(item.status || "Active").border}`}
+                    >
+                      <Text className={`text-xs font-bold ${getStatusStyle(item.status || "Active").text}`}>
+                        {item.status || "Active"}
+                      </Text>
+                    </View>
+                  </View>
+
+                  <View className="mt-4 pt-4 flex-row justify-between border-t border-slate-100">
+                    <View>
+                      <Text className="text-sm font-bold text-icon">
+                        Selling Price
+                      </Text>
+                      <Text className="text-lg font-bold text-ink">
+                        {item.sellingPrice || 0}
                       </Text>
                     </View>
 
-                    <View className="flex-1">
-                      <Text className="text-xl font-bold mb-1 text-ink">
-                        {item.name}
+                    <View>
+                      <Text className="text-sm font-bold text-icon">
+                        Unit
+                      </Text>
+                      <Text className="text-lg font-bold text-ink">
+                        {item.unit || "-"}
                       </Text>
                     </View>
                   </View>
-
-                  <View
-                    className={`px-3 py-1 rounded-full border ${getStatusStyle(item.status || "Active").bg} ${getStatusStyle(item.status || "Active").border}`}
-                  >
-                    <Text className={`text-xs font-bold ${getStatusStyle(item.status || "Active").text}`}>
-                      {item.status || "Active"}
-                    </Text>
-                  </View>
-                </View>
-
-                <View className="mt-4 pt-4 flex-row justify-between border-t border-slate-100">
-                  <View>
-                    <Text className="text-sm font-bold text-icon">
-                      Selling Price
-                    </Text>
-                    <Text className="text-lg font-bold text-ink">
-                      {item.sellingPrice || 0}
-                    </Text>
-                  </View>
-
-                  <View>
-                    <Text className="text-sm font-bold text-icon">
-                      Unit
-                    </Text>
-                    <Text className="text-lg font-bold text-ink">
-                      {item.unit || "-"}
-                    </Text>
-                  </View>
-                </View>
-              </Pressable>
-            )}
-          />
+                </Pressable>
+              )}
+            />
+          </KeyboardLift>
         )}
       </View>
 

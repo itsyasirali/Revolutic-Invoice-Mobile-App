@@ -1,8 +1,9 @@
+import KeyboardLift from '@/components/ui/KeyboardLift';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import React, {
   useState,
   useMemo,
   useCallback,
-  useRef,
   useEffect,
 } from "react";
 import {
@@ -12,9 +13,7 @@ import {
   Pressable,
   Modal,
   FlatList,
-  Platform,
   Keyboard,
-  Animated,
   useWindowDimensions,
   StyleSheet,
 } from "react-native";
@@ -106,46 +105,21 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
 
-  // Keyboard offset animation and height tracking
+  // Keyboard height only limits the sheet size; KeyboardLift moves the sheet
   const [keyboardHeight, setKeyboardHeight] = useState(0);
-  const keyboardOffsetAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (!isOpen) {
       setKeyboardHeight(0);
-      keyboardOffsetAnim.setValue(0);
       return;
     }
-
-    const showEvent =
-      Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow";
-    const hideEvent =
-      Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
-
-    const showSub = Keyboard.addListener(showEvent, (e) => {
-      const height = e.endCoordinates?.height || 0;
-      setKeyboardHeight(height);
-      Animated.timing(keyboardOffsetAnim, {
-        toValue: height,
-        duration: Platform.OS === "ios" ? e.duration || 250 : 180,
-        useNativeDriver: false,
-      }).start();
-    });
-
-    const hideSub = Keyboard.addListener(hideEvent, (e) => {
-      setKeyboardHeight(0);
-      Animated.timing(keyboardOffsetAnim, {
-        toValue: 0,
-        duration: Platform.OS === "ios" ? e.duration || 250 : 180,
-        useNativeDriver: false,
-      }).start();
-    });
-
+    const showSub = Keyboard.addListener("keyboardDidShow", (e) => setKeyboardHeight(e.endCoordinates?.height || 0));
+    const hideSub = Keyboard.addListener("keyboardDidHide", () => setKeyboardHeight(0));
     return () => {
       showSub.remove();
       hideSub.remove();
     };
-  }, [isOpen, keyboardOffsetAnim]);
+  }, [isOpen]);
 
   // Calculate dynamic heights so the sheet and search bar never get pushed off-screen or overlapped
   const maxSheetHeight = useMemo(() => {
@@ -307,7 +281,9 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
         transparent={true}
         onRequestClose={handleClose}
         statusBarTranslucent
+        navigationBarTranslucent
       >
+        <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
         <View style={styles.modalRoot}>
           {/* Backdrop */}
           <Pressable
@@ -318,13 +294,7 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
             <View style={styles.backdrop} />
           </Pressable>
 
-          {/* Animated Container that lifts smoothly above the keyboard */}
-          <Animated.View
-            style={[
-              styles.sheetContainer,
-              { paddingBottom: keyboardOffsetAnim },
-            ]}
-          >
+          <KeyboardLift style={styles.sheetContainer}>
             {/* Bottom Sheet Modal */}
             <View
               style={[
@@ -439,8 +409,9 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
                 }
               />
             </View>
-          </Animated.View>
+          </KeyboardLift>
         </View>
+        </KeyboardProvider>
       </Modal>
     </View>
   );

@@ -1,3 +1,4 @@
+import KeyboardLift from '@/components/ui/KeyboardLift';
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React, { useState } from 'react';
 import { View, Text, Pressable, Modal, ActivityIndicator } from 'react-native';
@@ -42,45 +43,47 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
         ))}
       </View>
 
-      <KeyboardScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
-        <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
-          <View className="flex-row items-center mb-1">
-            <Ionicons name={p.icon} size={20} color={colors.muted} />
-            <Text className="ml-2 text-2xl font-normal text-ink flex-shrink" numberOfLines={1}>
-              {p.name}
-            </Text>
-            {p.badge && (
-              <View className={`ml-2 px-3 py-1 rounded-full border ${p.badge.bg} ${p.badge.border}`}>
-                <Text className={`text-xs font-bold ${p.badge.text}`}>{p.badge.label}</Text>
+      <KeyboardLift>
+        <KeyboardScrollView className="flex-1 bg-slate-100" contentContainerStyle={{ padding: 16 }}>
+          <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-100">
+            <View className="flex-row items-center mb-1">
+              <Ionicons name={p.icon} size={20} color={colors.muted} />
+              <Text className="ml-2 text-2xl font-normal text-ink flex-shrink" numberOfLines={1}>
+                {p.name}
+              </Text>
+              {p.badge && (
+                <View className={`ml-2 px-3 py-1 rounded-full border ${p.badge.bg} ${p.badge.border}`}>
+                  <Text className={`text-xs font-bold ${p.badge.text}`}>{p.badge.label}</Text>
+                </View>
+              )}
+            </View>
+            {!!p.description && <Text className="ml-7 mt-2 text-base text-muted">{p.description}</Text>}
+          </View>
+
+          {p.extra}
+
+          <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 overflow-hidden">
+            <Pressable onPress={() => setExpand((v) => !v)} className="flex-row justify-between items-center p-4 bg-white">
+              <View className="flex-row items-center">
+                <MaterialIcons name="grid-view" size={20} color={colors.slate[600]} />
+                <Text className="ml-3 text-lg font-semibold text-ink">More Information</Text>
+              </View>
+              <MaterialIcons name={expand ? 'keyboard-arrow-up' : 'keyboard-arrow-down'} size={24} color={colors.muted} />
+            </Pressable>
+            {expand && (
+              <View className="px-4 pb-4 bg-white">
+                {p.rows.map((r, i) => (
+                  <View key={r.label} className={`flex-row py-2 ${i < p.rows.length - 1 ? 'border-b border-slate-50' : ''}`}>
+                    <Text className="text-muted text-base flex-1">{r.label}</Text>
+                    <Text className="text-ink text-base flex-1 text-right">{r.value || '-'}</Text>
+                  </View>
+                ))}
               </View>
             )}
           </View>
-          {!!p.description && <Text className="ml-7 mt-2 text-base text-muted">{p.description}</Text>}
-        </View>
-
-        {p.extra}
-
-        <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-100 overflow-hidden">
-          <Pressable onPress={() => setExpand((v) => !v)} className="flex-row justify-between items-center p-4 bg-white">
-            <View className="flex-row items-center">
-              <MaterialIcons name="grid-view" size={20} color={colors.slate[600]} />
-              <Text className="ml-3 text-lg font-semibold text-ink">More Information</Text>
-            </View>
-            <MaterialIcons name={expand ? 'keyboard-arrow-up' : 'keyboard-arrow-down'} size={24} color={colors.muted} />
-          </Pressable>
-          {expand && (
-            <View className="px-4 pb-4 bg-white">
-              {p.rows.map((r, i) => (
-                <View key={r.label} className={`flex-row py-2 ${i < p.rows.length - 1 ? 'border-b border-slate-50' : ''}`}>
-                  <Text className="text-muted text-base flex-1">{r.label}</Text>
-                  <Text className="text-ink text-base flex-1 text-right">{r.value || '-'}</Text>
-                </View>
-              ))}
-            </View>
-          )}
-        </View>
-        {p.footer}
-      </KeyboardScrollView>
+          {p.footer}
+        </KeyboardScrollView>
+      </KeyboardLift>
 
       {p.modals}
 

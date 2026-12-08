@@ -1,3 +1,4 @@
+import KeyboardLift from '@/components/ui/KeyboardLift';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
@@ -54,21 +55,24 @@ function RecordList<T>(p: RecordListProps<T>) {
             <ActivityIndicator size="large" color={palette.primary} />
           </View>
         ) : (
-          <FlatList
-            data={p.data}
-            keyExtractor={p.keyOf}
-            contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
-            refreshControl={
-              <RefreshControl refreshing={p.refreshing} onRefresh={p.onRefresh} tintColor={palette.primary} colors={[palette.primary]} />
-            }
-            ListEmptyComponent={
-              <View className="py-8 items-center">
-                <MaterialIcons name={p.emptyIcon} size={48} color={palette.icon} />
-                <Text className="text-center text-lg mt-2 text-muted">{p.emptyText}</Text>
-              </View>
-            }
-            renderItem={({ item }) => p.renderItem(item)}
-          />
+          <KeyboardLift>
+            <FlatList
+              keyboardShouldPersistTaps="handled"
+              data={p.data}
+              keyExtractor={p.keyOf}
+              contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+              refreshControl={
+                <RefreshControl refreshing={p.refreshing} onRefresh={p.onRefresh} tintColor={palette.primary} colors={[palette.primary]} />
+              }
+              ListEmptyComponent={
+                <View className="py-8 items-center">
+                  <MaterialIcons name={p.emptyIcon} size={48} color={palette.icon} />
+                  <Text className="text-center text-lg mt-2 text-muted">{p.emptyText}</Text>
+                </View>
+              }
+              renderItem={({ item }) => p.renderItem(item)}
+            />
+          </KeyboardLift>
         )}
       </View>
       {p.children}
