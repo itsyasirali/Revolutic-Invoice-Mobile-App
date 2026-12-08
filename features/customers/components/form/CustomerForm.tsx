@@ -231,7 +231,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ customer, onCancel, onSaveS
                 value={contactEmail}
                 onChangeText={setContactEmail}
                 placeholder="Email"
-                keyboardType="email-address"
+                keyboardType="email-address" autoCapitalize="none"
                 containerStyle="mb-0"
               />
             </View>

@@ -87,7 +87,7 @@ const CustomerList = () => {
         ) : (
           <KeyboardLift>
             <FlatList
-              keyboardShouldPersistTaps="handled"
+              keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
               data={displayCustomers}
               keyExtractor={(item, index) => item.id || index.toString()}
               contentContainerStyle={{ padding: 16, paddingBottom: 24 }}

@@ -34,7 +34,7 @@ const InputField: React.FC<InputFieldProps> = ({
                     placeholder={placeholder}
                     placeholderTextColor={colors.icon}
                     keyboardType={keyboardType}
-                    blurOnSubmit={false}
+                    blurOnSubmit={!props.multiline}
                     {...props}
                 />
                 {rightIcon && <View className="ml-2">{rightIcon}</View>}

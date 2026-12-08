@@ -52,10 +52,10 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
           />
           <View className="flex-row gap-2">
             <View className="flex-1">
-              <InputField label="Qty" labelStyle="text-xs font-semibold text-muted mb-1" value={l.quantity} onChangeText={(v) => setLine(i, { quantity: sanitizeAmount(v) })} keyboardType="numeric" containerStyle="mb-0" />
+              <InputField label="Qty" labelStyle="text-xs font-semibold text-muted mb-1" value={l.quantity} onChangeText={(v) => setLine(i, { quantity: sanitizeAmount(v) })} keyboardType="decimal-pad" containerStyle="mb-0" />
             </View>
             <View className="flex-1">
-              <InputField label="Rate" labelStyle="text-xs font-semibold text-muted mb-1" value={l.rate} onChangeText={(v) => setLine(i, { rate: sanitizeAmount(v) })} keyboardType="numeric" placeholder="0.00" containerStyle="mb-0" />
+              <InputField label="Rate" labelStyle="text-xs font-semibold text-muted mb-1" value={l.rate} onChangeText={(v) => setLine(i, { rate: sanitizeAmount(v) })} keyboardType="decimal-pad" placeholder="0.00" containerStyle="mb-0" />
             </View>
           </View>
           {lines.length > 1 && (
@@ -73,13 +73,13 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ quote, onCancel, onSuccess }) => 
 
       <View className="flex-row gap-3">
         <View className="flex-1">
-          <InputField label="Discount %" value={discountPercent} onChangeText={(v) => setDiscountPercent(sanitizeAmount(v))} keyboardType="numeric" placeholder="0" />
+          <InputField label="Discount %" value={discountPercent} onChangeText={(v) => setDiscountPercent(sanitizeAmount(v))} keyboardType="decimal-pad" placeholder="0" />
         </View>
         <View className="flex-1">
-          <InputField label="Tax %" value={taxPercent} onChangeText={(v) => setTaxPercent(sanitizeAmount(v))} keyboardType="numeric" placeholder="0" />
+          <InputField label="Tax %" value={taxPercent} onChangeText={(v) => setTaxPercent(sanitizeAmount(v))} keyboardType="decimal-pad" placeholder="0" />
         </View>
         <View className="flex-1">
-          {showShipping && <InputField label="Shipping" value={shipping} onChangeText={(v) => setShipping(sanitizeAmount(v))} keyboardType="numeric" placeholder="0.00" />}
+          {showShipping && <InputField label="Shipping" value={shipping} onChangeText={(v) => setShipping(sanitizeAmount(v))} keyboardType="decimal-pad" placeholder="0.00" />}
         </View>
       </View>
 

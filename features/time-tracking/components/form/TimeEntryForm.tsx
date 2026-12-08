@@ -50,7 +50,7 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ entry, preset, onCancel, 
       </View>
       {!!timeError && <Text className="text-xs text-danger-dark -mt-3 mb-4">{timeError}</Text>}
       {!fixedPrice && (
-        <InputField label="Hourly Rate" value={hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="Defaults to the project rate" keyboardType="numeric" />
+        <InputField label="Hourly Rate" value={hourlyRate} onChangeText={(v) => setHourlyRate(sanitizeAmount(v))} placeholder="Defaults to the project rate" keyboardType="decimal-pad" />
       )}
       <ToggleRow label="Billable" value={billable} onChange={setBillable} />
       <InputField

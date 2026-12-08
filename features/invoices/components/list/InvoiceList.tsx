@@ -87,7 +87,7 @@ const InvoiceList = () => {
                 ) : (
                     <KeyboardLift>
                       <FlatList
-                        keyboardShouldPersistTaps="handled"
+                        keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
                           data={invoices}
                           keyExtractor={(item, index) => item.id?.toString() || index.toString()}
                           contentContainerStyle={{ padding: 16, paddingBottom: 24 }}

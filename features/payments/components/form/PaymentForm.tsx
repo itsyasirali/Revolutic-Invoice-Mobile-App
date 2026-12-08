@@ -88,7 +88,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
               value={paymentData.amount?.toString() || ''}
               onChangeText={(t) => handleInputChange('amount', sanitizeAmount(t))}
               placeholder="0.00"
-              keyboardType="numeric"
+              keyboardType="decimal-pad"
               containerStyle="mb-3"
               inputStyle="text-lg font-semibold flex-1 text-ink"
               error={!paymentData.amount ? "Required" : undefined}
@@ -115,7 +115,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
                   value={paymentData.bankCharges?.toString() || ''}
                   onChangeText={(t) => handleInputChange('bankCharges', sanitizeAmount(t))}
                   placeholder="0.00"
-                  keyboardType="numeric"
+                  keyboardType="decimal-pad"
                 />
               </View>
             </View>
@@ -180,7 +180,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ payment, onSave, onCancel, lo
                       value={appliedAmounts[invoice.id]?.toString() || ''}
                       onChangeText={(t) => handleAppliedAmountChange(invoice.id, sanitizeAmount(t))}
                       placeholder="0.00"
-                      keyboardType="numeric"
+                      keyboardType="decimal-pad"
                       containerStyle="flex-1 mb-0"
                       inputStyle="text-right text-sm py-1"
                     />

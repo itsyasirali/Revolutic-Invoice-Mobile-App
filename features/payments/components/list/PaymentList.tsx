@@ -89,7 +89,7 @@ const PaymentList = () => {
         ) : (
           <KeyboardLift>
             <FlatList
-              keyboardShouldPersistTaps="handled"
+              keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
               data={payments}
               keyExtractor={(item) => item.id}
               contentContainerStyle={{ padding: 16, paddingBottom: 24 }}

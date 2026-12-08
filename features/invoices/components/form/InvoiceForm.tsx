@@ -172,7 +172,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
                     value={String(item.quantity)}
                     onChangeText={(val) => handleItemChange(item.id, 'quantity', sanitizeAmount(val))}
                     placeholder="0"
-                    keyboardType="numeric"
+                    keyboardType="decimal-pad"
                     containerStyle="mb-0"
                   />
                 </View>
@@ -231,7 +231,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
                 label=""
                 value={discountPercent}
                 onChangeText={(v) => setDiscountPercent(sanitizeAmount(v))}
-                keyboardType="numeric"
+                keyboardType="decimal-pad"
                 placeholder="0"
                 containerStyle="mb-0"
                 inputStyle="text-right py-1 px-2 h-10"
@@ -245,7 +245,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
                 label=""
                 value={taxPercent}
                 onChangeText={(v) => setTaxPercent(sanitizeAmount(v))}
-                keyboardType="numeric"
+                keyboardType="decimal-pad"
                 placeholder="0"
                 containerStyle="mb-0"
                 inputStyle="text-right py-1 px-2 h-10"
@@ -260,7 +260,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
                   label=""
                   value={shipping}
                   onChangeText={(v) => setShipping(sanitizeAmount(v))}
-                  keyboardType="numeric"
+                  keyboardType="decimal-pad"
                   placeholder="0.00"
                   containerStyle="mb-0"
                   inputStyle="text-right py-1 px-2 h-10"
