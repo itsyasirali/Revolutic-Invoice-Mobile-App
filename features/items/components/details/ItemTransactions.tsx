@@ -1,18 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
+import FilterChips from '@/components/ui/FilterChips';
 import useItemTransactions from '@/features/items/hooks/details/useItemTransactions';
 import formatMoney from '@/lib/utils/money/formatMoney';
 import formatDate from '@/lib/utils/money/formatDate';
 import { colors } from '@/lib/colors';
 import type { ItemTransactionsProps } from '@/features/items/types/props';
 
+const TYPES = ['All', 'Invoices', 'Quotes'] as const;
+
 const ItemTransactions: React.FC<ItemTransactionsProps> = ({ itemId }) => {
   const router = useRouter();
-  const { rows, loading } = useItemTransactions(itemId);
+  const { rows: all, loading } = useItemTransactions(itemId);
+  const [type, setType] = useState<(typeof TYPES)[number]>('All');
+  const rows = type === 'All' ? all : all.filter((t) => `${t.type}s` === type);
 
   return (
     <View>
+      {/* The surrounding scroll view already pads the sides */}
+      <View className="-mx-4 -mt-2">
+        <FilterChips options={TYPES} value={type} onChange={setType} />
+      </View>
       {loading && (
         <View className="py-16 items-center">
           <ActivityIndicator size="large" color={colors.primary} />
@@ -20,7 +29,7 @@ const ItemTransactions: React.FC<ItemTransactionsProps> = ({ itemId }) => {
       )}
       {!loading && rows.length === 0 && (
         <Text className="py-16 text-center text-sm text-muted">
-          This item is not used in any invoice or quote yet.
+          {type === 'All' ? 'This item is not used in any invoice or quote yet.' : `This item is not used in any ${type.slice(0, -1).toLowerCase()} yet.`}
         </Text>
       )}
       {!loading && rows.length > 0 && (

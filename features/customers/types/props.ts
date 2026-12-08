@@ -35,3 +35,14 @@ export interface CustomerPaymentsTabProps {
     customerData: Customer;
     router: ReturnType<typeof useRouter>;
 }
+
+export type CustomerRecordType = 'Quotes' | 'Expenses' | 'Time';
+
+export interface CustomerRecordRow {
+    id: number;
+    path: string;
+    title: string;
+    subtitle: string;
+    amount: string;
+    status: string;
+}

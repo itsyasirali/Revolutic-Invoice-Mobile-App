@@ -12,8 +12,7 @@ import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useCustomerDetails from "@/features/customers/hooks/details/useCustomerDetails";
 import DetailTabs from "@/components/ui/DetailTabs";
 import CustomerInfoTab from "@/features/customers/components/details/CustomerInfoTab";
-import CustomerInvoicesTab from "@/features/customers/components/details/CustomerInvoicesTab";
-import CustomerPaymentsTab from "@/features/customers/components/details/CustomerPaymentsTab";
+import CustomerTransactionsTab from "@/features/customers/components/details/CustomerTransactionsTab";
 import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -83,8 +82,7 @@ const CustomerDetails: React.FC = () => {
     <DetailTabs
       tabs={[
         { key: "details", label: "Details" },
-        { key: "invoices", label: "Invoices" },
-        { key: "payments", label: "Payments" },
+        { key: "transactions", label: "Transactions" },
       ]}
       active={activeTab}
       onChange={(k) => setActiveTab(k as any)}
@@ -120,16 +118,9 @@ const CustomerDetails: React.FC = () => {
         />
       )}
 
-      {activeTab === "invoices" && (
-        <CustomerInvoicesTab
+      {activeTab === "transactions" && (
+        <CustomerTransactionsTab
           invoices={invoices}
-          currency={currency}
-          router={router}
-        />
-      )}
-
-      {activeTab === "payments" && (
-        <CustomerPaymentsTab
           payments={payments}
           currency={currency}
           customerData={customerData}
