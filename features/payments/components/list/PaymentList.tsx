@@ -1,7 +1,3 @@
-import useSelection from '@/hooks/common/ui/useSelection';
-import SelectionBar from '@/components/records/SelectionBar';
-import { selectable } from '@/components/records/Selectable';
-import deleteEach from '@/lib/utils/deleteEach';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePaymentList';
@@ -37,13 +33,11 @@ const PaymentList = () => {
     handlePaymentPress,
   } = usePaymentList();
   const { rows: payments, menu } = usePaymentListMenu(unsorted, refreshPayments);
-  const selection = useSelection();
 
 
   return (
     <View className="flex-1 bg-slate-100">
       <ListPageHeader title="Payments" onAddPress={handleOpenAdd} menu={menu} />
-      <SelectionBar selection={selection} onDone={refreshPayments} actions={[{ label: 'Delete', danger: true, run: (ids) => deleteEach('/api/payments', ids) }]} />
 
       {/* Search Bar */}
       <View className="px-4 py-3 bg-slate-100">
@@ -112,7 +106,7 @@ const PaymentList = () => {
                 </Text>
               </View>
             }
-            renderItem={selectable(selection, ({ item }) => {
+            renderItem={({ item }) => {
               const statusStyle = getStatusStyle(item.paymentMode || item.status);
               return (
                 <Pressable
@@ -164,7 +158,7 @@ const PaymentList = () => {
                   </View>
                 </Pressable>
               );
-            })}
+            }}
           />
         )}
       </View>

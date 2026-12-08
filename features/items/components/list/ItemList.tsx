@@ -1,7 +1,3 @@
-import useSelection from '@/hooks/common/ui/useSelection';
-import SelectionBar from '@/components/records/SelectionBar';
-import { selectable } from '@/components/records/Selectable';
-import axios from '@/lib/api';
 import React from "react";
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import {
@@ -40,13 +36,11 @@ const ItemList: React.FC = () => {
     handleSaveSuccess,
   } = useItemList();
   const { rows: displayItems, menu } = useItemListMenu(unsorted, refetch);
-  const selection = useSelection();
 
 
   return (
     <View className="flex-1 bg-slate-100">
       <ListPageHeader title="Items" onAddPress={handleOpenAdd} menu={menu} />
-      <SelectionBar selection={selection} onDone={refetch} actions={[{ label: 'Mark Active', run: (ids) => axios.put('/api/items/batch-update', { items: ids, status: 'Active' }) }, { label: 'Mark Inactive', run: (ids) => axios.put('/api/items/batch-update', { items: ids, status: 'inActive' }) }, { label: 'Delete', danger: true, run: (ids) => axios.delete('/api/items/batch-delete', { data: { items: ids } }) }]} />
 
 
       {/* Search Bar */}
@@ -118,7 +112,7 @@ const ItemList: React.FC = () => {
                 </Text>
               </View>
             }
-            renderItem={selectable(selection, ({ item }) => (
+            renderItem={({ item }) => (
               <Pressable
                 onPress={() => handleItemPress(item)}
                 className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2"
@@ -167,7 +161,7 @@ const ItemList: React.FC = () => {
                   </View>
                 </View>
               </Pressable>
-            ))}
+            )}
           />
         )}
       </View>

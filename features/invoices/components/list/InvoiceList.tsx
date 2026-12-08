@@ -1,7 +1,3 @@
-import useSelection from '@/hooks/common/ui/useSelection';
-import SelectionBar from '@/components/records/SelectionBar';
-import { selectable } from '@/components/records/Selectable';
-import deleteEach from '@/lib/utils/deleteEach';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
@@ -34,13 +30,11 @@ const InvoiceList = () => {
         getStatusStyle,
     } = useInvoiceList();
   const { rows: invoices, menu } = useInvoiceListMenu(unsorted, refreshInvoices);
-  const selection = useSelection();
 
 
     return (
         <View className="flex-1 bg-slate-100">
             <ListPageHeader title="Invoices" onAddPress={handleOpenAdd} menu={menu} />
-            <SelectionBar selection={selection} onDone={refreshInvoices} actions={[{ label: 'Delete', danger: true, run: (ids) => deleteEach('/api/invoices', ids) }]} />
 
             {/* Search Bar */}
             <View className="px-4 py-3 bg-slate-100">
@@ -110,7 +104,7 @@ const InvoiceList = () => {
                                 </Text>
                             </View>
                         }
-                        renderItem={selectable(selection, ({ item }) => {
+                        renderItem={({ item }) => {
                             const statusStyle = getStatusStyle(item.status);
                             return (
                                 <Pressable
@@ -162,7 +156,7 @@ const InvoiceList = () => {
                                     </View>
                                 </Pressable>
                             );
-                        })}
+                        }}
                     />
                 )}
             </View>
