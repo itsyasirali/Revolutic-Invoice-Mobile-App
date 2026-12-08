@@ -10,12 +10,6 @@ const InvoiceFiles: {
 // Folder created inside the phone's Download folder.
 const FOLDER_NAME = 'InvoiceSmarty';
 
-/**
- * Saves a file (PDF or CSV) automatically, with no prompt.
- * - Android: Download/InvoiceSmarty through MediaStore (no permission needed on
- *   Android 10+, a one-time storage permission on Android 9 and older).
- * - iOS: the app's documents folder.
- */
 const saveFileToDevice = async (uri: string, fileName: string, mimeType: string): Promise<boolean> => {
     try {
         if (Platform.OS === 'android') {
