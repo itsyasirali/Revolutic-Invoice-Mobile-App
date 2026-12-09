@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { MaterialIcons, Ionicons } from "@expo/vector-icons";
 import useItemDetails from "@/features/items/hooks/details/useItemDetails";
-import ItemForm from "@/features/items/components/form/ItemForm";
+import ItemForm from "@/components/ui/ItemForm";
 import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

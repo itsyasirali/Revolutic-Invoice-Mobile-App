@@ -4,7 +4,7 @@ import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useReports from '@/features/reports/hooks/useReports';
 import useSidebar from '@/components/providers/SidebarContext/useSidebar';
-import MonthChart from '@/features/reports/components/MonthChart';
+import MonthChart from '@/components/ui/MonthChart';
 import { colors as palette } from '@/lib/colors';
 
 const TABS = [

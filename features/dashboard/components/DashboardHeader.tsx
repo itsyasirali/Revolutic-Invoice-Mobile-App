@@ -3,9 +3,9 @@ import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import useSidebar from "@/components/providers/SidebarContext/useSidebar";
-import useNotifications from "@/features/notifications/hooks/useNotifications/useNotifications";
+import useNotifications from "@/hooks/common/data/useNotifications/useNotifications";
 import useDashboardHeader from "@/features/dashboard/hooks/useDashboardHeader";
-import OrganizationSwitcher from "@/features/organization/components/list/OrganizationSwitcher";
+import OrganizationSwitcher from "@/components/ui/OrganizationSwitcher";
 import { colors } from '@/lib/colors';
 import type { DashboardHeaderProps } from '@/features/dashboard/types/props';
 
