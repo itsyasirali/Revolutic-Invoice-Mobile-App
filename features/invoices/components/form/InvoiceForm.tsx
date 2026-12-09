@@ -225,15 +225,15 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
         </View>
 
         <View className="mb-20 px-2">
+          <View className="flex-row justify-between items-center mb-2">
+            <Text className="text-gray-500 text-sm font-semibold">Subtotal</Text>
+            <Text className="text-ink text-sm font-bold">{subTotalFormatted}</Text>
+          </View>
           <AmountInputRow label="Discount (%)" value={discountPercent} onChange={setDiscountPercent} placeholder="0" />
           <AmountInputRow label="Tax (%)" value={taxPercent} onChange={setTaxPercent} placeholder="0" />
           {showShipping && (
             <AmountInputRow label="Shipping" value={shipping} onChange={setShipping} placeholder="0.00" widthClass="w-24" />
           )}
-          <View className="flex-row justify-between items-center mb-2">
-            <Text className="text-gray-500 text-sm font-semibold">Subtotal</Text>
-            <Text className="text-ink text-sm font-bold">{subTotalFormatted}</Text>
-          </View>
           {customer && (
             <>
               <View className="flex-row justify-between items-center mb-1">
