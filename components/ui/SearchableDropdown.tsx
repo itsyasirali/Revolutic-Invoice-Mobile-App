@@ -21,6 +21,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
 import type { DropdownOption, SearchableDropdownProps } from '@/types/components/ui';
+import type { GestureResponderEvent } from 'react-native';
 
 
 const DropdownItemRow = React.memo(
@@ -184,7 +185,7 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
     Boolean(newTerm) && !options.some((o) => o.label.toLowerCase() === newTerm.toLowerCase());
 
   const handleClear = useCallback(
-    (e: any) => {
+    (e?: GestureResponderEvent) => {
       e?.stopPropagation?.();
       if (onClear) {
         onClear();

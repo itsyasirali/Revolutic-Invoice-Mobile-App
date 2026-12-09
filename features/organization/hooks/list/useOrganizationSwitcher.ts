@@ -19,7 +19,7 @@ const useOrganizationSwitcher = (): UseOrganizationSwitcherReturn => {
   const activeOrg: OrganizationData | null =
     organization ||
     getCachedOrganization() ||
-    ((user as any)?.organization as OrganizationData | undefined) ||
+    user?.organization ||
     null;
 
   const activeOrgs: OrganizationData[] =

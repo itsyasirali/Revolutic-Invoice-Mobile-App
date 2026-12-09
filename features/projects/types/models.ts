@@ -23,6 +23,7 @@ export interface Project {
   startDate?: string | null;
   endDate?: string | null;
   customerId?: number | string;
+  createdAt?: string;
   customer?: { id?: number; customerName?: string; companyName?: string; currency?: string } | null;
   tasks?: Task[];
   stats?: ProjectStats;

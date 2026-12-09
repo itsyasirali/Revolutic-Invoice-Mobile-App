@@ -42,9 +42,9 @@ const ExpenseList = () => {
         <RecordCard
           onPress={() => router.push({ pathname: '/expenses/[id]', params: { id: String(e.id), record: JSON.stringify(e) } })}
           initial={(e.category?.name?.[0] || 'E').toUpperCase()}
-          title={e.category?.name || e.expenseNumber}
+          title={e.category?.name || e.expenseNumber || ''}
           subtitle={[e.expenseNumber, e.description].filter(Boolean).join(' • ')}
-          badge={{ label: e.status, ...getStatusStyle(e.status) }}
+          badge={{ label: e.status ?? '', ...getStatusStyle(e.status) }}
           stats={[
             { label: 'Date', value: formatDate(e.expenseDate) },
             { label: 'Total', value: formatMoney(e.total, e.currency) },

@@ -6,7 +6,7 @@ import updateItemInCache from '@/features/items/hooks/list/useItemList/updateIte
 import unitOptions from '@/features/items/helpers/units/unitOptions';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
-const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: any) => void) => {
+const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: Item) => void) => {
     const isEditing = !!(item && item.id);
 
     const [type, setTypeState] = useState<ItemType>('Goods');

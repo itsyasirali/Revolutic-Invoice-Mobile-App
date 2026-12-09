@@ -134,6 +134,7 @@ export interface RawInvoiceDoc {
   currency?: string;
   total?: number | string;
   received?: number | string;
+  paidAmount?: number | string;
   remaining?: number | string;
   previousRemaining?: number | string;
   subTotal?: number | string;

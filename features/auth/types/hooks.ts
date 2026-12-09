@@ -1,3 +1,4 @@
+import type { OrganizationData } from '@/features/organization/types/organization';
 export interface User {
     id: string | number;
     name?: string;
@@ -6,7 +7,7 @@ export interface User {
     email: string;
     companyName?: string;
     organizationId?: number | null;
-    organization?: any;
+    organization?: OrganizationData | null;
     /** Profile picture: an https URL or a path on the server. */
     image?: string | null;
 }

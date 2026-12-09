@@ -14,6 +14,7 @@ import { RESEND_SECONDS } from '@/features/auth/helpers/constants';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 import getErrorStatus from '@/lib/utils/errors/getErrorStatus';
 import getErrorText from '@/lib/utils/errors/getErrorText';
+import type { User } from '@/features/auth/types/hooks';
 
 const useAuthForm = () => {
   const [isSignup, setIsSignup] = useState(false);
@@ -80,7 +81,7 @@ const useAuthForm = () => {
   };
 
   // Stores the session and moves the app to the signed-in state.
-  const completeLogin = async (data: any) => {
+  const completeLogin = async (data: { user: User; token?: string }) => {
     const userData = data.user;
     const orgData = userData.organization || null;
 

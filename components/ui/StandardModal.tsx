@@ -35,7 +35,7 @@ const StandardModal: React.FC<StandardModalProps> = ({
                     </Pressable>
 
                     {/* Modal Sheet Container */}
-                    <KeyboardLift style={[styles.sheet, height !== 'auto' ? { height: height as any } : {}]}>
+                    <KeyboardLift style={[styles.sheet, height !== 'auto' ? { height } : {}]}>
                         <View style={styles.content}>
                             {children}
                         </View>

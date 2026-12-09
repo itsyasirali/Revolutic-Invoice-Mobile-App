@@ -131,15 +131,15 @@ const ReportsScreen: React.FC = () => {
   const { data, loading, refreshing, load } = useReports(range);
 
   const cur: string = data?.currency || '';
-  const money = (n: number) => `${cur} ${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`.trim();
+  const money = (n?: number) => `${cur} ${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`.trim();
   const s = data?.summary;
   const rangeLabel = RANGES.find((r) => r.value === range)?.label ?? '';
   const collectionRate = s && s.invoiced > 0 ? Math.round((s.received / s.invoiced) * 100) : 0;
-  const maxAging = Math.max(1, ...(data?.aging ?? []).map((b: any) => b.amount));
-  const totalExpenses = Math.max(1, ...[data?.expenseCategories?.reduce((a: number, c: any) => a + c.amount, 0) ?? 0]);
-  const maxCustomer = Math.max(1, ...(data?.customers ?? []).map((c: any) => c.invoiced));
+  const maxAging = Math.max(1, ...(data?.aging ?? []).map((b) => b.amount));
+  const totalExpenses = Math.max(1, ...[data?.expenseCategories?.reduce((a: number, c) => a + c.amount, 0) ?? 0]);
+  const maxCustomer = Math.max(1, ...(data?.customers ?? []).map((c) => c.invoiced));
   const billablePct =
-    data?.time?.totalHours > 0 ? Math.round((data.time.billableHours / data.time.totalHours) * 100) : 0;
+    data && data.time.totalHours > 0 ? Math.round((data.time.billableHours / data.time.totalHours) * 100) : 0;
   const profitPositive = (s?.netProfit ?? 0) >= 0;
 
   return (
@@ -205,17 +205,17 @@ const ReportsScreen: React.FC = () => {
               <View className="rounded-md p-5 mb-4" style={{ backgroundColor: profitPositive ? palette.teal[700] : palette.red[700] }}>
                 <Text className="text-white/80 text-xs font-semibold uppercase tracking-wide">Net Profit</Text>
                 <Text className="text-white text-3xl font-extrabold mt-1" numberOfLines={1} adjustsFontSizeToFit>
-                  {money(s.netProfit)}
+                  {money(s?.netProfit)}
                 </Text>
                 <Text className="text-white/70 text-xs mt-1">Received minus expenses • {data.rangeLabel}</Text>
               </View>
               <View className="flex-row gap-3 mb-3">
-                <Kpi label="Invoiced" value={money(s.invoiced)} icon="receipt-outline" color={BLUE} />
-                <Kpi label="Received" value={money(s.received)} icon="arrow-down-circle-outline" color={GREEN} />
+                <Kpi label="Invoiced" value={money(s?.invoiced)} icon="receipt-outline" color={BLUE} />
+                <Kpi label="Received" value={money(s?.received)} icon="arrow-down-circle-outline" color={GREEN} />
               </View>
               <View className="flex-row gap-3 mb-4">
-                <Kpi label="Expenses" value={money(s.expenses)} icon="wallet-outline" color={RED} />
-                <Kpi label="Outstanding" value={money(s.outstanding)} icon="time-outline" color={AMBER} />
+                <Kpi label="Expenses" value={money(s?.expenses)} icon="wallet-outline" color={RED} />
+                <Kpi label="Outstanding" value={money(s?.outstanding)} icon="time-outline" color={AMBER} />
               </View>
               <Section title="Income vs Expenses" hint="Payments received against expenses, by month">
                 <MonthChart
@@ -233,11 +233,11 @@ const ReportsScreen: React.FC = () => {
           {tab === 'sales' && (
             <>
               <View className="flex-row gap-3 mb-3">
-                <Kpi label="Invoiced" value={money(s.invoiced)} icon="receipt-outline" color={BLUE} />
-                <Kpi label="Invoices" value={String(s.invoiceCount)} icon="documents-outline" color={palette.indigo[500]} />
+                <Kpi label="Invoiced" value={money(s?.invoiced)} icon="receipt-outline" color={BLUE} />
+                <Kpi label="Invoices" value={String(s?.invoiceCount)} icon="documents-outline" color={palette.indigo[500]} />
               </View>
               <View className="flex-row gap-3 mb-4">
-                <Kpi label="Fully Paid" value={String(s.paidCount)} icon="checkmark-circle-outline" color={GREEN} />
+                <Kpi label="Fully Paid" value={String(s?.paidCount)} icon="checkmark-circle-outline" color={GREEN} />
                 <Kpi label="Collection" value={`${collectionRate}%`} icon="trending-up-outline" color={AMBER} />
               </View>
               <Section title="Invoiced by Month" hint="Excludes draft and cancelled invoices">
@@ -247,7 +247,7 @@ const ReportsScreen: React.FC = () => {
                 {data.customers.length === 0 ? (
                   <Empty text="No invoices in this period." />
                 ) : (
-                  data.customers.map((c: any, i: number) => (
+                  data.customers.map((c, i) => (
                     <ListRow
                       key={c.name}
                       rank={i + 1}
@@ -267,11 +267,11 @@ const ReportsScreen: React.FC = () => {
           {tab === 'receivables' && (
             <>
               <View className="flex-row gap-3 mb-4">
-                <Kpi label="Outstanding" value={money(s.outstanding)} icon="time-outline" color={AMBER} />
-                <Kpi label="Overdue" value={money(s.overdue)} icon="alert-circle-outline" color={RED} />
+                <Kpi label="Outstanding" value={money(s?.outstanding)} icon="time-outline" color={AMBER} />
+                <Kpi label="Overdue" value={money(s?.overdue)} icon="alert-circle-outline" color={RED} />
               </View>
               <Section title="Receivables Aging" hint="Unpaid balances by how late they are">
-                {data.aging.map((b: any) => (
+                {data.aging.map((b) => (
                   <View key={b.label} className="mb-3">
                     <View className="flex-row justify-between mb-1.5">
                       <Text className="text-slate-600 text-sm">{b.label}</Text>
@@ -287,7 +287,7 @@ const ReportsScreen: React.FC = () => {
                 {data.overdueInvoices.length === 0 ? (
                   <Empty icon="checkmark-done-outline" text="Nothing is overdue." />
                 ) : (
-                  data.overdueInvoices.map((i: any, idx: number) => (
+                  data.overdueInvoices.map((i, idx) => (
                     <ListRow
                       key={i.id}
                       title={`${i.invoiceNumber} • ${i.customerName}`}
@@ -305,14 +305,14 @@ const ReportsScreen: React.FC = () => {
           {tab === 'expenses' && (
             <>
               <View className="flex-row gap-3 mb-4">
-                <Kpi label="Total Expenses" value={money(s.expenses)} icon="wallet-outline" color={RED} />
+                <Kpi label="Total Expenses" value={money(s?.expenses)} icon="wallet-outline" color={RED} />
                 <Kpi label="Categories" value={String(data.expenseCategories.length)} icon="pricetags-outline" color={palette.indigo[500]} />
               </View>
               <Section title="By Category" hint="Share of total expenses">
                 {data.expenseCategories.length === 0 ? (
                   <Empty text="No expenses in this period." />
                 ) : (
-                  data.expenseCategories.map((c: any, i: number) => (
+                  data.expenseCategories.map((c, i) => (
                     <ListRow
                       key={c.name}
                       title={c.name}
@@ -341,7 +341,7 @@ const ReportsScreen: React.FC = () => {
                 {data.time.byProject.length === 0 ? (
                   <Empty text="No time logged in this period." />
                 ) : (
-                  data.time.byProject.map((p: any, i: number) => (
+                  data.time.byProject.map((p, i) => (
                     <ListRow
                       key={p.name}
                       title={p.name}

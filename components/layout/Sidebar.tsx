@@ -9,6 +9,7 @@ import Avatar from '@/components/ui/Avatar/Avatar';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import { colors } from '@/lib/colors';
 import type { NavItem } from '@/types/components/layout';
+import type { Href } from 'expo-router';
 
 const WIDTH = Math.min(245, Dimensions.get('window').width * 0.66);
 
@@ -70,7 +71,7 @@ const Sidebar: React.FC = () => {
   const go = (path: string) => {
     closeSidebar();
     // Navigate once the close animation has finished so the two never compete.
-    if (pathname !== path) setTimeout(() => router.replace(path as any), 230);
+    if (pathname !== path) setTimeout(() => router.replace(path as Href), 230);
   };
 
   const renderItem = (item: NavItem) => {

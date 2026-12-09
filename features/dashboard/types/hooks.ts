@@ -1,8 +1,9 @@
-export interface RevenuePoint {
+import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
+export type RevenuePoint = {
   month: string;
   income: number;
   expenses: number;
-}
+};
 
 export interface SalesSegment {
   label: string;
@@ -40,7 +41,7 @@ export interface InvoiceDisplayItem {
   badgeBg: string;
   badgeText: string;
   badgeBorder?: string;
-  raw?: any;
+  raw?: RawInvoiceDoc;
 }
 
 export type PeriodType = 'week' | 'month' | 'year';

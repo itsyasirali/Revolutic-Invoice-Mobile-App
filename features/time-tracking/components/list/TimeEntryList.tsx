@@ -47,11 +47,11 @@ const TimeEntryList = () => {
         <RecordCard
           onPress={() => router.push({ pathname: '/time-tracking/[id]', params: { id: String(t.id), record: JSON.stringify(t) } })}
           initial={(t.project?.[0] || t.customer?.customerName?.[0] || 'T').toUpperCase()}
-          title={t.project || t.description || t.entryNumber}
+          title={t.project || t.description || t.entryNumber || ''}
           subtitle={[t.entryNumber, formatDate(t.date), t.customer?.customerName].filter(Boolean).join(' • ')}
-          badge={{ label: t.status, ...getStatusStyle(t.status) }}
+          badge={{ label: t.status ?? '', ...getStatusStyle(t.status) }}
           stats={[
-            { label: 'Duration', value: formatDuration(t.duration) },
+            { label: 'Duration', value: formatDuration(Number(t.duration)) },
             { label: 'Amount', value: formatMoney(t.amount, t.customer?.currency) },
           ]}
         />

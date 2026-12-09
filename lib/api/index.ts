@@ -1,4 +1,5 @@
 import axios from 'axios';
+import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { DeviceEventEmitter } from 'react-native';
 import IP from '@/lib/native/IP';
 import getStoredToken from '@/lib/native/authToken/getStoredToken';
@@ -13,11 +14,11 @@ axios.defaults.headers.common['Content-Type'] = 'application/json';
 axios.defaults.headers.common['x-client'] = 'mobile';
 
 const GET_CACHE_MS = 3000;
-const inflight = new Map<string, Promise<any>>();
-const recent = new Map<string, { at: number; response: any }>();
+const inflight = new Map<string, Promise<AxiosResponse>>();
+const recent = new Map<string, { at: number; response: AxiosResponse }>();
 const baseAdapter = axios.getAdapter(axios.defaults.adapter);
 
-const requestKey = (config: any) =>
+const requestKey = (config: InternalAxiosRequestConfig) =>
   JSON.stringify([
     config.baseURL,
     config.url,
@@ -26,7 +27,7 @@ const requestKey = (config: any) =>
     config.headers?.Authorization ?? null,
   ]);
 
-axios.defaults.adapter = async (config: any) => {
+axios.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
   if ((config.method || 'get').toLowerCase() !== 'get') {
     recent.clear();
     console.log('Making request to:', config.url);
@@ -40,7 +41,7 @@ axios.defaults.adapter = async (config: any) => {
 
   console.log('Making request to:', config.url);
   const promise = baseAdapter(config)
-    .then((response: any) => {
+    .then((response) => {
       recent.set(key, { at: Date.now(), response });
       return response;
     })

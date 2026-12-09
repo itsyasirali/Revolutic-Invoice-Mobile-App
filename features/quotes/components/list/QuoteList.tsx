@@ -49,7 +49,7 @@ const QuoteList = () => {
             initial={name[0]?.toUpperCase() || 'Q'}
             title={name}
             subtitle={q.quoteNumber}
-            badge={{ label: q.status, ...getStatusStyle(q.status) }}
+            badge={{ label: q.status ?? '', ...getStatusStyle(q.status) }}
             stats={[
               { label: 'Expires', value: formatDate(q.expiryDate) },
               { label: 'Total', value: formatMoney(q.total, q.currency) },

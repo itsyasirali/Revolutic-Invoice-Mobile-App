@@ -18,6 +18,7 @@ import DetailTabs from "@/components/ui/DetailTabs";
 import ItemTransactions from "@/features/items/components/details/ItemTransactions";
 import { ITEM_DETAIL_TABS } from "@/features/items/helpers/constants";
 import formatDate from "@/lib/utils/money/formatDate";
+import type { ItemDetailTab } from '@/features/items/types/items';
 
 const ItemDetails: React.FC = () => {
   const insets = useSafeAreaInsets();
@@ -85,7 +86,7 @@ const ItemDetails: React.FC = () => {
       <DetailTabs
         tabs={ITEM_DETAIL_TABS.map((t) => ({ key: t, label: t }))}
         active={activeTab}
-        onChange={(k) => setActiveTab(k as any)}
+        onChange={(k) => setActiveTab(k as ItemDetailTab)}
       />
 
       {/* Details tab content */}
@@ -205,7 +206,7 @@ const ItemDetails: React.FC = () => {
         onClose={handleCloseClone}
       >
         <ItemForm
-          item={{ ...itemData, id: "", name: `${itemData.name} - Copy` } as any}
+          item={{ ...itemData, id: "", name: `${itemData.name} - Copy` }}
           onCancel={handleCloseClone}
           onSuccess={handleCloneSuccess}
         />

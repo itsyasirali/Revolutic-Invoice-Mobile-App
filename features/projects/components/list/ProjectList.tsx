@@ -32,7 +32,7 @@ const ProjectList = () => {
           <RecordCard
             onPress={() => router.push({ pathname: '/projects/[id]', params: { id: String(p.id), record: JSON.stringify(p) } })}
             initial={(p.name?.[0] || 'P').toUpperCase()}
-            title={p.name}
+            title={p.name ?? ''}
             subtitle={[p.projectNumber, p.customer?.customerName || p.customer?.companyName].filter(Boolean).join(' • ')}
             stats={[
               { label: p.billingMethod === 'Fixed' ? 'Fixed' : 'Hourly Rate', value: formatMoney(rate, p.currency) },

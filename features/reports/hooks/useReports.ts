@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import axios from '@/lib/api';
+import type { ReportData } from '@/features/reports/types/props';
 
 const useReports = (range: string) => {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 

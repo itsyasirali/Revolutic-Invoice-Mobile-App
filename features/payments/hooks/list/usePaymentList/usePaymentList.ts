@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import useSWR, { mutate as globalMutate } from 'swr';
 import axios from '@/lib/api';
-import type { Payment, RawPaymentDoc } from '@/features/payments/types/payment/payment';
+import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
 import { colors } from '@/lib/colors';
 import { paymentsKey } from './shared';
 
-const fetchPayments = async (key: string): Promise<Payment[]> => {
+const fetchPayments = async (key: string): Promise<RawPaymentDoc[]> => {
     const response = await axios.get(key);
     return Array.isArray(response.data) ? response.data : (response.data.payments || []);
 };
@@ -14,7 +14,7 @@ const fetchPayments = async (key: string): Promise<Payment[]> => {
 const usePaymentList = () => {
     const [filter, setFilter] = useState<string>('all');
     // Same key => every caller (dashboard hooks, payments screen) shares one request.
-    const { data, isLoading, error: swrError, mutate } = useSWR<Payment[]>(paymentsKey(filter), fetchPayments, {
+    const { data, isLoading, error: swrError, mutate } = useSWR<RawPaymentDoc[]>(paymentsKey(filter), fetchPayments, {
         revalidateOnFocus: false,
         dedupingInterval: 30000,
     });
@@ -110,7 +110,7 @@ const usePaymentList = () => {
         setEditingPayment(null);
     };
 
-    const handlePaymentPress = (payment: Payment) => {
+    const handlePaymentPress = (payment: RawPaymentDoc) => {
         router.push({
             pathname: "/payments/[id]",
             params: { id: String(payment.id), payment: JSON.stringify(payment) }

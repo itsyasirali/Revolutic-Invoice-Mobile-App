@@ -10,7 +10,7 @@ const useCustomerOptions = () => {
   const options: DropdownOption[] = useMemo(
     () =>
       customers
-        .filter((c: any) => isActive(c.status))
+        .filter((c) => isActive(c.status))
         .map(toCustomerOption),
     [customers]
   );

@@ -2,11 +2,11 @@ import useListMenu from '@/hooks/common/ui/useListMenu';
 import type { SortField } from '@/types/lib';
 import type { ExportColumn } from '@/types/hooks';
 import formatDate from '@/lib/utils/money/formatDate';
-import type { ListMenusRow } from '@/types/hooks';
+import type { TimeEntry } from '@/features/time-tracking/types/models';
 import { time, customerLabel } from './shared';
 
 /* time entries */
-const timeSort: SortField<ListMenusRow>[] = [
+const timeSort: SortField<TimeEntry>[] = [
   { label: 'Date', value: 'date', get: (t) => time(t.date) },
   { label: 'Entry Number', value: 'number', get: (t) => t.entryNumber },
   { label: 'Project', value: 'project', get: (t) => t.project },
@@ -15,7 +15,7 @@ const timeSort: SortField<ListMenusRow>[] = [
   { label: 'Amount', value: 'amount', get: (t) => Number(t.amount ?? 0) },
 ];
 
-const timeExport: ExportColumn<ListMenusRow>[] = [
+const timeExport: ExportColumn<TimeEntry>[] = [
   { header: 'Entry Number', get: (t) => t.entryNumber },
   { header: 'Date', get: (t) => formatDate(t.date) },
   { header: 'Start', get: (t) => t.startTime },
@@ -31,7 +31,7 @@ const timeExport: ExportColumn<ListMenusRow>[] = [
   { header: 'Description', get: (t) => t.description },
 ];
 
-const useTimeEntryListMenu = (rows: ListMenusRow[], onRefresh: () => unknown) =>
+const useTimeEntryListMenu = (rows: TimeEntry[], onRefresh: () => unknown) =>
   useListMenu({ rows, sortFields: timeSort, exportColumns: timeExport, filename: 'time-entries', importKind: 'timesheets', importLabel: 'Import Timesheet', onRefresh });
 
 export default useTimeEntryListMenu;

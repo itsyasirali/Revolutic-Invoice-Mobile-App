@@ -46,7 +46,7 @@ const ProjectDetails = () => {
             <ProjectTasks
               projectId={project.id}
               tasks={tasks}
-              onTasks={(update) => setPayload((p: any) => (p ? { ...p, tasks: update(p.tasks ?? []) } : p))}
+              onTasks={(update) => setPayload((p) => (p ? { ...p, tasks: update(p.tasks ?? []) } : p))}
               timerEnabled={project.billingMethod === 'Hourly'}
               onTimerStop={(task, preset) => setTimePreset({ ...preset, taskId: task.id })}
             />

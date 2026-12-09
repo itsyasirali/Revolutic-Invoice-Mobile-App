@@ -91,7 +91,7 @@ const PaymentList = () => {
             <FlatList
               keyboardShouldPersistTaps="handled"
               data={payments}
-              keyExtractor={(item) => item.id}
+              keyExtractor={(item) => String(item.id)}
               contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
               refreshControl={
                 <RefreshControl
@@ -110,7 +110,7 @@ const PaymentList = () => {
                 </View>
               }
               renderItem={({ item }) => {
-                const statusStyle = getStatusStyle(item.paymentMode || item.status);
+                const statusStyle = getStatusStyle(item.paymentMode || item.status || '');
                 return (
                   <Pressable
                     onPress={() => handlePaymentPress(item)}
@@ -126,7 +126,7 @@ const PaymentList = () => {
                             {getCustomerName(item)}
                           </Text>
                           <Text className="text-sm text-muted">
-                            {new Date(item.paymentDate).toLocaleDateString()}
+                            {new Date(item.paymentDate ?? '').toLocaleDateString()}
                           </Text>
                         </View>
                       </View>
@@ -146,7 +146,7 @@ const PaymentList = () => {
                           Payment Date
                         </Text>
                         <Text className="text-base font-bold text-ink">
-                          {new Date(item.paymentDate).toLocaleDateString()}
+                          {new Date(item.paymentDate ?? '').toLocaleDateString()}
                         </Text>
                       </View>
 

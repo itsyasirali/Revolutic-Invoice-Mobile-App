@@ -106,7 +106,7 @@ const useItemDetails = () => {
         setExpandMoreInfo(prev => !prev);
     };
 
-    const handleSaveSuccess = (updatedItem: any) => {
+    const handleSaveSuccess = (updatedItem?: Item) => {
         if (updatedItem) setItemData(updatedItem);
         setShowEditForm(false);
     };

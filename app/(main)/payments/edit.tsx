@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, SafeAreaView } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import PaymentForm from '@/features/payments/components/form/PaymentForm';
 import { colors } from '@/lib/colors';
+import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
 
 // We don't need usePayments hook here anymore because PaymentForm handles the API call internally.
 // We just need to handle the success navigation.
@@ -12,7 +13,7 @@ const PaymentEditScreen = () => {
     const params = useLocalSearchParams();
     const { paymentData } = params;
 
-    const [payment, setPayment] = useState<any>(null);
+    const [payment, setPayment] = useState<RawPaymentDoc | null>(null);
 
     useEffect(() => {
         if (paymentData) {
@@ -37,7 +38,7 @@ const PaymentEditScreen = () => {
         }
     }, [paymentData, router]);
 
-    const handleSave = async (updatedPayment: any) => {
+    const handleSave = async (updatedPayment: RawPaymentDoc) => {
         // PaymentForm calls this function when the save is successful internally.
         // It passes the updated payment data (thanks to our fix in usePaymentForm/PaymentForm).
         if (updatedPayment) {
@@ -47,7 +48,7 @@ const PaymentEditScreen = () => {
                     onPress: () => router.replace({
                         pathname: "/payments/preview",
                         params: {
-                            id: updatedPayment.id,
+                            id: String(updatedPayment.id),
                             paymentData: JSON.stringify(updatedPayment)
                         }
                     })

@@ -70,7 +70,7 @@ const RootLayoutNav = () => {
           router.replace('/auth');
         }
       } else {
-        const activeOrg = organization || (user as any)?.organization;
+        const activeOrg = organization || user?.organization;
         if (!activeOrg) {
           // Authenticated but no organization set up yet
           if (!isOrgSetup) {

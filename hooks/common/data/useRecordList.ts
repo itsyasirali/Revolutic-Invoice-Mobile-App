@@ -4,7 +4,7 @@ import type { RecordListOptions } from '@/types/hooks';
 
 
 // Per-url in-memory cache so revisiting a list never flashes a loader.
-const cache = new Map<string, any[]>();
+const cache = new Map<string, unknown[]>();
 
 /** Generic list loader: fetch, pull-to-refresh, search and status filter. */
 function useRecordList<T extends { id: number | string }>({ url, listKey, searchText, matchFilter }: RecordListOptions<T>) {

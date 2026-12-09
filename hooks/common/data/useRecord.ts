@@ -15,10 +15,10 @@ const parse = (raw?: string | string[]) => {
  * JSON route param so the screen renders instantly from local data, then the
  * full record (tasks, items, stats) is refreshed from the API in the background.
  */
-function useRecord<T = any>(url: string, id?: string | string[], local?: string | string[], key?: string) {
+function useRecord<T>(url: string, id?: string | string[], local?: string | string[], key?: string) {
   const recordId = Array.isArray(id) ? id[0] : id;
   const initial = parse(local);
-  const [payload, setPayload] = useState<T | null>(initial && key ? ({ [key]: initial } as any) : null);
+  const [payload, setPayload] = useState<T | null>(initial && key ? ({ [key]: initial } as T) : null);
   const [loading, setLoading] = useState(!initial);
 
   const reload = useCallback(async () => {

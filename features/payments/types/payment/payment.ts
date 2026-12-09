@@ -100,4 +100,6 @@ export interface RawPaymentDoc {
   notes?: string;
   templateId?: string | number | PaymentTemplateRef | null;
   appliedInvoices?: RawAppliedInvoice[];
+  createdAt?: string;
+  updatedAt?: string;
 }

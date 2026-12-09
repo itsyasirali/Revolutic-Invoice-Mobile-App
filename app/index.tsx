@@ -75,7 +75,7 @@ const IntroScreen = () => {
 
       {/* Slides */}
       <Animated.FlatList
-        ref={listRef as any}
+        ref={listRef}
         data={SLIDES}
         keyExtractor={(s) => s.key}
         horizontal

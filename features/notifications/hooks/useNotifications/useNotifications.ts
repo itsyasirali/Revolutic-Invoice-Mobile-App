@@ -48,7 +48,7 @@ const useNotifications = () => {
   }, [key]);
 
   const all = useMemo(() => {
-    const invoices = (allInvoices as any[]).map((inv) => {
+    const invoices = allInvoices.map((inv) => {
       const raw = inv.raw || inv;
       const status = String(inv.status || raw.status || '').toLowerCase();
       const label = inv.invoiceNumber || raw.invoiceNumber || `INV-${inv.id}`;
@@ -67,7 +67,7 @@ const useNotifications = () => {
       };
     });
 
-    const payments = (allPayments as any[]).map((p) => ({
+    const payments = allPayments.map((p) => ({
       id: `payment-${p.id}`,
       kind: 'payment' as const,
       title: `Payment #${p.paymentNumber || p.id} received`,

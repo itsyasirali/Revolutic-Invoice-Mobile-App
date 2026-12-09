@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
 import useOrgCurrency from '@/hooks/common/data/useCurrencyExchange/useOrgCurrency';
 import type { InvoiceDisplayItem } from '@/features/dashboard/types/hooks';
+import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 
 const getStatusStyle = (status: string) => {
@@ -68,7 +69,7 @@ const useRecentInvoices = (overrides?: {
   const router = useRouter();
 
   const handleInvoicePress = (inv: InvoiceDisplayItem) => {
-    const rawData = inv.raw || inv;
+    const rawData: RawInvoiceDoc = inv.raw ?? { id: inv.id };
     const templateData =
       rawData?.templateId && typeof rawData.templateId === "object"
         ? rawData.templateId

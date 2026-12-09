@@ -4,6 +4,7 @@ import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
 import useOrgCurrency from '@/hooks/common/data/useCurrencyExchange/useOrgCurrency';
 import type { PeriodType, PeriodSummary } from '@/features/dashboard/types/hooks';
+import type { UIInvoiceListItem } from '@/features/invoices/types/invoice/invoice';
 
 
 const DEFAULT_PERIOD_DATA: Record<PeriodType, PeriodSummary> = {
@@ -55,7 +56,7 @@ const useRevenueHero = (overrides?: {
 
     const now = new Date();
 
-    const getPaidAmount = (inv: any): number => {
+    const getPaidAmount = (inv: UIInvoiceListItem): number => {
       const status = (inv.status || '').toLowerCase();
       if (status === 'paid') return Number(inv.amount || inv.raw?.total || 0);
       const partial = Number(inv.raw?.paidAmount || inv.raw?.received || 0);

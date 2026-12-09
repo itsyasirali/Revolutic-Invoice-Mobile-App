@@ -39,7 +39,7 @@ const ItemTransactions: React.FC<ItemTransactionsProps> = ({ itemId }) => {
               key={t.key}
               onPress={() =>
                 router.push({
-                  pathname: (t.type === 'Invoice' ? '/invoices/[id]' : '/quotes/[id]') as any,
+                  pathname: t.type === 'Invoice' ? '/invoices/[id]' : '/quotes/[id]',
                   params: { id: String(t.id) },
                 })
               }

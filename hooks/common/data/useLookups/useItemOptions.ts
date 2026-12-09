@@ -9,8 +9,8 @@ const useItemOptions = () => {
   const options: DropdownOption[] = useMemo(
     () =>
       items
-        .filter((i: any) => isActive(i.status))
-        .map((i: any) => ({
+        .filter((i) => isActive(i.status))
+        .map((i) => ({
           label: i.name || 'Unnamed Item',
           value: i.id,
           sublabel: i.sellingPrice ? `Price: ${i.sellingPrice} | Unit: ${i.unit || '-'}` : undefined,

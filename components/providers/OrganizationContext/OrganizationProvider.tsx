@@ -17,6 +17,7 @@ import OrganizationContext from './OrganizationContext';
 import { state } from './shared';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 import getErrorStatus from '@/lib/utils/errors/getErrorStatus';
+import type { User } from '@/features/auth/types/hooks';
 
 const OrganizationProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -117,7 +118,7 @@ const OrganizationProvider: React.FC<{ children: React.ReactNode }> = ({
     );
     const subAuth = DeviceEventEmitter.addListener(
       'auth.changed',
-      (data?: { user?: any; org?: OrganizationData | null }) => {
+      (data?: { user?: User | null; org?: OrganizationData | null }) => {
         if (data?.org) {
           state.cachedOrg = data.org;
           state.cachedOrgs = [data.org];
