@@ -6,8 +6,8 @@ import type { FormProps } from '@/features/auth/types';
 
 const Header = ({ form }: FormProps) => {
   return (
-    <View className="items-center px-6 pb-14" style={{ paddingTop: form.insets.top + 28 }}>
-      {/* Same mark as the intro screen, in reverse colours for the blue background */}
+    <View className="items-center px-6 pb-10 bg-primary rounded-b-3xl" style={{ paddingTop: form.insets.top + 28 }}>
+      {/* Same mark as the intro screen, in reverse colours for the blue header */}
       <View className="w-20 h-20 rounded-2xl bg-white items-center justify-center">
         <Ionicons name="receipt-outline" size={40} color={colors.primary} />
       </View>

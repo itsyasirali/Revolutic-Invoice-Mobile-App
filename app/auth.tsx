@@ -13,7 +13,7 @@ const Auth = () => {
   const { step, insets, isSignup } = form;
 
   return (
-    <View className="flex-1 bg-primary">
+    <View className="flex-1 bg-white">
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
       <View className="flex-1">
         <KeyboardScrollView
@@ -24,7 +24,7 @@ const Auth = () => {
           <Header form={form} />
 
           {/* Form sheet */}
-          <View className="flex-1 bg-white rounded-t-3xl px-6 pt-7" style={{ paddingBottom: insets.bottom + 24 }}>
+          <View className="flex-1 bg-white px-6 pt-7" style={{ paddingBottom: insets.bottom + 24 }}>
             {step === 'forgot' ? (
               <Forgot form={form} />
             ) : step === 'forgotSent' ? (
