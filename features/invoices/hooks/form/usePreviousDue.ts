@@ -19,7 +19,7 @@ const usePreviousDue = ({ customer, isEditing, initialData, setPreviousDue, setT
       if (customer) {
         const fetchCustomerData = async () => {
           try {
-            const response = await axios.get(`/v1/invoices?customerId=${customer.id}`);
+            const response = await axios.get(`/invoices?customerId=${customer.id}`);
             const allInvoices = Array.isArray(response.data) ? response.data : response.data.invoices || [];
 
             const payableInvoices = allInvoices.filter((inv: RawInvoiceDoc) => {

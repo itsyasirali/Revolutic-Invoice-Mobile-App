@@ -10,7 +10,7 @@ const useDeleteOrganization = () => {
   return useCallback(
     async (organization: OrganizationData) => {
       try {
-        await axios.delete(`/v1/organizations/${organization.id}`);
+        await axios.delete(`/organizations/${organization.id}`);
         await refreshOrganizations();
         showToast('success', `"${organization.name}" deleted successfully`);
       } catch {

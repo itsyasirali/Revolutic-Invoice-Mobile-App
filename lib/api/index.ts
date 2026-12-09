@@ -7,8 +7,11 @@ import clearStoredToken from '@/lib/native/authToken/clearStoredToken';
 import getStoredActiveOrgId from '@/lib/native/activeOrg/getStoredActiveOrgId';
 import clearStoredActiveOrgId from '@/lib/native/activeOrg/clearStoredActiveOrgId';
 
+// Every call is relative to the versioned API; change the version only here
+const API_VERSION = 'v1';
+
 // Configure axios defaults
-axios.defaults.baseURL = IP;
+axios.defaults.baseURL = `${IP.replace(/\/+$/, '')}/${API_VERSION}`;
 // A slow or unreachable server must not hold the app on the splash screen
 axios.defaults.timeout = 15000;
 axios.defaults.headers.common['Content-Type'] = 'application/json';

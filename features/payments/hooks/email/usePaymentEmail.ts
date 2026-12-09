@@ -115,13 +115,13 @@ ${companyName}`;
                     payload.customerId = payload.customer.id;
                 }
 
-                const createResponse = await axios.post(`/v1/payments`, payload);
+                const createResponse = await axios.post(`/payments`, payload);
                 idToUse = createResponse.data.payment?.id || createResponse.data?.id;
             }
 
             if (!idToUse) throw new Error("Failed to create payment ID");
 
-            await axios.post(`/v1/payments/${idToUse}/send`, {
+            await axios.post(`/payments/${idToUse}/send`, {
                 to: emailData.to,
                 cc: emailData.cc,
                 bcc: emailData.bcc,

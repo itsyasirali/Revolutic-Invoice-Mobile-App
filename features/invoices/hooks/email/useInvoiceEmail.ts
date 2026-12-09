@@ -63,7 +63,7 @@ const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: RawInvoic
             }
 
             try {
-                const response = await axios.get(`/v1/invoices/${invoiceId}`);
+                const response = await axios.get(`/invoices/${invoiceId}`);
                 const inv = response.data?.invoice || response.data;
                 setInvoice(inv);
                 prepareEmailData(inv);
@@ -200,13 +200,13 @@ ${companyName}`;
                     })).filter((i) => i.itemId)
                 };
 
-                const createRes = await axios.post('/v1/invoices', payload);
+                const createRes = await axios.post('/invoices', payload);
                 targetId = createRes.data.invoice?.id || createRes.data.id;
             }
 
             if (!targetId) throw new Error("Failed to process invoice ID");
 
-            await axios.post(`/v1/invoices/${targetId}/send`, {
+            await axios.post(`/invoices/${targetId}/send`, {
                 to: emailData.to,
                 cc: emailData.cc,
                 bcc: emailData.bcc,

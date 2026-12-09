@@ -161,9 +161,9 @@ const usePaymentForm = (
 
             let response;
             if (isEditMode && id) {
-                response = await axios.put(`/v1/payments/${id}`, payload);
+                response = await axios.put(`/payments/${id}`, payload);
             } else {
-                response = await axios.post(`/v1/payments`, payload);
+                response = await axios.post(`/payments`, payload);
             }
 
             return { success: true, payment: response.data.payment || response.data };

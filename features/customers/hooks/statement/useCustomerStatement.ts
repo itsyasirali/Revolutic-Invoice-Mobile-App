@@ -31,7 +31,7 @@ const useCustomerStatement = (
   useEffect(() => {
     if (!customerId) return;
     axios
-      .get(`/v1/customers/${customerId}`)
+      .get(`/customers/${customerId}`)
       .then((res) => setCustomer(res.data?.customer ?? null))
       .catch((e) => console.error('Failed to load customer', e))
       .finally(() => setLoading(false));
@@ -149,7 +149,7 @@ const useCustomerStatement = (
   const sendEmail = async (payload: { to: string[]; cc: string[]; bcc: string[]; subject: string; message: string }) => {
     const { uri } = await buildPdf();
     const pdfBase64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
-    await axios.post(`/v1/customers/${customerId}/statement/send`, {
+    await axios.post(`/customers/${customerId}/statement/send`, {
       ...payload,
       filename,
       pdfBase64,

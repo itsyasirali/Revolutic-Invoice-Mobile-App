@@ -30,7 +30,7 @@ const ProjectDetails = () => {
       onEdit={() => setShowEdit(true)}
       actions={[
         // Opens the invoice form with the unbilled time, expenses and fixed fee
-        { label: 'Create Invoice', icon: 'receipt' as const, onPress: () => startConversion(`/v1/projects/${project?.id}/invoice`) },
+        { label: 'Create Invoice', icon: 'receipt' as const, onPress: () => startConversion(`/projects/${project?.id}/invoice`) },
         { label: 'Delete', icon: 'delete-outline' as const, danger: true, onPress: handleDelete },
       ]}
       stats={[

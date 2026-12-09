@@ -12,7 +12,7 @@ const useQuoteTemplateChoice = <T extends { id?: string | number } = Template,>(
     setPicked(next);
     if (!isChosen || quote?.status !== "Draft") return;
     try {
-      await axios.put(`/v1/quotes/${quote.id}`, { templateId: next.id });
+      await axios.put(`/quotes/${quote.id}`, { templateId: next.id });
     } catch (err) {
       Alert.alert("Error", getErrorMessage(err, "Failed to save the template"));
     }

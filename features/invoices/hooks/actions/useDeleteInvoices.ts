@@ -8,7 +8,7 @@ const useDeleteInvoices = (onSuccess?: () => void) => {
     const deleteInvoice = async (id: string) => {
         setDeleteLoading(true);
         try {
-            await axios.delete(`/v1/invoices/${id}`);
+            await axios.delete(`/invoices/${id}`);
             if (onSuccess) onSuccess();
             return { success: true };
         } catch (error) {

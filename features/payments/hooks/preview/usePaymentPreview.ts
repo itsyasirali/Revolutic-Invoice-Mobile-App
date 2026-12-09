@@ -50,7 +50,7 @@ const usePaymentPreview = () => {
         setPayment((prev) => ({ ...prev, templateId: picked.id }));
         if (Number(payment?.id) > 0) {
             try {
-                await axios.put(`/v1/payments/${payment?.id}`, { templateId: picked.id });
+                await axios.put(`/payments/${payment?.id}`, { templateId: picked.id });
             } catch (e) {
                 Alert.alert("Error", getErrorMessage(e, "Failed to save the template"));
             }
@@ -91,7 +91,7 @@ const usePaymentPreview = () => {
                 payload.customerId = payload.customer.id || payload.customer.id;
             }
 
-            const response = await axios.post(`/v1/payments`, payload);
+            const response = await axios.post(`/payments`, payload);
             const savedPayment = response.data.payment || response.data;
             setPayment(savedPayment);
             Alert.alert("Success", "Payment saved successfully", [

@@ -72,7 +72,7 @@ const useOrganizationForm = (
         : [city, province, location].filter(Boolean).join(', ');
 
       if (isEditing && editing) {
-        const res = await axios.put(`/v1/organizations/${editing.id}`, {
+        const res = await axios.put(`/organizations/${editing.id}`, {
           name: organizationName.trim(),
           industry,
           currency,
@@ -96,7 +96,7 @@ const useOrganizationForm = (
         return;
       }
 
-      const response = await axios.post('/v1/organizations', {
+      const response = await axios.post('/organizations', {
         name: organizationName.trim(),
         industry,
         currency,

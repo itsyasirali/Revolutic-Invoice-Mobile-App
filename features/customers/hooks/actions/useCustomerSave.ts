@@ -34,9 +34,9 @@ const useCustomerSave = () => {
         }
     };
 
-    const createCustomer = (data: Partial<Customer>, files?: { added: PickedDocument[] }) => send('post', '/v1/customers', data, files);
+    const createCustomer = (data: Partial<Customer>, files?: { added: PickedDocument[] }) => send('post', '/customers', data, files);
     const updateCustomer = (id: string, data: Partial<Customer>, files?: { added: PickedDocument[]; kept?: string[] }) =>
-        send('put', `/v1/customers/${id}`, data, files, true);
+        send('put', `/customers/${id}`, data, files, true);
 
     return { loading, createCustomer, updateCustomer };
 };

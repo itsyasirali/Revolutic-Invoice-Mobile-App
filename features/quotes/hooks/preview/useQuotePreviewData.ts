@@ -12,14 +12,14 @@ const useQuotePreviewData = (quoteId: string | number) => {
     let alive = true;
     (async () => {
       try {
-        const res = await axios.get(`/v1/quotes/${quoteId}`);
+        const res = await axios.get(`/quotes/${quoteId}`);
         const q = res.data?.quote;
         if (!alive) return;
         setQuote(q);
         let tpl = q?.template && Object.keys(q.template).length > 3 ? q.template : null;
         if (!tpl) {
           // Same fallback as the web: the default template, else the first one.
-          const list = await axios.get('/v1/templates');
+          const list = await axios.get('/templates');
           const all: Template[] = list.data?.templates ?? list.data ?? [];
           tpl = all.find((t) => t.isDefault) || all[0] || null;
         }
