@@ -11,7 +11,7 @@ export interface PortalAccessUser {
 
 /** Customer portal access of one customer: invite a contact or remove access. */
 const useCustomerPortal = (customerId: number | string) => {
-  const url = `/api/customers/${customerId}/portal`;
+  const url = `/v1/customers/${customerId}/portal`;
   const [users, setUsers] = useState<PortalAccessUser[]>([]);
   const [busy, setBusy] = useState(false);
 

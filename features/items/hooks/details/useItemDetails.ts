@@ -47,7 +47,7 @@ const useItemDetails = () => {
         const newStatus = itemData.status === 'Active' ? 'inActive' : 'Active';
 
         try {
-            const res = await axios.put(`/api/items/${itemData.id}`, { status: newStatus });
+            const res = await axios.put(`/v1/items/${itemData.id}`, { status: newStatus });
             if (res.data.item) {
                 setItemData(res.data.item);
                 updateItemInCache(res.data.item);

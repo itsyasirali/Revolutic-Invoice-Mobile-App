@@ -12,7 +12,7 @@ const useItemTransactions = (itemId: string | number) => {
         let active = true;
         setLoading(true);
         axios
-            .get(`/api/items/${itemId}/transactions`)
+            .get(`/v1/items/${itemId}/transactions`)
             .then((res) => {
                 if (active) setRows(res.data?.transactions ?? []);
             })

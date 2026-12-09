@@ -169,7 +169,7 @@ const useInvoiceForm = (
         try {
             let response;
             if (isEditing) {
-                response = await axios.put(`/api/invoices/${initialData.id}`, payload);
+                response = await axios.put(`/v1/invoices/${initialData.id}`, payload);
                 Alert.alert('Success', 'Invoice updated successfully');
             } else if (sourceUrl) {
                 const sourceKeys = items.flatMap((item) => (item.sourceKey ? [item.sourceKey] : []));
@@ -177,7 +177,7 @@ const useInvoiceForm = (
                 response = { data: res.data.invoice };
                 Alert.alert('Success', 'Invoice created successfully');
             } else {
-                response = await axios.post('/api/invoices', payload);
+                response = await axios.post('/v1/invoices', payload);
                 Alert.alert('Success', 'Invoice created successfully');
             }
 

@@ -37,7 +37,7 @@ const useTimeEntryForm = ({ entry, preset, onSuccess }: Pick<TimeEntryFormProps,
       return;
     }
     axios
-      .get(`/api/projects/${projectId}`)
+      .get(`/v1/projects/${projectId}`)
       .then((r) => setTaskOptions((r.data?.tasks ?? []).map((t: Task) => ({ label: t.name, value: t.id }))))
       .catch(() => setTaskOptions([]))
       .finally(() => setTasksLoaded(true));

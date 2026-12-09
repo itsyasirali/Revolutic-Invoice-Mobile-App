@@ -57,7 +57,7 @@ const useInvoiceDetails = () => {
             const invoiceId = Array.isArray(id) ? id[0] : id;
             if (!invoiceId) return;
             try {
-                const res = await axios.get(`/api/invoices/${invoiceId}`);
+                const res = await axios.get(`/v1/invoices/${invoiceId}`);
                 if (res.data?.invoice) setInvoiceData(res.data.invoice);
             } catch (err) {
                 console.error('Failed to load invoice:', err);
@@ -71,7 +71,7 @@ const useInvoiceDetails = () => {
         const invoiceId = Array.isArray(id) ? id[0] : id;
         if (!invoiceId) return;
         try {
-            const res = await axios.get(`/api/invoices/${invoiceId}`);
+            const res = await axios.get(`/v1/invoices/${invoiceId}`);
             if (res.data?.invoice) setInvoiceData((prev: RawInvoiceDoc) => ({ ...prev, ...res.data.invoice }));
         } catch (err) {
             console.error('Failed to refresh invoice:', err);
@@ -123,7 +123,7 @@ const useInvoiceDetails = () => {
                 } else {
                     // It's an ID, fetch it
                     try {
-                        const tempRes = await axios.get(`/api/templates/${invoiceData.templateId}`);
+                        const tempRes = await axios.get(`/v1/templates/${invoiceData.templateId}`);
                         templateData = tempRes.data.template || tempRes.data;
                     } catch (e) {
                         console.error("Error fetching template in handleDownloadPDF:", e);

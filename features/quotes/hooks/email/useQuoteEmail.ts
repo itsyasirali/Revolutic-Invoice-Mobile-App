@@ -43,7 +43,7 @@ const useQuoteEmail = () => {
   // Always refresh: the list copy has no customer contacts.
   useEffect(() => {
     axios
-      .get(`/api/quotes/${quoteId}`)
+      .get(`/v1/quotes/${quoteId}`)
       .then((r) => setQuote(r.data?.quote))
       .catch(() => {})
       .finally(() => setLoading(false));

@@ -36,7 +36,7 @@ const useCustomerDetails = () => {
     useEffect(() => {
         const customerId = Array.isArray(id) ? id[0] : id;
         if (!customerId) return;
-        axios.get(`/api/customers/${customerId}`)
+        axios.get(`/v1/customers/${customerId}`)
             .then((res) => {
                 if (res.data?.customer) setCustomerData((prev) => ({ ...prev, ...res.data.customer }) as Customer);
             })
@@ -63,7 +63,7 @@ const useCustomerDetails = () => {
         try {
             // Same endpoint the web list uses. A full PUT would also have to resend
             // every contact, and the server rejects it without at least one.
-            await axios.put('/api/customers/batch-update', {
+            await axios.put('/v1/customers/batch-update', {
                 customers: [customerData.id],
                 status: makeActive ? 'active' : 'inactive',
             });

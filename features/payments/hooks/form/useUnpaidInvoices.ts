@@ -15,7 +15,7 @@ const useUnpaidInvoices = (customerId: string) => {
     const fetchUnpaidInvoices = async () => {
       try {
         // Use relative path with configured axios
-        const response = await axios.get(`/api/invoices?customerId=${customerId}`);
+        const response = await axios.get(`/v1/invoices?customerId=${customerId}`);
         const invoices = response.data.invoices || response.data || [];
         const eligible = invoices.filter((inv: UnpaidInvoice) => {
           const status = inv.status?.toLowerCase() || '';

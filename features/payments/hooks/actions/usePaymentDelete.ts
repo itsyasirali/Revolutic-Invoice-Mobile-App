@@ -13,7 +13,7 @@ const usePaymentDelete = () => {
             setLoading(true);
             setError(null);
             // Use relative path with configured axios (baseURL handles IP)
-            await axios.delete(`/api/payments/${id}`);
+            await axios.delete(`/v1/payments/${id}`);
             return { success: true };
         } catch (err) {
             console.error('Error deleting payment:', err);

@@ -16,7 +16,7 @@ const useQuoteDetails = () => {
   const router = useRouter();
   const { postQuoteAction, cloneQuote, deleteQuote } = useQuoteActions();
   const { id, record } = useLocalSearchParams();
-  const { payload, loading, reload } = useRecord<{ quote?: Quote }>('/api/quotes', id, record, 'quote');
+  const { payload, loading, reload } = useRecord<{ quote?: Quote }>('/v1/quotes', id, record, 'quote');
   const [showEdit, setShowEdit] = useState(false);
   const [saved, setSaved] = useState(false);
   const [savedName, setSavedName] = useState('');
@@ -57,12 +57,12 @@ const useQuoteDetails = () => {
     quote && router.push({ pathname: '/quotes/preview', params: { id: String(quote.id) } });
 
   const { conversion, startConversion, closeConversion } = useConvertToInvoice();
-  const handleConvert = () => quote && startConversion(`/api/quotes/${quote.id}/convert`);
+  const handleConvert = () => quote && startConversion(`/v1/quotes/${quote.id}/convert`);
 
   const handleCreateProject = async () => {
     if (!quote) return;
     try {
-      const res = await axios.post(`/api/quotes/${quote.id}/project`);
+      const res = await axios.post(`/v1/quotes/${quote.id}/project`);
       await reload();
       router.push({ pathname: '/projects/[id]', params: { id: String(res.data.project.id) } });
     } catch (e) {

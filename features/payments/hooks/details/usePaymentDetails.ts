@@ -31,7 +31,7 @@ const usePaymentDetails = () => {
     useEffect(() => {
         const paymentId = Array.isArray(id) ? id[0] : id;
         if (!paymentId) return;
-        axios.get(`/api/payments/${paymentId}`)
+        axios.get(`/v1/payments/${paymentId}`)
             .then((res) => {
                 if (res.data?.payment) setPaymentData((prev) => ({ ...prev, ...res.data.payment }));
             })

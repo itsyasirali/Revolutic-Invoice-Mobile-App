@@ -9,7 +9,7 @@ const useItemDelete = () => {
     const deleteItem = async (id: string) => {
         setDeleteLoading(true);
         try {
-            await axios.delete(`/api/items/${id}`);
+            await axios.delete(`/v1/items/${id}`);
             removeItemFromCache(id);
             setDeleteLoading(false);
             return { success: true };

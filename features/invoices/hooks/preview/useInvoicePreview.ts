@@ -59,7 +59,7 @@ const useInvoicePreview = () => {
                     return;
                 }
 
-                const response = await axios.get(`/api/invoices/${id}`);
+                const response = await axios.get(`/v1/invoices/${id}`);
 
                 if (isMounted) {
                     const fetchedInvoice = response.data.invoice || response.data;
@@ -70,7 +70,7 @@ const useInvoicePreview = () => {
                             setTemplate(fetchedInvoice.templateId);
                         } else {
                             try {
-                                const tempRes = await axios.get(`/api/templates/${fetchedInvoice.templateId}`);
+                                const tempRes = await axios.get(`/v1/templates/${fetchedInvoice.templateId}`);
                                 if (isMounted) {
                                     setTemplate(tempRes.data.template || tempRes.data);
                                 }
@@ -104,7 +104,7 @@ const useInvoicePreview = () => {
         // The template may change even after sending; an unsaved preview keeps it until Save
         if (displayInvoice && Number(displayInvoice.id) > 0) {
             try {
-                await axios.put(`/api/invoices/${displayInvoice.id}`, { templateId: picked.id });
+                await axios.put(`/v1/invoices/${displayInvoice.id}`, { templateId: picked.id });
             } catch (e) {
                 Alert.alert("Error", getErrorMessage(e, "Failed to save the template"));
             }
@@ -161,9 +161,9 @@ const useInvoicePreview = () => {
 
             // An unsaved preview carries a placeholder id, not a number
             if (Number(displayInvoice.id) > 0) {
-                await axios.put(`/api/invoices/${displayInvoice.id}`, { ...payloadBody, status: statusToSave });
+                await axios.put(`/v1/invoices/${displayInvoice.id}`, { ...payloadBody, status: statusToSave });
             } else {
-                await axios.post('/api/invoices', payloadBody);
+                await axios.post('/v1/invoices', payloadBody);
             }
 
             router.push('/invoices');

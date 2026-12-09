@@ -43,12 +43,12 @@ const useWriteOffInvoice = (invoice: RawInvoiceDoc, onChanged: () => Promise<voi
   };
 
   const submit = () =>
-    run(`/api/invoices/${invoice.id}/write-off`, { amount: Number(amount), reason: reason.trim() }, 'Invoice written off');
+    run(`/v1/invoices/${invoice.id}/write-off`, { amount: Number(amount), reason: reason.trim() }, 'Invoice written off');
 
   const reverse = () =>
     Alert.alert('Reverse Write-off', 'Add the written-off amount back to the balance?', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Reverse', onPress: () => run(`/api/invoices/${invoice.id}/write-off/reverse`, undefined, 'Write-off reversed') },
+      { text: 'Reverse', onPress: () => run(`/v1/invoices/${invoice.id}/write-off/reverse`, undefined, 'Write-off reversed') },
     ]);
 
   return {

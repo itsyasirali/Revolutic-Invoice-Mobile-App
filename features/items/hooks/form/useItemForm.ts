@@ -58,8 +58,8 @@ const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: Item) => void) 
         }
     };
 
-    const createItem = (data: Partial<Item>) => handleRequest('post', '/api/items', data);
-    const updateItem = (id: string, data: Partial<Item>) => handleRequest('put', `/api/items/${id}`, data, true);
+    const createItem = (data: Partial<Item>) => handleRequest('post', '/v1/items', data);
+    const updateItem = (id: string, data: Partial<Item>) => handleRequest('put', `/v1/items/${id}`, data, true);
 
     const handleSubmit = async () => {
         // Same rules as the web app and the API: only the name is required, the price must not be negative.

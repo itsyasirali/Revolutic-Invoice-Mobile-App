@@ -11,16 +11,16 @@ const fetcher = async (url: string) => (await axios.get<Locations>(url)).data;
 
 /** All countries, the states of the chosen one, then the cities of the chosen state (same as web). */
 const useLocationOptions = (countryName: string, stateName: string) => {
-  const all = useSWR('/api/locations', fetcher, OPTIONS);
+  const all = useSWR('/v1/locations', fetcher, OPTIONS);
   const remote = all.data?.countries ?? [];
   const countryNames = Array.from(new Set([...remote.map((c) => c.name), ...LOCATIONS])).sort((a, b) => a.localeCompare(b));
   const code = remote.find((c) => c.name === countryName)?.code;
 
-  const states = useSWR(code ? `/api/locations?country=${code}` : null, fetcher, OPTIONS);
+  const states = useSWR(code ? `/v1/locations?country=${code}` : null, fetcher, OPTIONS);
   const stateList = states.data?.states ?? [];
 
   const cities = useSWR(
-    code && stateList.includes(stateName) ? `/api/locations?country=${code}&state=${encodeURIComponent(stateName)}` : null,
+    code && stateList.includes(stateName) ? `/v1/locations?country=${code}&state=${encodeURIComponent(stateName)}` : null,
     fetcher,
     OPTIONS,
   );
