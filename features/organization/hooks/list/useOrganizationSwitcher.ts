@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import getCachedOrganization from '@/components/providers/OrganizationContext/getCachedOrganization';
-import useAuth from '@/hooks/common/session/useAuth';
+import useAuth from '@/features/auth/hooks/session/useAuth';
 import { OrganizationData } from '@/features/organization/types/organization';
 import type { UseOrganizationSwitcherReturn } from '@/features/organization/types/hooks';
 

@@ -1,5 +1,5 @@
-import useInvoiceList from '@/hooks/common/data/useInvoiceList/useInvoiceList';
-import usePaymentList from '@/hooks/common/data/usePaymentList/usePaymentList';
+import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
+import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePaymentList';
 import useDashboardCharts from '@/features/dashboard/hooks/useDashboardCharts/useDashboardCharts';
 
 const useDashboard = () => {

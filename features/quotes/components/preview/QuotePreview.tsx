@@ -12,8 +12,8 @@ import quoteToInvoiceDocument from '@/features/quotes/helpers/quoteDocument/quot
 import quoteTemplate from '@/features/quotes/helpers/quoteDocument/quoteTemplate';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
 import { colors } from '@/lib/colors';
-import PreviewTemplatePicker from '@/components/ui/PreviewTemplatePicker';
-import DocumentPreview from '@/components/ui/DocumentPreview';
+import PreviewTemplatePicker from '@/features/templates/components/PreviewTemplatePicker';
+import DocumentPreview from '@/features/templates/components/DocumentPreview';
 import type { Template } from '@/features/templates/types/template/template';
 
 const QuotePreview = () => {

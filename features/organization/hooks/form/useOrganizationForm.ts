@@ -4,7 +4,7 @@ import axios from '@/lib/api';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import updateCachedOrganization from '@/components/providers/OrganizationContext/updateCachedOrganization';
 import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
-import getCachedUser from '@/hooks/common/session/useProfile/getCachedUser';
+import getCachedUser from '@/features/auth/hooks/session/useProfile/getCachedUser';
 import showToast from '@/lib/utils/toast';
 import type { OrganizationData } from '@/features/organization/types/organization';
 import useOrganizationFields from '@/features/organization/hooks/form/useOrganizationFields';

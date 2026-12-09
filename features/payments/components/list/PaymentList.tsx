@@ -1,7 +1,7 @@
 import KeyboardLift from '@/components/ui/KeyboardLift';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import usePaymentList from '@/hooks/common/data/usePaymentList/usePaymentList';
+import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePaymentList';
 import { Ionicons } from '@expo/vector-icons';
 import PaymentForm from '@/features/payments/components/form/PaymentForm';
 import StandardModal from '@/components/ui/StandardModal';

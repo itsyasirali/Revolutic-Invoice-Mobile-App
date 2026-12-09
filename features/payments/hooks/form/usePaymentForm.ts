@@ -3,9 +3,9 @@ import toCustomerOption from '@/lib/utils/customerOption';
 import { Alert } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import axios from '@/lib/api'; // Use configured axios instance
-import useCustomerList from '@/hooks/common/data/useCustomerList/useCustomerList';
+import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
 import { PaymentFormData } from '@/features/payments/types/payment/form'; // Ensure this type exists or use any for now if broken
-import useTemplatesList from '@/hooks/common/data/useTemplatesList';
+import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
 import type { Customer } from '@/features/customers/types/customer';

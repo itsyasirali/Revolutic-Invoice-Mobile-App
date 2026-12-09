@@ -4,7 +4,7 @@ import { Alert, TextInput } from 'react-native';
 import { Customer, Contact, CustomerType } from '@/features/customers/types/customer';
 import currenciesData from '@/data/CurrencyData';
 import useCustomerSave from '@/features/customers/hooks/actions/useCustomerSave';
-import updateCustomerInCache from '@/hooks/common/data/useCustomerList/updateCustomerInCache';
+import updateCustomerInCache from '@/features/customers/hooks/list/useCustomerList/updateCustomerInCache';
 
 const useCustomerForm = (customer?: Customer | null, onSaveSuccess?: (saved?: Customer) => void) => {
     const isEditing = !!customer;

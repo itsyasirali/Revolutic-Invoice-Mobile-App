@@ -9,7 +9,7 @@ import StandardModal from '@/components/ui/StandardModal';
 import RecordList from '@/components/records/RecordList/RecordList';
 import RecordCard from '@/components/records/RecordList/RecordCard';
 import TimerPanel from '@/features/time-tracking/components/timer/TimerPanel';
-import TimeEntryForm from '@/components/ui/TimeEntryForm';
+import TimeEntryForm from '@/features/time-tracking/components/form/TimeEntryForm';
 
 const FILTERS = [
   { key: 'all', label: 'All' },

@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { useEffect, useState } from 'react';
 import '../global.css';
-import useAuth from '@/hooks/common/session/useAuth';
+import useAuth from '@/features/auth/hooks/session/useAuth';
 import useIntroSeen from '@/hooks/common/ui/useIntroSeen';
 import OrganizationProvider from '@/components/providers/OrganizationContext/OrganizationProvider';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';

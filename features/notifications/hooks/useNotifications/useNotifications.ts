@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import useInvoiceList from '@/hooks/common/data/useInvoiceList/useInvoiceList';
-import usePaymentList from '@/hooks/common/data/usePaymentList/usePaymentList';
+import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
+import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePaymentList';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
-import useNotificationPrefs from '@/hooks/common/data/useNotificationPrefs';
+import useNotificationPrefs from '@/features/settings/hooks/useNotificationPrefs';
 import type { NotificationItem } from '@/features/notifications/types/hooks';
 import NOTIFICATION_LIMIT from './NOTIFICATION_LIMIT';
 

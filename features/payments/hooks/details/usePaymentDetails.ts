@@ -6,7 +6,7 @@ import * as Print from 'expo-print';
 import usePaymentDelete from '@/features/payments/hooks/actions/usePaymentDelete';
 import renderReceipt from '@/features/templates/helpers/render/receipt/renderReceipt';
 import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
-import useTemplatesList from '@/hooks/common/data/useTemplatesList';
+import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 import { colors } from '@/lib/colors';
 import confirmDelete from '@/lib/utils/confirmDelete';
 import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';

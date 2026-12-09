@@ -1,7 +1,7 @@
 import KeyboardLift from '@/components/ui/KeyboardLift';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import useInvoiceList from '@/hooks/common/data/useInvoiceList/useInvoiceList';
+import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
 import { Ionicons } from '@expo/vector-icons';
 import InvoiceForm from '@/features/invoices/components/form/InvoiceForm';
 import InputField from '@/components/ui/InputField';

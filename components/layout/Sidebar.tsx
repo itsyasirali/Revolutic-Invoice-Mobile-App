@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useSidebar from '@/components/providers/SidebarContext/useSidebar';
-import useProfile from '@/hooks/common/session/useProfile/useProfile';
+import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 import Avatar from '@/components/ui/Avatar/Avatar';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import { colors } from '@/lib/colors';

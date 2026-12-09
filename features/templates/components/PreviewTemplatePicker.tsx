@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import TemplatePicker from '@/features/templates/components/TemplatePicker';
-import useTemplatesList from '@/hooks/common/data/useTemplatesList';
+import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 import type { Template } from '@/features/templates/types/template/template';
 import refId from '@/features/invoices/helpers/refId';
 

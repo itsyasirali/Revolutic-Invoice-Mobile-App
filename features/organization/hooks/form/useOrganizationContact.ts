@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
-import getCachedUser from '@/hooks/common/session/useProfile/getCachedUser';
+import getCachedUser from '@/features/auth/hooks/session/useProfile/getCachedUser';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 /** Request for more organizations once the limit is reached */

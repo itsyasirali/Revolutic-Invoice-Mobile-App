@@ -2,8 +2,8 @@ import { View, Text, Pressable, ActivityIndicator, SafeAreaView } from "react-na
 import { Ionicons } from '@expo/vector-icons';
 import usePaymentPreview from "@/features/payments/hooks/preview/usePaymentPreview";
 import { colors } from '@/lib/colors';
-import PreviewTemplatePicker from '@/components/ui/PreviewTemplatePicker';
-import DocumentPreview from '@/components/ui/DocumentPreview';
+import PreviewTemplatePicker from '@/features/templates/components/PreviewTemplatePicker';
+import DocumentPreview from '@/features/templates/components/DocumentPreview';
 
 const PaymentPreview = () => {
     const {

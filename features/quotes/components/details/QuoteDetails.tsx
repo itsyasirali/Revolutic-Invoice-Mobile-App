@@ -8,7 +8,7 @@ import RecordDetails from '@/components/records/RecordDetails';
 import type { DetailAction } from '@/types/components/records';
 import QuoteForm from '@/features/quotes/components/form/QuoteForm';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
-import ConvertInvoiceModal from '@/components/ui/ConvertInvoiceModal';
+import ConvertInvoiceModal from '@/features/invoices/components/form/ConvertInvoiceModal';
 import useQuoteDetails from '@/features/quotes/hooks/details/useQuoteDetails';
 
 const QuoteDetails = () => {
