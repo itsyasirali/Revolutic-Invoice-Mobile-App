@@ -1,88 +1,13 @@
-import KeyboardLift from '@/components/ui/KeyboardLift';
+import React, { useCallback } from 'react';
+import { View, Text, TextInput, Pressable, Modal, FlatList, Keyboard, StyleSheet } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import React, {
-  useState,
-  useMemo,
-  useCallback,
-  useEffect,
-} from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  Modal,
-  FlatList,
-  Keyboard,
-  useWindowDimensions,
-  StyleSheet,
-} from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from '@expo/vector-icons';
+import KeyboardLift from '@/components/ui/KeyboardLift';
+import DropdownItemRow from '@/components/ui/dropdown/DropdownItemRow';
+import dropdownStyles from '@/components/ui/dropdown/dropdownStyles';
+import useSearchableDropdown from '@/hooks/common/ui/useSearchableDropdown';
 import { colors } from '@/lib/colors';
 import type { DropdownOption, SearchableDropdownProps } from '@/types/components/ui';
-import type { GestureResponderEvent } from 'react-native';
-
-
-const DropdownItemRow = React.memo(
-  ({
-    item,
-    isSelected,
-    onPress,
-  }: {
-    item: DropdownOption;
-    isSelected: boolean;
-    onPress: (item: DropdownOption) => void;
-  }) => {
-    return (
-      <Pressable
-        onPress={() => onPress(item)}
-        className={`flex-row items-center justify-between px-4 py-3.5 border-b border-slate-100 active:bg-slate-100 ${
-          isSelected ? "bg-primary/5" : "bg-white"
-        }`}
-      >
-        {item.initials ? (
-          <View className="w-10 h-10 rounded-full bg-primary/10 items-center justify-center mr-3">
-            <Text className="text-base font-bold text-primary">{item.initials}</Text>
-          </View>
-        ) : null}
-        <View className="flex-1 mr-3">
-          <View className="flex-row items-center">
-            <Text
-              className={`text-[15px] ${
-                isSelected
-                  ? "font-bold text-primary"
-                  : "font-medium text-ink"
-              }`}
-              numberOfLines={1}
-            >
-              {item.label}
-            </Text>
-            {item.badge && (
-              <View className="ml-2 px-2 py-0.5 rounded-full bg-slate-100">
-                <Text className="text-[11px] font-semibold text-slate-600">
-                  {item.badge}
-                </Text>
-              </View>
-            )}
-          </View>
-          {item.sublabel ? (
-            <Text className="text-xs text-icon mt-0.5" numberOfLines={1}>
-              {item.sublabel}
-            </Text>
-          ) : null}
-        </View>
-
-        {isSelected ? (
-          <Ionicons name="checkmark-circle" size={20} color={colors.primary} />
-        ) : (
-          <Ionicons name="chevron-forward" size={16} color={colors.line} />
-        )}
-      </Pressable>
-    );
-  },
-);
-DropdownItemRow.displayName = "DropdownItemRow";
 
 const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   label,
@@ -103,96 +28,10 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
 }) => {
   // "Industry *" -> "Select industry"
   const prompt = placeholder ?? (label ? `Select ${label.replace(/\s*\*$/, "").toLowerCase()}` : "Select");
-  const [isOpen, setIsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const insets = useSafeAreaInsets();
-  const { height: windowHeight } = useWindowDimensions();
-
-  // Keyboard height only limits the sheet size; KeyboardLift moves the sheet
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
-
-  useEffect(() => {
-    if (!isOpen) {
-      setKeyboardHeight(0);
-      return;
-    }
-    const showSub = Keyboard.addListener("keyboardDidShow", (e) => setKeyboardHeight(e.endCoordinates?.height || 0));
-    const hideSub = Keyboard.addListener("keyboardDidHide", () => setKeyboardHeight(0));
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, [isOpen]);
-
-  // Calculate dynamic heights so the sheet and search bar never get pushed off-screen or overlapped
-  const maxSheetHeight = useMemo(() => {
-    if (keyboardHeight > 0) {
-      return Math.max(windowHeight - insets.top - keyboardHeight - 16, 260);
-    }
-    return Math.round(windowHeight * 0.82);
-  }, [windowHeight, insets.top, keyboardHeight]);
-
-  const maxListHeight = useMemo(() => {
-    if (keyboardHeight > 0) {
-      return Math.max(maxSheetHeight - 128, 140);
-    }
-    return Math.min(Math.round(windowHeight * 0.5), 380);
-  }, [maxSheetHeight, keyboardHeight, windowHeight]);
-
-  // Find currently selected option
-  const selectedOption = useMemo(() => {
-    if (value === undefined || value === null || value === "") return null;
-    return options.find((opt) => String(opt.value) === String(value)) || null;
-  }, [value, options]);
-
-  // Filter options based on search query
-  const filteredOptions = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return options;
-
-    return options.filter((opt) => {
-      const matchLabel = opt.label?.toLowerCase().includes(q);
-      const matchSub = opt.sublabel?.toLowerCase().includes(q);
-      const matchBadge = opt.badge?.toLowerCase().includes(q);
-      const matchVal = String(opt.value).toLowerCase().includes(q);
-      return matchLabel || matchSub || matchBadge || matchVal;
-    });
-  }, [options, searchQuery]);
-
-  const handleOpen = useCallback(() => {
-    if (disabled) return;
-    setSearchQuery("");
-    setIsOpen(true);
-  }, [disabled]);
-
-  const handleClose = useCallback(() => {
-    Keyboard.dismiss();
-    setIsOpen(false);
-    setSearchQuery("");
-  }, []);
-
-  const handleSelectItem = useCallback(
-    (item: DropdownOption) => {
-      Keyboard.dismiss();
-      onSelect(item);
-      handleClose();
-    },
-    [onSelect, handleClose],
-  );
-
-  const newTerm = searchQuery.trim();
-  const canCreate =
-    Boolean(newTerm) && !options.some((o) => o.label.toLowerCase() === newTerm.toLowerCase());
-
-  const handleClear = useCallback(
-    (e?: GestureResponderEvent) => {
-      e?.stopPropagation?.();
-      if (onClear) {
-        onClear();
-      }
-    },
-    [onClear],
-  );
+  const {
+    isOpen, searchQuery, setSearchQuery, insets, keyboardHeight, maxSheetHeight, maxListHeight,
+    selectedOption, filteredOptions, handleOpen, handleClose, handleSelectItem, newTerm, canCreate, handleClear,
+  } = useSearchableDropdown({ value, options, disabled, onSelect, onClear });
 
   const renderItem = useCallback(
     ({ item }: { item: DropdownOption }) => {
@@ -287,21 +126,21 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
         navigationBarTranslucent
       >
         <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
-        <View style={styles.modalRoot}>
+        <View style={dropdownStyles.modalRoot}>
           {/* Backdrop */}
           <Pressable
             style={StyleSheet.absoluteFill}
             onPress={handleClose}
             accessibilityLabel="Close dropdown"
           >
-            <View style={styles.backdrop} />
+            <View style={dropdownStyles.backdrop} />
           </Pressable>
 
-          <KeyboardLift style={styles.sheetContainer}>
+          <KeyboardLift style={dropdownStyles.sheetContainer}>
             {/* Bottom Sheet Modal */}
             <View
               style={[
-                styles.sheet,
+                dropdownStyles.sheet,
                 {
                   maxHeight: maxSheetHeight,
                   paddingBottom:
@@ -419,32 +258,5 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  modalRoot: {
-    flex: 1,
-    justifyContent: "flex-end",
-  },
-  sheetContainer: {
-    width: "100%",
-    justifyContent: "flex-end",
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.overlayStrong,
-  },
-  sheet: {
-    width: "100%",
-    backgroundColor: colors.white,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    overflow: "hidden",
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: -4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 20,
-  },
-});
 
 export default React.memo(SearchableDropdown);
