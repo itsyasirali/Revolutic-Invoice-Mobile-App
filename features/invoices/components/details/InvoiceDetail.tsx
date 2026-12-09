@@ -55,7 +55,7 @@ const InvoiceDetail: React.FC = () => {
   }
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       {/* Top Header */}
       <DetailPageHeader
         title="Invoice"
@@ -88,7 +88,7 @@ const InvoiceDetail: React.FC = () => {
       {/* Details Tab Content */}
       <KeyboardLift>
         <KeyboardScrollView
-          className="flex-1 bg-white"
+          className="flex-1 bg-background"
           contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
         >
           {/* Customer Profile Card */}

@@ -37,7 +37,7 @@ const PaymentList = () => {
 
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       <ListPageHeader title="Payments" onAddPress={handleOpenAdd} menu={menu} />
 
       {/* Search Bar */}
@@ -81,7 +81,7 @@ const PaymentList = () => {
       </View>
 
       {/* List */}
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-background">
         {loading && payments.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />

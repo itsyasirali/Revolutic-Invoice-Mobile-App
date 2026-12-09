@@ -69,7 +69,7 @@ const Settings: React.FC = () => {
     ]);
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       {/* Header */}
       <View className="flex-row items-center px-4 pb-2" style={{ paddingTop: insets.top + 12 }}>
         <Pressable onPress={handleBack} className="w-9 h-9 rounded-full items-center justify-center active:bg-slate-200 -ml-2" hitSlop={8}>

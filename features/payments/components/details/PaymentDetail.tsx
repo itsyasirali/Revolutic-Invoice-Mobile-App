@@ -48,7 +48,7 @@ const PaymentDetail: React.FC = () => {
   }
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       {/* Top Header */}
       <DetailPageHeader
         title="Payment"
@@ -79,7 +79,7 @@ const PaymentDetail: React.FC = () => {
 
       {/* Details content */}
       <ScrollView
-        className="flex-1 bg-white"
+        className="flex-1 bg-background"
         contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
       >
         {/* Customer Profile Card */}

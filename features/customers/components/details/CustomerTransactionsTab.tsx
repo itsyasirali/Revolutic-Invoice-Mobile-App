@@ -14,7 +14,7 @@ const CustomerTransactionsTab: React.FC<CustomerPaymentsTabProps & { invoices: C
   const { type, setType } = useTransactionType();
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       <FilterChips options={TRANSACTION_TYPES} value={type} onChange={setType} />
       {type === 'Invoices' ? (
         <CustomerInvoicesTab invoices={invoices} currency={props.currency} router={props.router} />

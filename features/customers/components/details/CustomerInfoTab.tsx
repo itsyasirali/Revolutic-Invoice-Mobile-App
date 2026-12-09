@@ -18,7 +18,7 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
     footer,
 }) => {
     return (
-        <ScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16 }}>
+        <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16 }}>
             {/* Profile Card */}
             <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
                 <View className="flex-row items-center mb-1">

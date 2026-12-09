@@ -32,7 +32,7 @@ const CustomerList = () => {
 
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       <ListPageHeader title="Customers" onAddPress={handleOpenAdd} menu={menu} />
 
 
@@ -79,7 +79,7 @@ const CustomerList = () => {
         </ScrollView>
       </View>
 
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-background">
         {loading && displayCustomers.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />

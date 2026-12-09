@@ -40,7 +40,7 @@ const ItemList: React.FC = () => {
 
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       <ListPageHeader title="Items" onAddPress={handleOpenAdd} menu={menu} />
 
 
@@ -87,7 +87,7 @@ const ItemList: React.FC = () => {
         </ScrollView>
       </View>
 
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-background">
         {loading && displayItems.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />

@@ -16,7 +16,7 @@ const OrganizationList = () => {
   const { router, organization, organizations, loading, searchQuery, setSearchQuery, refreshing, showAddForm, showContactForm, setShowContactForm, editingOrganization, setEditingOrganization, displayOrganizations, handleRefresh, handleOpen, handleAdd, closeOrganizationForm, handleDelete } = useOrganizationListScreen();
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       <ListPageHeader
         title="Organizations"
         onAddPress={handleAdd}
@@ -37,7 +37,7 @@ const OrganizationList = () => {
         />
       </View>
 
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-background">
         {loading && displayOrganizations.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />

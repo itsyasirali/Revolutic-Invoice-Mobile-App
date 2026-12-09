@@ -43,7 +43,7 @@ const OrganizationDetails: React.FC = () => {
   };
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       <DetailPageHeader title={data.name} onBack={handleBack} onEdit={() => setShowEditForm(true)} />
 
       {/* Header stats section */}
@@ -56,7 +56,7 @@ const OrganizationDetails: React.FC = () => {
         </View>
       </View>
 
-      <ScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16 }}>
+      <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16 }}>
         {/* Profile Card */}
         <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
           <View className="flex-row items-center mb-1">

@@ -9,7 +9,7 @@ const CustomerInvoicesTab: React.FC<CustomerInvoicesTabProps> = ({
     router,
 }) => {
     return (
-        <View className="flex-1 bg-white">
+        <View className="flex-1 bg-background">
             <FlatList
                 data={invoices}
                 keyExtractor={(item) => String(item.id)}

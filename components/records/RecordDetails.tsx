@@ -24,7 +24,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
   }
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       <DetailPageHeader
         title={p.title}
         onBack={p.onBack}
@@ -44,7 +44,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
       </View>
 
       <KeyboardLift>
-        <KeyboardScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16 }}>
+        <KeyboardScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16 }}>
           <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
             <View className="flex-row items-center mb-1">
               <Ionicons name={p.icon} size={20} color={colors.muted} />

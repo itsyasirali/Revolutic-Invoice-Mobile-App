@@ -20,7 +20,7 @@ const ReportsScreen: React.FC = () => {
   const { insets, openSidebar, range, setRange, tab, setTab, pickerOpen, setPickerOpen, data, loading, refreshing, load, cur, money, s, rangeLabel, collectionRate, maxAging, totalExpenses, maxCustomer, billablePct, profitPositive } = useReportsScreen();
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background">
       {/* Header */}
       <View className="px-4 pb-2 bg-white" style={{ paddingTop: insets.top + 3 }}>
         <View className="flex-row items-center h-12">
