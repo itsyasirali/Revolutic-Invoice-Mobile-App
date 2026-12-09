@@ -12,9 +12,9 @@ const ReportTabs: React.FC<{ tab: string; onChange: (key: string) => void }> = (
           <Pressable
             key={t.key}
             onPress={() => onChange(t.key)}
-            className={`px-4 pt-3.5 pb-3 border-b-2 ${active ? 'border-primary' : 'border-transparent'}`}
+            className={`px-5 pt-5 pb-4 border-b-2 ${active ? 'border-primary' : 'border-transparent'}`}
           >
-            <Text className={`text-[15px] font-semibold ${active ? 'text-primary' : 'text-muted'}`}>{t.label}</Text>
+            <Text className={`text-[17px] font-semibold ${active ? 'text-primary' : 'text-muted'}`}>{t.label}</Text>
           </Pressable>
         );
       })}
