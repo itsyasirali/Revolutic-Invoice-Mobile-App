@@ -65,9 +65,9 @@ const StandardModal: React.FC<StandardModalProps> = ({
                         </Pressable>
 
                         <Animated.View style={[styles.motion, height !== 'auto' ? { height } : {}, sheetMotion]}>
-                            <KeyboardLift style={styles.sheet}>
+                            <KeyboardLift style={[styles.sheet, height === 'auto' ? {} : styles.fill]}>
                                 {/* The sheet reaches the screen edge, so keep content above the system navigation bar */}
-                                <View style={[styles.content, { paddingBottom: insets.bottom }]}>
+                                <View style={[styles.content, height === 'auto' ? {} : styles.fill, { paddingBottom: insets.bottom }]}>
                                     {children}
                                 </View>
                                 <GestureDetector gesture={swipeDown}>
@@ -99,8 +99,10 @@ const styles = StyleSheet.create({
     motion: {
         width: '100%',
     },
-    sheet: {
+    fill: {
         flex: 1,
+    },
+    sheet: {
         width: '100%',
         backgroundColor: colors.white,
         borderTopLeftRadius: 24,
@@ -112,9 +114,7 @@ const styles = StyleSheet.create({
         shadowRadius: 12,
         elevation: 16,
     },
-    content: {
-        flex: 1,
-    },
+    content: {},
     handleZone: {
         position: 'absolute',
         top: 0,
