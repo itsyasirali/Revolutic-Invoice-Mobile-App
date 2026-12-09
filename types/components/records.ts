@@ -59,9 +59,11 @@ export interface DetailPageHeaderProps {
 
 export interface ListPageHeaderProps {
   title: string;
-  onAddPress: () => void;
+  onAddPress?: () => void;
   addLabel?: string;
-  /** The "..." menu (sort, import, export, refresh), shown next to the add button. */
+  /** Extra controls shown on the right, before the add button */
+  actions?: React.ReactNode;
+  /** The sort menu, shown next to the add button. */
   menu?: ListMenuProps;
   showBackButton?: boolean;
   onBackPress?: () => void;

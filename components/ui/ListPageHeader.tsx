@@ -12,6 +12,7 @@ const ListPageHeader: React.FC<ListPageHeaderProps> = ({
   title,
   onAddPress,
   addLabel,
+  actions,
   menu,
   showBackButton = true,
   onBackPress,
@@ -52,15 +53,18 @@ const ListPageHeader: React.FC<ListPageHeaderProps> = ({
         </Text>
       </View>
       <View className="flex-row items-center">
-      <Pressable
-        onPress={onAddPress}
-        accessibilityRole="button"
-        accessibilityLabel={addLabel || `Add ${title}`}
-        className={`h-10 rounded-md bg-primary items-center justify-center shadow-sm ${addLabel ? 'flex-row px-3 gap-1.5' : 'w-10'}`}
-      >
-        <MaterialIcons name="add" size={20} color="white" />
-        {!!addLabel && <Text className="text-white text-xs font-semibold">{addLabel}</Text>}
-      </Pressable>
+      {actions}
+      {onAddPress && (
+        <Pressable
+          onPress={onAddPress}
+          accessibilityRole="button"
+          accessibilityLabel={addLabel || `Add ${title}`}
+          className={`h-10 rounded-md bg-primary items-center justify-center shadow-sm ${addLabel ? 'flex-row px-3 gap-1.5' : 'w-10'}`}
+        >
+          <MaterialIcons name="add" size={20} color="white" />
+          {!!addLabel && <Text className="text-white text-xs font-semibold">{addLabel}</Text>}
+        </Pressable>
+      )}
       {menu && <ListMenu menu={menu} />}
       </View>
     </View>

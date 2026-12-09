@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, RefreshControl, Modal } from 'react-native';
-import { MaterialIcons, Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
+import ListPageHeader from '@/components/ui/ListPageHeader';
 import MonthChart from '@/features/reports/components/MonthChart';
 import { TABS, RANGES } from '@/features/reports/helpers/constants';
 import { colors as palette } from '@/lib/colors';
@@ -17,31 +18,23 @@ const GREEN = palette.success;
 const AMBER = palette.warning;
 
 const ReportsScreen: React.FC = () => {
-  const { insets, openSidebar, range, setRange, tab, setTab, pickerOpen, setPickerOpen, data, loading, refreshing, load, cur, money, s, rangeLabel, collectionRate, maxAging, totalExpenses, maxCustomer, billablePct, profitPositive } = useReportsScreen();
+  const { insets, range, setRange, tab, setTab, pickerOpen, setPickerOpen, data, loading, refreshing, load, cur, money, s, rangeLabel, collectionRate, maxAging, totalExpenses, maxCustomer, billablePct, profitPositive } = useReportsScreen();
 
   return (
     <View className="flex-1 bg-background">
-      {/* Header */}
-      <View className="px-4 pb-2 bg-white" style={{ paddingTop: insets.top + 3 }}>
-        <View className="flex-row items-center h-12">
-          <Pressable
-            onPress={openSidebar}
-            className="mr-2.5 p-1.5 -ml-1.5 rounded-full active:bg-slate-200"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <MaterialIcons name="menu" size={24} color={palette.ink} />
-          </Pressable>
-          <Text className="text-2xl font-bold text-ink flex-1">Reports</Text>
+      <ListPageHeader
+        title="Reports"
+        actions={
           <Pressable
             onPress={() => setPickerOpen(true)}
-            className="flex-row items-center bg-white border border-slate-200 rounded-md px-3 py-2 active:bg-slate-50"
+            className="flex-row items-center bg-white border border-slate-200 rounded-md px-3 h-10 active:bg-slate-50"
           >
             <Ionicons name="calendar-outline" size={16} color={BLUE} />
             <Text className="text-sm font-semibold text-slate-700 mx-2">{rangeLabel}</Text>
             <Ionicons name="chevron-down" size={14} color={palette.icon} />
           </Pressable>
-        </View>
-      </View>
+        }
+      />
 
       {/* Tabs (same look as the list filter tabs) */}
       <View className="bg-background border-b border-slate-200 w-full">
