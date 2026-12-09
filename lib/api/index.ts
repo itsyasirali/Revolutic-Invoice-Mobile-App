@@ -9,6 +9,8 @@ import clearStoredActiveOrgId from '@/lib/native/activeOrg/clearStoredActiveOrgI
 
 // Configure axios defaults
 axios.defaults.baseURL = IP;
+// A slow or unreachable server must not hold the app on the splash screen
+axios.defaults.timeout = 15000;
 axios.defaults.headers.common['Content-Type'] = 'application/json';
 // Tells the API to include the session token in sign-in responses
 axios.defaults.headers.common['x-client'] = 'mobile';

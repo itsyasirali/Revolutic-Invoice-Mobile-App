@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { DeviceEventEmitter } from 'react-native';
 import axios from '@/lib/api';
+import getStoredToken from '@/lib/native/authToken/getStoredToken';
 import updateCachedOrganization from '@/components/providers/OrganizationContext/updateCachedOrganization';
 import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
 import type { User, UseProfileReturn } from '@/features/auth/types/hooks';
@@ -22,6 +23,14 @@ const useProfile = (): UseProfileReturn => {
                 setLoading(true);
             }
             setError(null);
+
+            // No saved session: signed out, no request needed
+            if (!(await getStoredToken())) {
+                state.cachedUser = null;
+                state.hasFetchedProfileOnce = true;
+                setUser(null);
+                return;
+            }
 
             // Every screen mounts this hook; share one request between them.
             state.inflightProfile = state.inflightProfile ?? axios.get('/api/auth/me').finally(() => {
