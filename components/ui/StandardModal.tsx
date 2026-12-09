@@ -1,10 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Modal, View, Pressable, StyleSheet } from 'react-native';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import KeyboardLift from '@/components/ui/KeyboardLift';
 import { colors } from '@/lib/colors';
 import type { StandardModalProps } from '@/types/components/ui';
+
+const DISMISS_DISTANCE = 120;
+const DISMISS_VELOCITY = 800;
 
 const StandardModal: React.FC<StandardModalProps> = ({
     visible,
@@ -14,6 +19,27 @@ const StandardModal: React.FC<StandardModalProps> = ({
     height = '94%',
 }) => {
     const insets = useSafeAreaInsets();
+    const translateY = useSharedValue(0);
+
+    useEffect(() => {
+        if (visible) translateY.value = 0;
+    }, [visible, translateY]);
+
+    // Swiping the top handle down closes the sheet; a short drag springs back
+    const swipeDown = Gesture.Pan()
+        .activeOffsetY(8)
+        .onUpdate((event) => {
+            translateY.value = Math.max(0, event.translationY);
+        })
+        .onEnd((event) => {
+            if (event.translationY > DISMISS_DISTANCE || event.velocityY > DISMISS_VELOCITY) {
+                runOnJS(onClose)();
+                return;
+            }
+            translateY.value = withSpring(0);
+        });
+
+    const sheetMotion = useAnimatedStyle(() => ({ transform: [{ translateY: translateY.value }] }));
 
     return (
         <Modal
@@ -24,33 +50,44 @@ const StandardModal: React.FC<StandardModalProps> = ({
             navigationBarTranslucent
             transparent={true}
         >
-            {/* A Modal is its own window, so it needs its own keyboard provider */}
-            <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
-                <View style={styles.overlay}>
-                    {/* Independent Backdrop: tapping outside closes modal */}
-                    <Pressable
-                        style={StyleSheet.absoluteFill}
-                        onPress={onClose}
-                        accessibilityRole="button"
-                        accessibilityLabel="Close modal"
-                    >
-                        <View style={styles.backdrop} />
-                    </Pressable>
+            {/* A Modal is its own window, so it needs its own gesture root and keyboard provider */}
+            <GestureHandlerRootView style={styles.root}>
+                <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
+                    <View style={styles.overlay}>
+                        {/* Independent Backdrop: tapping outside closes modal */}
+                        <Pressable
+                            style={StyleSheet.absoluteFill}
+                            onPress={onClose}
+                            accessibilityRole="button"
+                            accessibilityLabel="Close modal"
+                        >
+                            <View style={styles.backdrop} />
+                        </Pressable>
 
-                    {/* Modal Sheet Container */}
-                    <KeyboardLift style={[styles.sheet, height !== 'auto' ? { height } : {}]}>
-                        {/* The sheet reaches the screen edge, so keep content above the system navigation bar */}
-                        <View style={[styles.content, { paddingBottom: insets.bottom }]}>
-                            {children}
-                        </View>
-                    </KeyboardLift>
-                </View>
-            </KeyboardProvider>
+                        <Animated.View style={[styles.motion, height !== 'auto' ? { height } : {}, sheetMotion]}>
+                            <KeyboardLift style={styles.sheet}>
+                                {/* The sheet reaches the screen edge, so keep content above the system navigation bar */}
+                                <View style={[styles.content, { paddingBottom: insets.bottom }]}>
+                                    {children}
+                                </View>
+                                <GestureDetector gesture={swipeDown}>
+                                    <View style={styles.handleZone} accessibilityLabel="Swipe down to close">
+                                        <View style={styles.handle} />
+                                    </View>
+                                </GestureDetector>
+                            </KeyboardLift>
+                        </Animated.View>
+                    </View>
+                </KeyboardProvider>
+            </GestureHandlerRootView>
         </Modal>
     );
 };
 
 const styles = StyleSheet.create({
+    root: {
+        flex: 1,
+    },
     overlay: {
         flex: 1,
         justifyContent: 'flex-end',
@@ -59,7 +96,11 @@ const styles = StyleSheet.create({
         ...StyleSheet.absoluteFillObject,
         backgroundColor: colors.overlay,
     },
+    motion: {
+        width: '100%',
+    },
     sheet: {
+        flex: 1,
         width: '100%',
         backgroundColor: colors.white,
         borderTopLeftRadius: 24,
@@ -73,6 +114,21 @@ const styles = StyleSheet.create({
     },
     content: {
         flex: 1,
+    },
+    handleZone: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: 28,
+        alignItems: 'center',
+        paddingTop: 8,
+    },
+    handle: {
+        width: 40,
+        height: 4,
+        borderRadius: 2,
+        backgroundColor: colors.line,
     },
 });
 
