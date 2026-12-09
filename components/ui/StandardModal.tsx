@@ -1,5 +1,6 @@
 import React from 'react';
 import { Modal, View, Pressable, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import KeyboardLift from '@/components/ui/KeyboardLift';
 import { colors } from '@/lib/colors';
@@ -12,6 +13,8 @@ const StandardModal: React.FC<StandardModalProps> = ({
     animationType = 'slide',
     height = '94%',
 }) => {
+    const insets = useSafeAreaInsets();
+
     return (
         <Modal
             visible={visible}
@@ -36,7 +39,8 @@ const StandardModal: React.FC<StandardModalProps> = ({
 
                     {/* Modal Sheet Container */}
                     <KeyboardLift style={[styles.sheet, height !== 'auto' ? { height } : {}]}>
-                        <View style={styles.content}>
+                        {/* The sheet reaches the screen edge, so keep content above the system navigation bar */}
+                        <View style={[styles.content, { paddingBottom: insets.bottom }]}>
                             {children}
                         </View>
                     </KeyboardLift>
