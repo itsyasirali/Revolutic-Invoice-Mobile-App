@@ -23,13 +23,13 @@ const DetailPageHeader: React.FC<DetailPageHeaderProps> = ({
       <View className="flex-row items-center flex-1 h-12 mr-2">
         <Pressable
           onPress={onBack}
-          className="mr-3 p-2 -ml-2"
+          className="mr-2.5 p-1.5 -ml-1.5 rounded-full active:bg-slate-200"
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
           <MaterialIcons name="arrow-back" size={24} color={colors.ink} />
         </Pressable>
         <Text
-          className="text-2xl font-normal text-ink flex-1"
+          className="text-2xl font-bold text-ink flex-1"
           numberOfLines={1}
         >
           {title}

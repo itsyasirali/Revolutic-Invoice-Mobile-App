@@ -1,4 +1,5 @@
-import { View, Text, Pressable, ActivityIndicator, SafeAreaView } from "react-native";
+import { View, Text, Pressable, ActivityIndicator } from "react-native";
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { Ionicons } from '@expo/vector-icons';
 import usePaymentPreview from "@/features/payments/hooks/preview/usePaymentPreview";
 import { colors } from '@/lib/colors';
@@ -39,23 +40,23 @@ const PaymentPreview = () => {
     }
 
     return (
-        <SafeAreaView className="flex-1 bg-white">
+        <View className="flex-1 bg-white">
             {/* Header */}
-            <View className="bg-white px-4 py-3 pt-8 border-b border-slate-200 flex-row justify-between items-center shadow-sm z-10">
-                <Pressable onPress={goBack}>
-                    <Ionicons name="arrow-back" size={24} color={colors.black} />
-                </Pressable>
-                <Text className="font-bold text-lg text-ink">Payment Preview</Text>
-                {isDraft ? (
-                    <Pressable onPress={handleSave}>
-                        <Text className="text-primary font-bold">Save</Text>
-                    </Pressable>
-                ) : (
-                    <Pressable onPress={handleEdit} disabled={isDraft}>
-                        <Text className="text-primary font-bold">Edit</Text>
-                    </Pressable>
-                )}
-            </View>
+            <DetailPageHeader title="Payment Preview" onBack={goBack}
+              rightAction={
+                <>
+                  {isDraft ? (
+                  <Pressable onPress={handleSave}>
+                  <Text className="text-primary font-bold">Save</Text>
+                  </Pressable>
+                  ) : (
+                  <Pressable onPress={handleEdit} disabled={isDraft}>
+                  <Text className="text-primary font-bold">Edit</Text>
+                  </Pressable>
+                  )}
+                </>
+              }
+            />
 
             <PreviewTemplatePicker templateId={displayPayment.templateId} onChange={selectTemplate} />
 
@@ -81,7 +82,7 @@ const PaymentPreview = () => {
                     <Text className="font-bold text-white ml-2">Send Receipt</Text>
                 </Pressable>
             </View>
-        </SafeAreaView>
+        </View>
     );
 };
 

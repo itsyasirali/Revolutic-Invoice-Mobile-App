@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, Pressable, ActivityIndicator, SafeAreaView } from "react-native";
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
+import { View, Text, Pressable, ActivityIndicator } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
 import useInvoicePreview from "@/features/invoices/hooks/preview/useInvoicePreview";
 import DownloadPopIn from "@/components/ui/DownloadPopIn";
@@ -43,17 +44,17 @@ const PreviewScreen = () => {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <View className="flex-1 bg-white">
       {/* Header */}
-      <View className="bg-white px-4 py-3 pt-12 border-b border-slate-200 flex-row justify-between items-center shadow-sm z-10">
-        <Pressable onPress={handleGoBack}>
-          <Ionicons name="arrow-back" size={24} color={colors.black} />
-        </Pressable>
-        <Text className="font-bold text-lg text-ink">Preview</Text>
-        <Pressable onPress={handleSaveDraft} disabled={isSaving}>
-          <Text className="text-primary font-bold">{isSaving ? 'Saving...' : 'Save'}</Text>
-        </Pressable>
-      </View>
+      <DetailPageHeader title="Preview" onBack={handleGoBack}
+        rightAction={
+          <>
+            <Pressable onPress={handleSaveDraft} disabled={isSaving}>
+            <Text className="text-primary font-bold">{isSaving ? 'Saving...' : 'Save'}</Text>
+            </Pressable>
+          </>
+        }
+      />
 
       <PreviewTemplatePicker templateId={displayInvoice.templateId} onChange={selectTemplate} />
 
@@ -87,7 +88,7 @@ const PreviewScreen = () => {
         fileName={downloadFileName}
         onHide={handleCloseDownloadPopIn}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 

@@ -1,15 +1,14 @@
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import InputField from '@/components/ui/InputField';
 import useCustomerStatementEmail from '@/features/customers/hooks/statement/useCustomerStatementEmail';
 import { colors } from '@/lib/colors';
 
 /** Email composer for a customer statement: recipients, subject and message (the PDF is always attached). */
 const CustomerStatementEmail = () => {
-  const insets = useSafeAreaInsets();
   const { router, statement, loading, to, setTo, newTo, setNewTo, cc, setCc, bcc, setBcc, subject, setSubject, message, setMessage, sending, addTo, send } =
     useCustomerStatementEmail();
 
@@ -23,15 +22,15 @@ const CustomerStatementEmail = () => {
 
   return (
     <View className="flex-1 bg-white">
-      <View className="flex-row items-center justify-between px-4 pb-3 border-b border-gray-200" style={{ paddingTop: insets.top + 8 }}>
-        <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Ionicons name="arrow-back" size={24} color={colors.black} />
-        </Pressable>
-        <Text className="text-xl font-bold">Email Statement</Text>
-        <Pressable onPress={send} disabled={sending || !statement.hasData} hitSlop={8} className={statement.hasData ? '' : 'opacity-40'}>
-          {sending ? <ActivityIndicator size="small" color={colors.primary} /> : <Text className="text-primary font-bold text-base">Send</Text>}
-        </Pressable>
-      </View>
+      <DetailPageHeader title="Email Statement" onBack={() => router.back()}
+        rightAction={
+          <>
+            <Pressable onPress={send} disabled={sending || !statement.hasData} hitSlop={8} className={statement.hasData ? '' : 'opacity-40'}>
+            {sending ? <ActivityIndicator size="small" color={colors.primary} /> : <Text className="text-primary font-bold text-base">Send</Text>}
+            </Pressable>
+          </>
+        }
+      />
 
       <KeyboardScrollView className="flex-1 bg-white" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View className="bg-white rounded-md border border-slate-200 p-4 mb-4">

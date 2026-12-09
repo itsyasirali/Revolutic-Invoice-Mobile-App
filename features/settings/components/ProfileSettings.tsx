@@ -1,4 +1,5 @@
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,7 +19,6 @@ const ProfileSettings: React.FC = () => {
     setName,
     email,
     setEmail,
-    insets,
     handleBack,
     handleSave,
   } = useProfileSettingsForm();
@@ -26,18 +26,7 @@ const ProfileSettings: React.FC = () => {
 
   return (
     <View className="flex-1 bg-white">
-      <View
-        className="flex-row items-center px-4 pb-2"
-        style={{ paddingTop: insets.top + 12 }}
-      >
-        <Pressable
-          onPress={handleBack}
-          className="w-9 h-9 rounded-full items-center justify-center active:bg-slate-100 -ml-2"
-        >
-          <Ionicons name="arrow-back" size={22} color={colors.ink} />
-        </Pressable>
-        <Text className="text-xl font-bold text-ink ml-2">Profile Information</Text>
-      </View>
+      <DetailPageHeader title="Profile Information" onBack={handleBack} />
 
       {loading && !user ? (
         <View className="flex-1 items-center justify-center">

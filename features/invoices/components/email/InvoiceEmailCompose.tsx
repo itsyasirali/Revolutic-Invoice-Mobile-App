@@ -1,4 +1,5 @@
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import React from 'react';
 import { View, Text, TextInput, Pressable, SafeAreaView, ActivityIndicator, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,11 +27,11 @@ const InvoiceEmailCompose = () => {
 
     if (loading) {
         return (
-            <SafeAreaView className="flex-1 bg-white">
+            <View className="flex-1 bg-white">
                 <View className="flex-1 justify-center items-center">
                     <ActivityIndicator size="large" color={colors.primary} />
                 </View>
-            </SafeAreaView>
+            </View>
         );
     }
 
@@ -51,20 +52,19 @@ const InvoiceEmailCompose = () => {
         <SafeAreaView className="flex-1 bg-white">
             <View style={{ flex: 1 }}>
                 {/* Header */}
-                <View className="flex-row items-center justify-between px-4 pt-8 py-3 border-b border-gray-200">
-                    <Pressable onPress={handleGoBack}>
-                        <Ionicons name="arrow-back" size={24} color={colors.black} />
-                    </Pressable>
-
-                    <Text className="text-xl font-bold">Email</Text>
-                    <Pressable onPress={handleSend} disabled={sending}>
-                        {sending ? (
-                            <ActivityIndicator size="small" color={colors.primary} />
-                        ) : (
-                            <Ionicons name="send" size={24} color={colors.primary} />
-                        )}
-                    </Pressable>
-                </View>
+                <DetailPageHeader title="Email" onBack={handleGoBack}
+                  rightAction={
+                    <>
+                      <Pressable onPress={handleSend} disabled={sending}>
+                      {sending ? (
+                      <ActivityIndicator size="small" color={colors.primary} />
+                      ) : (
+                      <Ionicons name="send" size={24} color={colors.primary} />
+                      )}
+                      </Pressable>
+                    </>
+                  }
+                />
 
 
                 <KeyboardScrollView

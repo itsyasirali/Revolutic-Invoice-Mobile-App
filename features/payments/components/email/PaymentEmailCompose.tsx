@@ -1,4 +1,5 @@
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import React from 'react';
 import { View, Text, Pressable, ScrollView, SafeAreaView, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
@@ -56,17 +57,17 @@ const PaymentEmailCompose = () => {
     }
 
     return (
-        <SafeAreaView className="flex-1 bg-white">
+        <View className="flex-1 bg-white">
             <View style={{ flex: 1 }}>
-                <View className="flex-row items-center justify-between px-4 pt-8 py-3 border-b border-slate-200 bg-white">
-                    <Pressable onPress={handleGoBack}>
-                        <Ionicons name="arrow-back" size={24} color={colors.ink} />
-                    </Pressable>
-                    <Text className="text-xl font-bold text-ink">Email Receipt</Text>
-                    <Pressable onPress={handleSend} disabled={sending}>
-                        {sending ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="send" size={24} color={colors.primary} />}
-                    </Pressable>
-                </View>
+                <DetailPageHeader title="Email Receipt" onBack={handleGoBack}
+                  rightAction={
+                    <>
+                      <Pressable onPress={handleSend} disabled={sending}>
+                      {sending ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="send" size={24} color={colors.primary} />}
+                      </Pressable>
+                    </>
+                  }
+                />
 
                 <KeyboardScrollView className="flex-1 bg-white" contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}>
                     {/* To Recipients */}
@@ -175,7 +176,7 @@ const PaymentEmailCompose = () => {
                     </View>
                 </StandardModal>
             </View>
-        </SafeAreaView>
+        </View>
     );
 };
 

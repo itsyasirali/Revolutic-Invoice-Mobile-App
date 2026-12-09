@@ -1,4 +1,5 @@
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,7 +11,7 @@ import useQuoteEmail from '@/features/quotes/hooks/email/useQuoteEmail';
 /** Email composer for a quote: recipients, subject, message and the PDF toggle. */
 
 const QuoteEmail = () => {
-  const { loading, router, insets, quote, to, setTo, newTo, setNewTo, cc, setCc, bcc, setBcc, subject, setSubject, message, setMessage, attachPDF, setAttachPDF, sending, addTo, send } = useQuoteEmail();
+  const { loading, router, quote, to, setTo, newTo, setNewTo, cc, setCc, bcc, setBcc, subject, setSubject, message, setMessage, attachPDF, setAttachPDF, sending, addTo, send } = useQuoteEmail();
 
   if (loading && !quote) {
     return (
@@ -22,15 +23,15 @@ const QuoteEmail = () => {
 
   return (
     <View className="flex-1 bg-white">
-      <View className="flex-row items-center justify-between px-4 pb-3 border-b border-gray-200" style={{ paddingTop: insets.top + 8 }}>
-        <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Ionicons name="arrow-back" size={24} color={colors.black} />
-        </Pressable>
-        <Text className="text-xl font-bold">Email Quote</Text>
-        <Pressable onPress={send} disabled={sending} hitSlop={8}>
-          {sending ? <ActivityIndicator size="small" color={colors.primary} /> : <Text className="text-primary font-bold text-base">Send</Text>}
-        </Pressable>
-      </View>
+      <DetailPageHeader title="Email Quote" onBack={() => router.back()}
+        rightAction={
+          <>
+            <Pressable onPress={send} disabled={sending} hitSlop={8}>
+            {sending ? <ActivityIndicator size="small" color={colors.primary} /> : <Text className="text-primary font-bold text-base">Send</Text>}
+            </Pressable>
+          </>
+        }
+      />
 
       <KeyboardScrollView className="flex-1 bg-white" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View className="bg-white rounded-md border border-slate-200 p-4 mb-4">

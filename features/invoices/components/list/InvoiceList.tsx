@@ -76,7 +76,7 @@ const InvoiceList = () => {
                               return (
                                   <Pressable
                                       onPress={() => handleInvoicePress(item)}
-                                      className="bg-white px-4 py-4 border-b border-slate-200"
+                                      className="bg-white px-5 py-4 border-b border-slate-200"
                                   >
                                       <View className="flex-row items-center justify-between mb-3">
                                           <View className="flex-row items-center flex-1">

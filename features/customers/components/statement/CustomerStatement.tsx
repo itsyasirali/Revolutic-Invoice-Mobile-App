@@ -1,8 +1,8 @@
 import React from 'react';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StatementTable from '@/features/customers/components/statement/StatementTable';
 import DateTimeField from '@/components/ui/DateTimeField';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
@@ -15,7 +15,6 @@ import { colors } from '@/lib/colors';
 /** Statement of account: pick a period, review the ledger, download the PDF or email it. */
 const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) => {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams();
   // Inside the customer's tabs the id is passed in and there is no screen header
   const customerId = embeddedId ?? (Array.isArray(id) ? id[0] : id);
@@ -49,15 +48,15 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
       {embeddedId ? (
         hasData && <View className="flex-row justify-end px-4 py-3 border-b border-gray-200">{actions}</View>
       ) : (
-        <View className="flex-row items-center justify-between px-4 pb-3 border-b border-gray-200" style={{ paddingTop: insets.top + 8 }}>
-          <Pressable onPress={() => router.back()} hitSlop={8}>
-            <Ionicons name="arrow-back" size={24} color={colors.black} />
-          </Pressable>
-          <Text className="text-xl font-bold">Statement</Text>
-          <View className="flex-row items-center min-w-6">
-            {actions}
-          </View>
-        </View>
+        <DetailPageHeader title="Statement" onBack={() => router.back()}
+          rightAction={
+            <>
+              <View className="flex-row items-center min-w-6">
+              {actions}
+              </View>
+            </>
+          }
+        />
       )}
 
       <ScrollView className="flex-1 bg-white" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">

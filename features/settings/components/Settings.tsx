@@ -1,4 +1,5 @@
 import React from 'react';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -55,7 +56,6 @@ const Settings: React.FC = () => {
     loading,
     loggingOut,
     displayName,
-    insets,
     handleBack,
     handleGoProfile,
     handleGoPassword,
@@ -71,12 +71,7 @@ const Settings: React.FC = () => {
   return (
     <View className="flex-1 bg-background">
       {/* Header */}
-      <View className="flex-row items-center px-4 pb-2" style={{ paddingTop: insets.top + 12 }}>
-        <Pressable onPress={handleBack} className="w-9 h-9 rounded-full items-center justify-center active:bg-slate-200 -ml-2" hitSlop={8}>
-          <Ionicons name="arrow-back" size={22} color={colors.ink} />
-        </Pressable>
-        <Text className="text-2xl font-bold text-ink ml-2">Settings</Text>
-      </View>
+      <DetailPageHeader title="Settings" onBack={handleBack} />
 
       {loading && !user ? (
         <View className="flex-1 items-center justify-center">

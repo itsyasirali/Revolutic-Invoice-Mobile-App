@@ -1,4 +1,5 @@
 import React from 'react';
+import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import DownloadPopIn from '@/components/ui/DownloadPopIn';
@@ -33,13 +34,7 @@ const QuotePreview = () => {
 
   return (
     <View className="flex-1 bg-white">
-      <View className="bg-white px-4 pb-3 border-b border-slate-200 flex-row justify-between items-center" style={{ paddingTop: insets.top + 8 }}>
-        <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Ionicons name="arrow-back" size={24} color={colors.black} />
-        </Pressable>
-        <Text className="font-bold text-lg text-ink">{quote.quoteNumber}</Text>
-        <View className="w-6" />
-      </View>
+      <DetailPageHeader title={quote.quoteNumber} onBack={() => router.back()} />
 
       <PreviewTemplatePicker templateId={quote.templateId} onChange={selectTemplate} />
 

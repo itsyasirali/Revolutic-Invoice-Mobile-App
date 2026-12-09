@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 
 /** Card shell shared by the Projects, Expenses and Quotes lists. */
 const RecordCard: React.FC<{
@@ -10,7 +10,7 @@ const RecordCard: React.FC<{
   badge?: { label: string; bg: string; border: string; text: string };
   stats: { label: string; value: string }[];
 }> = ({ onPress, initial, title, subtitle, badge, stats }) => (
-  <Pressable onPress={onPress} className="bg-white px-4 py-4 border-b border-slate-200">
+  <Pressable onPress={onPress} className="bg-white px-5 py-4 border-b border-slate-200">
     <View className="flex-row items-center justify-between mb-3">
       <View className="flex-row items-center flex-1 pr-2">
         <View className="w-12 h-12 items-center justify-center rounded-full mr-3 bg-primary/10">
