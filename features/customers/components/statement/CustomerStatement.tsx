@@ -36,7 +36,7 @@ const CustomerStatement: React.FC<{ embeddedId?: string }> = ({ embeddedId }) =>
             {downloading ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="download-outline" size={24} color={colors.primary} />}
           </Pressable>
           <Pressable
-            onPress={() => router.push({ pathname: '/customers/statement-email' as any, params: { id: String(customerId), range, from, to } })}
+            onPress={() => router.push({ pathname: '/customers/statement-email', params: { id: String(customerId), range, from, to } })}
             hitSlop={8}
           >
             <Ionicons name="mail-outline" size={24} color={colors.primary} />

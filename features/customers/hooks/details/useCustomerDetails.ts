@@ -1,12 +1,13 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Linking, Alert } from 'react-native';
-import { Customer } from '@/features/customers/types/customer';
+import type { Customer, CustomerInvoice } from '@/features/customers/types/customer';
 import axios from '@/lib/api';
 import useCustomerDelete from '@/features/customers/hooks/actions/useCustomerDelete';
 import updateCustomerInCache from '@/features/customers/hooks/list/useCustomerList/updateCustomerInCache';
 import confirmDelete from '@/lib/utils/confirmDelete';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 const useCustomerDetails = () => {
     const { id, customer } = useLocalSearchParams();
@@ -87,9 +88,9 @@ const useCustomerDetails = () => {
         setShowEditForm(false);
     }, []);
 
-    const handleCreateInvoice = useCallback((newInvoice: any) => {
+    const handleCreateInvoice = useCallback((newInvoice?: RawInvoiceDoc) => {
         if (newInvoice && customerData) {
-            const updatedInvoices = [newInvoice, ...(customerData.invoices || [])];
+            const updatedInvoices = [newInvoice as CustomerInvoice, ...(customerData.invoices || [])];
             setCustomerData({ ...customerData, invoices: updatedInvoices });
             Alert.alert('Success', 'Invoice created successfully');
         }
@@ -98,16 +99,16 @@ const useCustomerDetails = () => {
 
     // Derived sorted data for views
     const invoices = useMemo(() => {
-        return [...(customerData?.invoices || [])].sort((a: any, b: any) => {
-            const dateA = new Date(a.dueDate || a.invoiceDate || a.createdAt || a.date).getTime();
-            const dateB = new Date(b.dueDate || b.invoiceDate || b.createdAt || b.date).getTime();
+        return [...(customerData?.invoices || [])].sort((a, b) => {
+            const dateA = new Date(a.dueDate || a.invoiceDate || a.createdAt || a.date || '').getTime();
+            const dateB = new Date(b.dueDate || b.invoiceDate || b.createdAt || b.date || '').getTime();
             return dateB - dateA;
         });
     }, [customerData?.invoices]);
 
     const payments = useMemo(() => {
         return [...(customerData?.payments || [])].sort(
-            (a: any, b: any) => new Date(b.paymentDate).getTime() - new Date(a.paymentDate).getTime()
+            (a, b) => new Date(b.paymentDate).getTime() - new Date(a.paymentDate).getTime()
         );
     }, [customerData?.payments]);
 

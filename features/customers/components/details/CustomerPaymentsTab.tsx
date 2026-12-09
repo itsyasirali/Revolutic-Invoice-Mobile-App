@@ -15,7 +15,7 @@ const CustomerPaymentsTab: React.FC<CustomerPaymentsTabProps> = ({
                 data={payments}
                 keyExtractor={(item) => item.id}
                 contentContainerStyle={{ padding: 16 }}
-                renderItem={({ item }: { item: any }) => (
+                renderItem={({ item }) => (
                     <Pressable
                         onPress={() => {
                             router.push({

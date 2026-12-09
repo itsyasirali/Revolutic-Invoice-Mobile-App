@@ -1,4 +1,4 @@
-import type { Customer } from '@/features/customers/types/customer';
+import type { Contact, Customer, CustomerInvoice, PaymentTransaction } from '@/features/customers/types/customer';
 import type { useRouter } from 'expo-router';
 
 export interface CustomerFormProps {
@@ -7,14 +7,14 @@ export interface CustomerFormProps {
     customerData: Partial<Customer>,
   ) => Promise<{ success: boolean; error?: string }>;
   onCancel: () => void;
-  onSaveSuccess?: (saved?: any) => void;
+  onSaveSuccess?: (saved?: Customer) => void;
   loading?: boolean;
 }
 
 export interface CustomerInfoTabProps {
     customerData: Customer;
     currency: string;
-    firstContact: any;
+    firstContact?: Contact;
     expandMoreInfo: boolean;
     setExpandMoreInfo: (val: boolean) => void;
     expandContacts: boolean;
@@ -26,13 +26,13 @@ export interface CustomerInfoTabProps {
 }
 
 export interface CustomerInvoicesTabProps {
-    invoices: any[];
+    invoices: CustomerInvoice[];
     currency: string;
     router: ReturnType<typeof useRouter>;
 }
 
 export interface CustomerPaymentsTabProps {
-    payments: any[];
+    payments: PaymentTransaction[];
     currency: string;
     customerData: Customer;
     router: ReturnType<typeof useRouter>;
@@ -40,9 +40,29 @@ export interface CustomerPaymentsTabProps {
 
 export type CustomerRecordType = 'Quotes' | 'Expenses' | 'Time';
 
+/** A quote, expense or time entry as listed by the API; fields differ by kind */
+export interface CustomerRecordRaw {
+    id: number;
+    customerId?: number | string;
+    currency?: string;
+    status?: string;
+    total?: number | string;
+    quoteNumber?: string;
+    quoteDate?: string;
+    expenseNumber?: string;
+    expenseDate?: string;
+    category?: { name?: string } | null;
+    project?: string;
+    entryNumber?: string;
+    date?: string;
+    duration?: number | string;
+    amount?: number | string;
+    customer?: { currency?: string } | null;
+}
+
 export interface CustomerRecordRow {
     id: number;
-    path: string;
+    path: '/quotes/[id]' | '/expenses/[id]' | '/time-tracking/[id]';
     title: string;
     subtitle: string;
     amount: string;

@@ -12,7 +12,7 @@ const CustomerInvoicesTab: React.FC<CustomerInvoicesTabProps> = ({
         <View className="flex-1 bg-white">
             <FlatList
                 data={invoices}
-                keyExtractor={(item) => item.id || item.id}
+                keyExtractor={(item) => String(item.id)}
                 contentContainerStyle={{ padding: 16 }}
                 renderItem={({ item }) => (
                     <Pressable
@@ -27,7 +27,7 @@ const CustomerInvoicesTab: React.FC<CustomerInvoicesTabProps> = ({
                         <View>
                             <Text className="text-xl text-primary font-bold">{item.invoiceNumber || item.invoice || '—'}</Text>
                             <Text className="text-muted text-base mt-2">
-                                {new Date(item.dueDate || item.invoiceDate || item.createdAt || item.date).toLocaleDateString()}
+                                {new Date(item.dueDate || item.invoiceDate || item.createdAt || item.date || '').toLocaleDateString()}
                             </Text>
                             <Text className="text-muted text-base mt-1">
                                 Due: {item.remaining} {item.currency}

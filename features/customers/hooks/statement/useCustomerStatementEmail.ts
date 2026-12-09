@@ -39,7 +39,7 @@ const useCustomerStatementEmail = () => {
     if (!customer || initialised.current) return;
     initialised.current = true;
     const all = Array.from(
-      new Set([customer.email, ...(customer.contacts ?? []).map((c: any) => c.email)].filter((e): e is string => !!e && EMAIL.test(e)))
+      new Set([customer.email, ...(customer.contacts ?? []).map((c) => c.email)].filter((e): e is string => !!e && EMAIL.test(e)))
     );
     setTo(all.slice(0, 1));
     setSubject(`Statement of Account - ${customerName}`.trim());

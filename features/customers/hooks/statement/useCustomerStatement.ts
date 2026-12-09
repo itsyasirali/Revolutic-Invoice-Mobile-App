@@ -8,6 +8,7 @@ import getRangeBounds from '@/features/customers/helpers/statement/getRangeBound
 import buildStatementHtml from '@/features/customers/helpers/statement/buildStatementHtml';
 import type { StatementRange, StatementRow } from '@/features/customers/types/statement';
 import getErrorText from '@/lib/utils/errors/getErrorText';
+import type { Customer } from '@/features/customers/types/customer';
 
 const toTime = (v: unknown) => {
   const t = new Date(v as string).getTime();
@@ -20,7 +21,7 @@ const useCustomerStatement = (
   customerId: string | undefined,
   initial?: { range?: StatementRange; from?: string; to?: string }
 ) => {
-  const [customer, setCustomer] = useState<any>(null);
+  const [customer, setCustomer] = useState<Customer | null>(null);
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState(false);
   const [range, setRange] = useState<StatementRange>(initial?.range ?? 'all');
@@ -50,8 +51,8 @@ const useCustomerStatement = (
   const address: string = customer?.address || '';
 
   const rows = useMemo<StatementRow[]>(() => {
-    const invoices: any[] = customer?.invoices ?? [];
-    const payments: any[] = customer?.payments ?? [];
+    const invoices = customer?.invoices ?? [];
+    const payments = customer?.payments ?? [];
     const entries = [
       ...invoices
         .filter((i) => !/void|draft/i.test(String(i.status || '')))

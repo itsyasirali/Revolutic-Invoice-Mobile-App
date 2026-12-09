@@ -20,7 +20,7 @@ const useCustomerSave = () => {
             setLoading(true);
             const formData = buildCustomerFormData(data);
             if (files?.kept) formData.append('existingDocuments', JSON.stringify(files.kept));
-            files?.added.forEach((doc) => formData.append('documents', doc as any));
+            files?.added.forEach((doc) => formData.append('documents', doc as unknown as Blob));
             const res = await axios[method](url, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });

@@ -88,7 +88,7 @@ const CustomerDetails: React.FC = () => {
         { key: "statement", label: "Statement" },
       ]}
       active={activeTab}
-      onChange={(k) => setActiveTab(k as any)}
+      onChange={(k) => setActiveTab(k as 'details' | 'transactions' | 'statement')}
     />
   );
 
@@ -121,7 +121,7 @@ const CustomerDetails: React.FC = () => {
           footer={
             <CustomerPortalCard
               customerId={customerData.id}
-              emails={(customerData.contacts ?? []).map((c: any) => c.email).filter(Boolean)}
+              emails={(customerData.contacts ?? []).map((c) => c.email).filter((e): e is string => !!e)}
             />
           }
         />

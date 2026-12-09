@@ -16,6 +16,26 @@ export interface PaymentTransaction {
     amountReceived: number;
     bankCharges?: number;
     currency?: string;
+    amount?: number | string;
+    paymentNumber?: number;
+}
+
+/** An invoice listed on the customer detail response */
+export interface CustomerInvoice {
+    id?: number | string;
+    invoiceNumber?: string;
+    invoice?: string;
+    invoiceDate?: string;
+    dueDate?: string;
+    date?: string;
+    createdAt?: string;
+    total?: number | string;
+    totalAmount?: number | string;
+    amount?: number | string;
+    remaining?: number | string;
+    received?: number | string;
+    status?: string;
+    currency?: string;
 }
 
 export type CustomerType = 'Business' | 'Individual';
@@ -40,7 +60,7 @@ export interface Customer {
     receivables?: number;
     unusedCredits?: number;
     payments?: PaymentTransaction[];
-    invoices?: any[]; // Populated from backend
+    invoices?: CustomerInvoice[]; // Populated from backend
     createdAt?: string | Date;
     updatedAt?: string | Date;
 }

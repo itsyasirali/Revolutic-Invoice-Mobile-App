@@ -62,7 +62,7 @@ const CustomerList = () => {
             return (
               <Pressable
                 key={tab.key}
-                onPress={() => setFilter(tab.key as any)}
+                onPress={() => setFilter(tab.key)}
                 className={`px-5 py-2.5 mr-2 rounded-md border ${isActive
                   ? "bg-primary border-primary"
                   : "bg-white border-slate-200"

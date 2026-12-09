@@ -24,7 +24,7 @@ const CustomerRecordList: React.FC<{ customerId: number | string; type: Customer
       contentContainerStyle={{ padding: 16 }}
       renderItem={({ item }) => (
         <Pressable
-          onPress={() => router.push({ pathname: item.path as any, params: { id: String(item.id) } })}
+          onPress={() => router.push({ pathname: item.path, params: { id: String(item.id) } })}
           className="p-4 mb-3 border-b border-slate-100 flex-row justify-between items-center"
         >
           <View className="flex-1 pr-3">

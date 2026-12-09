@@ -4,12 +4,13 @@ import FilterChips from '@/components/ui/FilterChips';
 import CustomerInvoicesTab from '@/features/customers/components/details/CustomerInvoicesTab';
 import CustomerPaymentsTab from '@/features/customers/components/details/CustomerPaymentsTab';
 import CustomerRecordList from '@/features/customers/components/details/CustomerRecordList';
+import type { CustomerInvoice } from '@/features/customers/types/customer';
 import type { CustomerPaymentsTabProps } from '@/features/customers/types/props';
 
 const TYPES = ['Invoices', 'Quotes', 'Payments', 'Expenses', 'Time'] as const;
 
 /** Everything recorded for one customer, one kind at a time. */
-const CustomerTransactionsTab: React.FC<CustomerPaymentsTabProps & { invoices: any[] }> = ({ invoices, ...props }) => {
+const CustomerTransactionsTab: React.FC<CustomerPaymentsTabProps & { invoices: CustomerInvoice[] }> = ({ invoices, ...props }) => {
   const [type, setType] = useState<(typeof TYPES)[number]>('Invoices');
 
   return (
