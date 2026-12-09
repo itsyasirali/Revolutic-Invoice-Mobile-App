@@ -1,22 +1,9 @@
 import type useListMenu from '@/hooks/common/ui/useListMenu';
 import type { SortField } from '@/types/lib';
-import type { ImportKind } from '@/features/import/types/hooks';
-
-
-export interface ExportColumn<T> {
-  header: string;
-  get: (row: T) => unknown;
-}
 
 export interface ListMenuOptions<T> {
   rows: T[];
   sortFields: SortField<T>[];
-  exportColumns: ExportColumn<T>[];
-  /** Base name of the exported file, e.g. "customers". */
-  filename: string;
-  importKind?: ImportKind;
-  importLabel?: string;
-  onRefresh: () => unknown;
 }
 
 export interface RecordListOptions<T> {

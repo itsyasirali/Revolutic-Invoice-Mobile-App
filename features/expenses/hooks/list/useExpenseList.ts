@@ -14,7 +14,7 @@ const useExpenseList = () => {
     matchFilter: (e, f) => String(e.status || '').toLowerCase() === f,
   });
 
-  const { rows, menu } = useExpenseListMenu(list.visible, list.refresh);
+  const { rows, menu } = useExpenseListMenu(list.visible);
 
   useFocusEffect(
     useCallback(() => {

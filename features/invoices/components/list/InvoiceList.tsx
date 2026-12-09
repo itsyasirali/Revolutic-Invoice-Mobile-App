@@ -30,7 +30,7 @@ const InvoiceList = () => {
         handleInvoicePress,
         getStatusStyle,
     } = useInvoiceList();
-  const { rows: invoices, menu } = useInvoiceListMenu(unsorted, refreshInvoices);
+  const { rows: invoices, menu } = useInvoiceListMenu(unsorted);
 
 
     return (

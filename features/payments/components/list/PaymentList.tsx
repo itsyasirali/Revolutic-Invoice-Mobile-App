@@ -33,7 +33,7 @@ const PaymentList = () => {
     handleCloseEdit,
     handlePaymentPress,
   } = usePaymentList();
-  const { rows: payments, menu } = usePaymentListMenu(unsorted, refreshPayments);
+  const { rows: payments, menu } = usePaymentListMenu(unsorted);
 
 
   return (

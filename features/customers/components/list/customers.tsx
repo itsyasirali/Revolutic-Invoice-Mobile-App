@@ -28,7 +28,7 @@ const CustomerList = () => {
     handleOpenAdd,
     handleSaveSuccess,
   } = useCustomerList();
-  const { rows: displayCustomers, menu } = useCustomerListMenu(unsorted, refetch);
+  const { rows: displayCustomers, menu } = useCustomerListMenu(unsorted);
 
 
   return (

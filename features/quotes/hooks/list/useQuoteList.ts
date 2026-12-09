@@ -13,7 +13,7 @@ const useQuoteList = () => {
     matchFilter: (q, f) => String(q.status || '').toLowerCase() === f,
   });
 
-  const { rows, menu } = useQuoteListMenu(list.visible, list.refresh);
+  const { rows, menu } = useQuoteListMenu(list.visible);
 
   useFocusEffect(
     useCallback(() => {

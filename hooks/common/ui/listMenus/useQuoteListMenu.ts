@@ -1,7 +1,5 @@
 import useListMenu from '@/hooks/common/ui/useListMenu';
 import type { SortField } from '@/types/lib';
-import type { ExportColumn } from '@/types/hooks';
-import formatDate from '@/lib/utils/money/formatDate';
 import type { Quote } from '@/features/quotes/types/models';
 import { time, customerLabel } from './shared';
 
@@ -14,18 +12,6 @@ const quoteSort: SortField<Quote>[] = [
   { label: 'Amount', value: 'amount', get: (q) => Number(q.total ?? 0) },
 ];
 
-const quoteExport: ExportColumn<Quote>[] = [
-  { header: 'Quote Number', get: (q) => q.quoteNumber },
-  { header: 'Customer Name', get: (q) => customerLabel(q.customer) },
-  { header: 'Date', get: (q) => formatDate(q.quoteDate) },
-  { header: 'Expiry Date', get: (q) => formatDate(q.expiryDate) },
-  { header: 'Reference', get: (q) => q.referenceNumber },
-  { header: 'Total', get: (q) => q.total },
-  { header: 'Currency', get: (q) => q.currency },
-  { header: 'Status', get: (q) => q.status },
-];
-
-const useQuoteListMenu = (rows: Quote[], onRefresh: () => unknown) =>
-  useListMenu({ rows, sortFields: quoteSort, exportColumns: quoteExport, filename: 'quotes', importKind: 'quotes', importLabel: 'Import Quotes', onRefresh });
+const useQuoteListMenu = (rows: Quote[]) => useListMenu({ rows, sortFields: quoteSort });
 
 export default useQuoteListMenu;

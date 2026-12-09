@@ -1,7 +1,5 @@
 import useListMenu from '@/hooks/common/ui/useListMenu';
 import type { SortField } from '@/types/lib';
-import type { ExportColumn } from '@/types/hooks';
-import formatDate from '@/lib/utils/money/formatDate';
 import type { Expense } from '@/features/expenses/types/models';
 import { time, customerLabel } from './shared';
 
@@ -15,21 +13,6 @@ const expenseSort: SortField<Expense>[] = [
   { label: 'Status', value: 'status', get: (e) => e.status },
 ];
 
-const expenseExport: ExportColumn<Expense>[] = [
-  { header: 'Expense #', get: (e) => e.expenseNumber },
-  { header: 'Date', get: (e) => formatDate(e.expenseDate) },
-  { header: 'Customer', get: (e) => customerLabel(e.customer) },
-  { header: 'Category', get: (e) => e.category?.name },
-  { header: 'Description', get: (e) => e.description },
-  { header: 'Amount', get: (e) => e.amount },
-  { header: 'Tax', get: (e) => e.tax },
-  { header: 'Total', get: (e) => e.total },
-  { header: 'Currency', get: (e) => e.currency },
-  { header: 'Billable', get: (e) => (e.billable ? 'Yes' : 'No') },
-  { header: 'Status', get: (e) => e.status },
-];
-
-const useExpenseListMenu = (rows: Expense[], onRefresh: () => unknown) =>
-  useListMenu({ rows, sortFields: expenseSort, exportColumns: expenseExport, filename: 'expenses', importKind: 'expenses', importLabel: 'Import Expenses', onRefresh });
+const useExpenseListMenu = (rows: Expense[]) => useListMenu({ rows, sortFields: expenseSort });
 
 export default useExpenseListMenu;

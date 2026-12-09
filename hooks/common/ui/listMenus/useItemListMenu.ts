@@ -1,6 +1,5 @@
 import useListMenu from '@/hooks/common/ui/useListMenu';
 import type { SortField } from '@/types/lib';
-import type { ExportColumn } from '@/types/hooks';
 import type { Item } from '@/features/items/types/items';
 import { time } from './shared';
 
@@ -12,16 +11,6 @@ const itemSort: SortField<Item>[] = [
   { label: 'Created Time', value: 'created', get: (i) => time(i.createdAt) },
 ];
 
-const itemExport: ExportColumn<Item>[] = [
-  { header: 'Item Name', get: (i) => i.name },
-  { header: 'Type', get: (i) => i.type },
-  { header: 'Unit', get: (i) => i.unit },
-  { header: 'Selling Price', get: (i) => i.sellingPrice },
-  { header: 'Description', get: (i) => i.description },
-  { header: 'Status', get: (i) => i.status },
-];
-
-const useItemListMenu = (rows: Item[], onRefresh: () => unknown) =>
-  useListMenu({ rows, sortFields: itemSort, exportColumns: itemExport, filename: 'items', importKind: 'items', importLabel: 'Import Items', onRefresh });
+const useItemListMenu = (rows: Item[]) => useListMenu({ rows, sortFields: itemSort });
 
 export default useItemListMenu;

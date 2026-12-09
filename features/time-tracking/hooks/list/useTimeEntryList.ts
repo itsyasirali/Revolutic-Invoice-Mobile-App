@@ -14,7 +14,7 @@ const useTimeEntryList = () => {
     matchFilter: (t, f) => String(t.status || '').toLowerCase() === f,
   });
 
-  const { rows, menu } = useTimeEntryListMenu(list.visible, list.refresh);
+  const { rows, menu } = useTimeEntryListMenu(list.visible);
 
   useFocusEffect(
     useCallback(() => {

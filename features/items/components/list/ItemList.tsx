@@ -36,7 +36,7 @@ const ItemList: React.FC = () => {
     handleOpenAdd,
     handleSaveSuccess,
   } = useItemList();
-  const { rows: displayItems, menu } = useItemListMenu(unsorted, refetch);
+  const { rows: displayItems, menu } = useItemListMenu(unsorted);
 
 
   return (

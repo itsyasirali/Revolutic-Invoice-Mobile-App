@@ -12,7 +12,7 @@ const useProjectList = () => {
     searchText: (p) => `${p.name} ${p.projectNumber} ${p.customer?.customerName || ''} ${p.customer?.companyName || ''}`,
   });
 
-  const { rows, menu } = useProjectListMenu(list.visible, list.refresh);
+  const { rows, menu } = useProjectListMenu(list.visible);
 
   useFocusEffect(
     useCallback(() => {
