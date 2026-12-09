@@ -38,7 +38,7 @@ const Tabs = <K extends string>({
   });
 
   return (
-    <View className="bg-white border-b border-slate-200 w-full" onLayout={handleBarLayout}>
+    <View className="bg-background border-b border-slate-200 w-full" onLayout={handleBarLayout}>
       {isEqual ? (
         <View className="flex-row">{items}</View>
       ) : (

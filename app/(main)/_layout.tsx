@@ -67,7 +67,7 @@ const ScreensLayout = () => {
 
   return (
     <SidebarProvider>
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, backgroundColor: colors.background }}>
         {/* Keeps every screen above the Android 3-button navigation bar */}
         <View style={{ flex: 1, paddingBottom: insets.bottom, backgroundColor: colors.background }}>
           <Stack screenOptions={{ headerShown: false }} />
