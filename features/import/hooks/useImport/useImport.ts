@@ -48,7 +48,7 @@ const useImport = (kind: ImportKind, onDone?: () => void) => {
         type: asset.mimeType || 'text/csv',
       });
       form.append('dryRun', 'true');
-      const { data } = await axios.post('/api/import', form, {
+      const { data } = await axios.post('/import', form, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       setRows(data.drafts?.[entity] ?? []);
@@ -72,7 +72,7 @@ const useImport = (kind: ImportKind, onDone?: () => void) => {
   const confirm = async () => {
     setLoading(true);
     try {
-      const { data } = await axios.post('/api/import', { drafts: { [entity]: rows }, dryRun: false });
+      const { data } = await axios.post('/import', { drafts: { [entity]: rows }, dryRun: false });
       const list: RowStatus[] = data.statuses?.[entity] ?? [];
       const created = list.filter((s) => s === 'new').length;
       const existed = list.filter((s) => s === 'exists').length;

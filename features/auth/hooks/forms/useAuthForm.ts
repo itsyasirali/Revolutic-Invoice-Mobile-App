@@ -69,7 +69,7 @@ const useAuthForm = () => {
       const idToken = result.data.idToken;
       if (!idToken) return Alert.alert('Google Sign-In', 'Google did not return a sign-in token. Please try again.');
 
-      const { data } = await axios.post('/api/auth/google/mobile', { idToken });
+      const { data } = await axios.post('/auth/google/mobile', { idToken });
       if (data?.user) {
         await completeLogin(data);
         resetForm();
@@ -98,7 +98,7 @@ const useAuthForm = () => {
     if (!/^\S+@\S+\.\S+$/.test(address)) return Alert.alert('Forgot password', 'Enter a valid email address.');
     setLoading(true);
     try {
-      await axios.post('/api/auth/forgot-password', { email: address });
+      await axios.post('/auth/forgot-password', { email: address });
       setStep('forgotSent');
       setResendIn(RESEND_SECONDS);
     } catch (err) {
@@ -113,7 +113,7 @@ const useAuthForm = () => {
 
     setLoading(true);
     try {
-      const response = await axios.post('/api/auth/login', { email, password });
+      const response = await axios.post('/auth/login', { email, password });
 
       if (response.data?.user) {
         await completeLogin(response.data);
@@ -142,7 +142,7 @@ const useAuthForm = () => {
 
   // Sends (or re-sends) the signup verification code. Needs name/email/password from the form.
   const requestSignupCode = async () => {
-    await axios.post('/api/auth/signup', { name: name.trim(), email: email.trim(), password });
+    await axios.post('/auth/signup', { name: name.trim(), email: email.trim(), password });
     setUnlocking(false);
     setOtp('');
     setStep('otp');
@@ -176,7 +176,7 @@ const useAuthForm = () => {
     if (code.length !== 6) return Alert.alert('Verification', 'Enter the 6-digit code from your email.');
     setLoading(true);
     try {
-      const { data } = await axios.post(unlocking ? '/api/auth/otp/verify' : '/api/auth/signup/verify', { email: email.trim(), otp: code });
+      const { data } = await axios.post(unlocking ? '/auth/otp/verify' : '/auth/signup/verify', { email: email.trim(), otp: code });
       if (data?.user) {
         await completeLogin(data);
         resetForm();
@@ -193,7 +193,7 @@ const useAuthForm = () => {
     setLoading(true);
     try {
       if (unlocking) {
-        await axios.post('/api/auth/otp/request', { email: email.trim() });
+        await axios.post('/auth/otp/request', { email: email.trim() });
         setResendIn(RESEND_SECONDS);
       } else {
         await requestSignupCode();

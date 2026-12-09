@@ -12,7 +12,7 @@ const useReports = (range: string) => {
       if (isRefresh) setRefreshing(true);
       else setLoading(true);
       try {
-        const res = await axios.get('/api/reports', { params: { range } });
+        const res = await axios.get('/reports', { params: { range } });
         setData(res.data?.data ?? null);
       } catch (e) {
         console.error('Failed to load reports', e);

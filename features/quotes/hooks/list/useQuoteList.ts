@@ -7,7 +7,7 @@ import type { Quote } from '@/features/quotes/types/models';
 const useQuoteList = () => {
   const [showAdd, setShowAdd] = useState(false);
   const list = useRecordList<Quote>({
-    url: '/api/quotes',
+    url: '/quotes',
     listKey: 'quotes',
     searchText: (q) => `${q.quoteNumber ?? ''} ${q.referenceNumber || ''} ${q.customer?.customerName || ''} ${q.customer?.companyName || ''}`,
     matchFilter: (q, f) => String(q.status || '').toLowerCase() === f,

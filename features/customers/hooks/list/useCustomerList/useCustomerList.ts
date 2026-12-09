@@ -26,7 +26,7 @@ const useCustomerList = () => {
         }
 
         try {
-            const response = await axios.get('/api/customers');
+            const response = await axios.get('/customers');
             const data = response.data.customers || [];
             state.customerCache = data;
             state.hasFetchedCustomersOnce = true;

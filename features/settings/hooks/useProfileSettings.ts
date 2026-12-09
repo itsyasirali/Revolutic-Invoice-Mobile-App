@@ -12,7 +12,7 @@ const useProfileSettings = () => {
     setSaving(true);
     setError(null);
     try {
-      const response = await axios.put('/api/auth/profile', input);
+      const response = await axios.put('/auth/profile', input);
       return { success: true, user: response.data?.user };
     } catch (err) {
       const message = getErrorMessage(err, 'Failed to update profile');
@@ -27,7 +27,7 @@ const useProfileSettings = () => {
     setSaving(true);
     setError(null);
     try {
-      await axios.put('/api/auth/profile', {
+      await axios.put('/auth/profile', {
         currentPassword: input.currentPassword,
         newPassword: input.newPassword,
       });

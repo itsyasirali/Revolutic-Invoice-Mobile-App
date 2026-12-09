@@ -23,7 +23,7 @@ const useRecordComments = (entityType: CommentEntity, entityId: number | string)
 
   const load = useCallback(async () => {
     try {
-      const res = await axios.get('/api/portal-admin/comments', { params: { entityType, entityId: Number(entityId) } });
+      const res = await axios.get('/portal-admin/comments', { params: { entityType, entityId: Number(entityId) } });
       setComments(res.data?.comments ?? []);
     } catch (e) {
       console.error('Failed to load comments:', e);
@@ -38,7 +38,7 @@ const useRecordComments = (entityType: CommentEntity, entityId: number | string)
     if (!text.trim()) return;
     setBusy(true);
     try {
-      await axios.post('/api/portal-admin/comments', {
+      await axios.post('/portal-admin/comments', {
         entityType,
         entityId: Number(entityId),
         message: text.trim(),

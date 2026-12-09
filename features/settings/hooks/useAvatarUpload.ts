@@ -27,7 +27,7 @@ const useAvatarUpload = () => {
     try {
       const form = new FormData();
       appendFile(form, 'image', { uri: asset.uri, name: asset.name || 'profile.jpg', type: asset.mimeType || 'image/jpeg' });
-      const { data } = await axios.post('/api/auth/profile/avatar', form, { headers: { 'Content-Type': 'multipart/form-data' } });
+      const { data } = await axios.post('/auth/profile/avatar', form, { headers: { 'Content-Type': 'multipart/form-data' } });
 
       // Update the shared profile so Settings, the sidebar and this screen change at once.
       const current = getCachedUser();

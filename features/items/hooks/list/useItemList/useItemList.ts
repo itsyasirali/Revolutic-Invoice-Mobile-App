@@ -25,7 +25,7 @@ const useItemList = () => {
         }
 
         try {
-            const response = await axios.get('/api/items');
+            const response = await axios.get('/items');
             const itemsData = response.data?.items || response.data || [];
             const safeData = Array.isArray(itemsData) ? itemsData : [];
             state.itemCache = safeData;

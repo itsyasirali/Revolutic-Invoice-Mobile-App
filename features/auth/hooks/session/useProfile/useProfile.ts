@@ -33,7 +33,7 @@ const useProfile = (): UseProfileReturn => {
             }
 
             // Every screen mounts this hook; share one request between them.
-            state.inflightProfile = state.inflightProfile ?? axios.get('/api/auth/me').finally(() => {
+            state.inflightProfile = state.inflightProfile ?? axios.get('/auth/me').finally(() => {
                 state.inflightProfile = null;
             });
             const response = await state.inflightProfile;

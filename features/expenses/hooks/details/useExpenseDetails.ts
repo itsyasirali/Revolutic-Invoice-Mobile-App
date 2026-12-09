@@ -9,18 +9,18 @@ import type { Expense } from '@/features/expenses/types/models';
 const useExpenseDetails = () => {
   const router = useRouter();
   const { id, record } = useLocalSearchParams();
-  const { payload, loading, reload } = useRecord<{ expense?: Expense }>('/api/expenses', id, record, 'expense');
+  const { payload, loading, reload } = useRecord<{ expense?: Expense }>('/expenses', id, record, 'expense');
   const [showEdit, setShowEdit] = useState(false);
   const expense = payload?.expense;
 
   const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/expenses'));
 
-  const { remove } = useDeleteRecord('/api/expenses', handleBack);
+  const { remove } = useDeleteRecord('/expenses', handleBack);
   const handleDelete = () => expense && remove(expense.id);
 
   const canConvert = !!expense?.billable && !expense?.invoiced && !!expense?.customerId;
   const { conversion, startConversion, closeConversion } = useConvertToInvoice();
-  const handleConvert = () => startConversion('/api/expenses/invoice', { expenseIds: [expense?.id] });
+  const handleConvert = () => startConversion('/expenses/invoice', { expenseIds: [expense?.id] });
 
   const receiptUrl = expense?.attachment
     ? /^(https?:|data:)/i.test(expense.attachment)

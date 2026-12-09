@@ -12,7 +12,7 @@ const useLogout = () => {
     const logout = async () => {
         setLoading(true);
         try {
-            await axios.post('/api/auth/logout');
+            await axios.post('/auth/logout');
             DeviceEventEmitter.emit('auth.changed');
             Alert.alert('Success', 'Logged out successfully');
             router.replace('/auth');

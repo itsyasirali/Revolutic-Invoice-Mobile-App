@@ -64,7 +64,7 @@ const useRunningTimers = (onSaved: () => unknown) => {
     const from = new Date(timer.startedAt);
     const to = new Date(timer.startedAt + minutes * 60000);
     try {
-      await axios.post('/api/time-tracking', {
+      await axios.post('/time-tracking', {
         projectId: timer.projectId,
         // Fixed-price time is covered by the project fee
         billable: project?.billingMethod !== 'Fixed',

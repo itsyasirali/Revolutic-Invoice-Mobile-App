@@ -7,13 +7,13 @@ import type { TimeEntry } from '@/features/time-tracking/types/models';
 const useTimeEntryDetails = () => {
   const router = useRouter();
   const { id, record } = useLocalSearchParams();
-  const { payload, loading, reload } = useRecord<{ timeEntry?: TimeEntry }>('/api/time-tracking', id, record, 'timeEntry');
+  const { payload, loading, reload } = useRecord<{ timeEntry?: TimeEntry }>('/time-tracking', id, record, 'timeEntry');
   const [showEdit, setShowEdit] = useState(false);
   const entry = payload?.timeEntry;
 
   const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/time-tracking'));
 
-  const { remove } = useDeleteRecord('/api/time-tracking', handleBack);
+  const { remove } = useDeleteRecord('/time-tracking', handleBack);
   const handleDelete = () => entry && remove(entry.id);
 
   return { loading, reload, showEdit, setShowEdit, entry, handleBack, handleDelete };

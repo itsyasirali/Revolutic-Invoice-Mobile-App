@@ -7,7 +7,7 @@ import type { Project } from '@/features/projects/types/models';
 const useProjectList = () => {
   const [showAdd, setShowAdd] = useState(false);
   const list = useRecordList<Project>({
-    url: '/api/projects',
+    url: '/projects',
     listKey: 'projects',
     searchText: (p) => `${p.name} ${p.projectNumber} ${p.customer?.customerName || ''} ${p.customer?.companyName || ''}`,
   });

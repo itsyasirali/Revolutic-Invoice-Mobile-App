@@ -11,7 +11,7 @@ const useCustomerDelete = () => {
 
         setDeleteLoading(true);
         try {
-            await axios.delete('/api/customers/batch-delete', { data: { customers: [id] } });
+            await axios.delete('/customers/batch-delete', { data: { customers: [id] } });
             removeCustomerFromCache(id);
             return { success: true };
         } catch (error) {

@@ -21,7 +21,7 @@ const useOrganizationContact = () => {
     setError('');
     setLoading(true);
     try {
-      await axios.post('/api/organizations/contact', { name: name.trim(), phone: phone.trim(), organizationCount: Number(organizationCount), message: message.trim() });
+      await axios.post('/organizations/contact', { name: name.trim(), phone: phone.trim(), organizationCount: Number(organizationCount), message: message.trim() });
       setSent(true);
     } catch (err) {
       setError(getErrorMessage(err, 'Could not send your request. Please try again.'));

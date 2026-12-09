@@ -82,7 +82,7 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
             .join(', ')
         : [city, province, location].filter(Boolean).join(', ');
 
-      const response = await axios.post('/api/organizations', {
+      const response = await axios.post('/organizations', {
         name: organizationName.trim(),
         industry,
         currency,

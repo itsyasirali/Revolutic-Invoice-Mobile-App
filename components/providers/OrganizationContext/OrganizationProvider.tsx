@@ -41,7 +41,7 @@ const OrganizationProvider: React.FC<{ children: React.ReactNode }> = ({
       }
 
       if (!state.hasFetchedOrgOnce && !state.cachedOrg) setLoading(true);
-      const res = await axios.get('/api/organizations');
+      const res = await axios.get('/organizations');
       const org: OrganizationData | null = res.data?.organization ?? null;
       const orgs: OrganizationData[] = res.data?.organizations ?? (org ? [org] : []);
 
@@ -78,7 +78,7 @@ const OrganizationProvider: React.FC<{ children: React.ReactNode }> = ({
     async (orgId: number): Promise<boolean> => {
       try {
         setIsSwitching(true);
-        const res = await axios.post('/api/organizations/switch', {
+        const res = await axios.post('/organizations/switch', {
           organizationId: orgId,
         });
         const switchedOrg: OrganizationData | undefined = res.data?.organization;

@@ -7,7 +7,7 @@ import type { Expense } from '@/features/expenses/types/models';
 const useExpenseList = () => {
   const [showAdd, setShowAdd] = useState(false);
   const list = useRecordList<Expense>({
-    url: '/api/expenses',
+    url: '/expenses',
     listKey: 'expenses',
     searchText: (e) =>
       `${e.expenseNumber} ${e.description || ''} ${e.category?.name || ''} ${e.customer?.customerName || ''}`,

@@ -14,7 +14,7 @@ const useTemplatesList = (): UseTemplatesListReturn => {
             setLoading(true);
             setError(null);
 
-            const response = await axios.get('/api/templates');
+            const response = await axios.get('/templates');
             const templatesData: Template[] = response.data;
 
             // Transform to UI list items

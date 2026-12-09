@@ -25,7 +25,7 @@ const useExpenseCategoryOptions = () => {
   const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
   useEffect(() => {
     axios
-      .get('/api/expenses/categories')
+      .get('/expenses/categories')
       .then((r) => setCategories(r.data?.categories ?? []))
       .catch(() => setCategories([]));
   }, []);

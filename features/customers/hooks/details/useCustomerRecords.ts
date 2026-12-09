@@ -7,13 +7,13 @@ import type { CustomerRecordRaw, CustomerRecordRow, CustomerRecordType } from '@
 
 const SOURCES: Record<CustomerRecordType, { url: string; key: string; path: CustomerRecordRow['path']; row: (r: CustomerRecordRaw) => Omit<CustomerRecordRow, 'id' | 'path'> }> = {
   Quotes: {
-    url: '/api/quotes',
+    url: '/quotes',
     key: 'quotes',
     path: '/quotes/[id]',
     row: (q) => ({ title: q.quoteNumber ?? '', subtitle: formatDate(q.quoteDate), amount: formatMoney(q.total, q.currency), status: q.status ?? '' }),
   },
   Expenses: {
-    url: '/api/expenses',
+    url: '/expenses',
     key: 'expenses',
     path: '/expenses/[id]',
     row: (e) => ({
@@ -24,7 +24,7 @@ const SOURCES: Record<CustomerRecordType, { url: string; key: string; path: Cust
     }),
   },
   Time: {
-    url: '/api/time-tracking',
+    url: '/time-tracking',
     key: 'timeEntries',
     path: '/time-tracking/[id]',
     row: (t) => ({

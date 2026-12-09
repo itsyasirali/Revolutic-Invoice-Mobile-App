@@ -8,7 +8,7 @@ const useProjectOptions = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   useEffect(() => {
     axios
-      .get('/api/projects')
+      .get('/projects')
       .then((r) => setProjects(r.data?.projects ?? []))
       .catch(() => setProjects([]));
   }, []);

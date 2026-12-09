@@ -10,7 +10,7 @@ import type { Template } from '@/features/templates/types/template/template';
 const buildQuotePrint = async (quote: Quote): Promise<PrintOptions> => {
   let template: Partial<Template> | null = quote?.template && Object.keys(quote.template).length > 3 ? quote.template : null;
   if (!template) {
-    const res = await axios.get('/api/templates');
+    const res = await axios.get('/templates');
     const all: Template[] = res.data?.templates ?? res.data ?? [];
     template = all.find((t) => t.isDefault) || all[0] || null;
   }

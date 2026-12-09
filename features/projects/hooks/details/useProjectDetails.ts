@@ -8,7 +8,7 @@ import type { Task } from '@/features/projects/types/props';
 const useProjectDetails = () => {
   const router = useRouter();
   const { id, record } = useLocalSearchParams();
-  const { payload, setPayload, loading, reload } = useRecord<{ project?: Project; tasks?: Task[] }>('/api/projects', id, record, 'project');
+  const { payload, setPayload, loading, reload } = useRecord<{ project?: Project; tasks?: Task[] }>('/projects', id, record, 'project');
   const [showEdit, setShowEdit] = useState(false);
   const [timePreset, setTimePreset] = useState<{ date: string; startTime: string; endTime: string; taskId: number } | null>(null);
   const project = payload?.project;
@@ -16,7 +16,7 @@ const useProjectDetails = () => {
 
   const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/projects'));
 
-  const { remove } = useDeleteRecord('/api/projects', handleBack);
+  const { remove } = useDeleteRecord('/projects', handleBack);
   const handleDelete = () => project && remove(project.id);
 
   return { setPayload, loading, reload, showEdit, setShowEdit, timePreset, setTimePreset, project, tasks, handleBack, handleDelete };

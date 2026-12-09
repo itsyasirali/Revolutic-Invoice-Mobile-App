@@ -7,7 +7,7 @@ import type { TimeEntry } from '@/features/time-tracking/types/models';
 const useTimeEntryList = () => {
   const [showAdd, setShowAdd] = useState(false);
   const list = useRecordList<TimeEntry>({
-    url: '/api/time-tracking',
+    url: '/time-tracking',
     listKey: 'timeEntries',
     searchText: (t) =>
       `${t.entryNumber} ${t.project || ''} ${t.description || ''} ${t.customer?.customerName || ''} ${t.task?.name || ''}`,
