@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Stack, usePathname, useRouter } from 'expo-router';
 import { View, BackHandler } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Sidebar from '@/components/layout/Sidebar';
 import SidebarProvider from '@/components/providers/SidebarContext/SidebarProvider';
 
@@ -22,6 +23,7 @@ const TAB_LIST_PATHS = [
 const ScreensLayout = () => {
   const pathname = usePathname();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     const onBackPress = () => {
@@ -65,7 +67,10 @@ const ScreensLayout = () => {
   return (
     <SidebarProvider>
       <View style={{ flex: 1 }}>
-        <Stack screenOptions={{ headerShown: false }} />
+        {/* Keeps every screen above the Android 3-button navigation bar */}
+        <View style={{ flex: 1, paddingBottom: insets.bottom }}>
+          <Stack screenOptions={{ headerShown: false }} />
+        </View>
         {!hideSidebar && <Sidebar />}
       </View>
     </SidebarProvider>
