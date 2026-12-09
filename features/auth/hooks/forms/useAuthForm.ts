@@ -1,12 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Alert, BackHandler, DeviceEventEmitter } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useState, useEffect } from 'react';
+import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import axios from '@/lib/api';
-import setStoredToken from '@/lib/native/authToken/setStoredToken';
-import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
-import updateCachedOrganization from '@/components/providers/OrganizationContext/updateCachedOrganization';
-import updateCachedUser from '@/features/auth/hooks/session/useProfile/updateCachedUser';
+import completeLogin from '@/features/auth/helpers/completeLogin';
+import validateSignup from '@/features/auth/helpers/validateSignup';
+import useAuthBackHandler from '@/features/auth/hooks/forms/useAuthBackHandler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Step } from '@/features/auth/types';
 import { GoogleSignin, isErrorWithCode, statusCodes } from '@/features/auth/helpers/google';
@@ -14,7 +12,6 @@ import { RESEND_SECONDS } from '@/features/auth/helpers/constants';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 import getErrorStatus from '@/lib/utils/errors/getErrorStatus';
 import getErrorText from '@/lib/utils/errors/getErrorText';
-import type { User } from '@/features/auth/types/hooks';
 
 const useAuthForm = () => {
   const [isSignup, setIsSignup] = useState(false);
@@ -42,32 +39,6 @@ const useAuthForm = () => {
     return () => clearTimeout(t);
   }, [resendIn]);
 
-  useFocusEffect(
-    useCallback(() => {
-      const onBackPress = () => {
-        if (step !== 'form') {
-          setStep('form');
-          setOtp('');
-          return true;
-        }
-        if (router.canGoBack()) {
-          router.back();
-          return true;
-        }
-        Alert.alert("Exit App", "Are you sure you want to exit?", [
-          { text: "Cancel", style: "cancel" },
-          { text: "OK", onPress: () => BackHandler.exitApp() },
-        ]);
-        return true;
-      };
-      const backHandler = BackHandler.addEventListener(
-        "hardwareBackPress",
-        onBackPress,
-      );
-      return () => backHandler.remove();
-    }, [router, step]),
-  );
-
   const resetForm = () => {
     setName('');
     setEmail('');
@@ -78,20 +49,6 @@ const useAuthForm = () => {
     setLoading(false);
     setOtp('');
     setStep('form');
-  };
-
-  // Stores the session and moves the app to the signed-in state.
-  const completeLogin = async (data: { user: User; token?: string }) => {
-    const userData = data.user;
-    const orgData = userData.organization || null;
-
-    if (data.token) await setStoredToken(data.token);
-    if (orgData?.id) await setStoredActiveOrgId(orgData.id);
-
-    updateCachedUser(userData);
-    updateCachedOrganization(orgData, orgData ? [orgData] : []);
-
-    DeviceEventEmitter.emit('auth.changed', { user: userData, org: orgData });
   };
 
   // Google sign-in inside the app: Google's own account picker, no browser.
@@ -201,15 +158,8 @@ const useAuthForm = () => {
   };
 
   const handleSignup = async () => {
-    if (!name.trim() || !email.trim() || !password || !confirmPassword)
-      return Alert.alert('Error', 'Please fill all fields.');
-    if (password !== confirmPassword)
-      return Alert.alert('Error', 'Passwords do not match.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return Alert.alert('Invalid email', 'Please enter a valid email address');
-    // Same rule as the server, so the user gets feedback without a round trip.
-    if (password.length < 8) return Alert.alert('Weak password', 'Password must be at least 8 characters long.');
-    if (!/[A-Za-z]/.test(password)) return Alert.alert('Weak password', 'Password must contain at least one letter.');
-    if (!/[0-9]/.test(password)) return Alert.alert('Weak password', 'Password must contain at least one number.');
+    const problem = validateSignup({ name, email, password, confirmPassword });
+    if (problem) return Alert.alert(problem[0], problem[1]);
 
     setLoading(true);
     try {
@@ -260,6 +210,8 @@ const useAuthForm = () => {
     setStep('form');
     setOtp('');
   };
+
+  useAuthBackHandler(step, router, backToForm);
 
   const handleSubmit = () => {
     if (isSignup) {
