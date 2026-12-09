@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
-import { OrganizationData } from '@/features/organization/types/organization';
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import StandardModal from '@/components/ui/StandardModal';
 import OrganizationForm from '@/features/organization/components/form/OrganizationForm';
 import { colors } from '@/lib/colors';
+import useOrganizationDetailsScreen from '@/features/organization/hooks/details/useOrganizationDetailsScreen';
 
 const Row: React.FC<{ label: string; value?: string | null; last?: boolean }> = ({ label, value, last }) => (
   <View className={`flex-row py-2 ${last ? '' : 'border-b border-slate-50'}`}>
@@ -18,26 +16,7 @@ const Row: React.FC<{ label: string; value?: string | null; last?: boolean }> = 
 );
 
 const OrganizationDetails: React.FC = () => {
-  const router = useRouter();
-  const { id, org } = useLocalSearchParams();
-  const { organization, organizations, isSwitching, switchOrganization } = useOrganization();
-  const [expandMoreInfo, setExpandMoreInfo] = useState(true);
-  const [showEditForm, setShowEditForm] = useState(false);
-
-  let parsed: OrganizationData | null = null;
-  try {
-    const raw = Array.isArray(org) ? org[0] : org;
-    parsed = raw ? JSON.parse(raw) : null;
-  } catch {
-    parsed = null;
-  }
-  // Prefer the freshest copy from context.
-  const routeId = Array.isArray(id) ? id[0] : id;
-  const data =
-    (parsed && organizations.find((o) => o.id === parsed!.id)) ||
-    parsed ||
-    organizations.find((o) => String(o.id) === routeId) ||
-    null;
+  const { router, id, organization, isSwitching, switchOrganization, expandMoreInfo, setExpandMoreInfo, showEditForm, setShowEditForm, data } = useOrganizationDetailsScreen();
 
   if (!data) {
     return (

@@ -1,5 +1,5 @@
 import quoteNotesWithTerms from './quoteNotesWithTerms';
-import type { Quote, QuoteItem } from '@/features/quotes/types/models';
+import type { Quote } from '@/features/quotes/types/models';
 
 // Invoice-shaped view of a quote so the existing invoice HTML/PDF renderer can
 // be reused (mirrors utils/quotes/quoteInvoiceAdapter.ts on the web).

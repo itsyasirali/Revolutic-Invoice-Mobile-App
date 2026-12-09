@@ -1,9 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, RefreshControl, Modal } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useReports from '@/features/reports/hooks/useReports';
-import useSidebar from '@/components/providers/SidebarContext/useSidebar';
 import MonthChart from '@/features/reports/components/MonthChart';
 import { TABS, RANGES } from '@/features/reports/helpers/constants';
 import { colors as palette } from '@/lib/colors';
@@ -12,6 +9,7 @@ import Kpi from '@/features/reports/components/blocks/Kpi';
 import Empty from '@/features/reports/components/blocks/Empty';
 import ProgressBar from '@/features/reports/components/blocks/ProgressBar';
 import ListRow from '@/features/reports/components/blocks/ListRow';
+import useReportsScreen from '@/features/reports/hooks/useReportsScreen';
 
 const BLUE = palette.primary;
 const RED = palette.danger;
@@ -19,25 +17,7 @@ const GREEN = palette.success;
 const AMBER = palette.warning;
 
 const ReportsScreen: React.FC = () => {
-  const insets = useSafeAreaInsets();
-  const { openSidebar } = useSidebar();
-  const [range, setRange] = useState('this-year');
-  const [tab, setTab] = useState('overview');
-  const [pickerOpen, setPickerOpen] = useState(false);
-
-  const { data, loading, refreshing, load } = useReports(range);
-
-  const cur: string = data?.currency || '';
-  const money = (n?: number) => `${cur} ${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`.trim();
-  const s = data?.summary;
-  const rangeLabel = RANGES.find((r) => r.value === range)?.label ?? '';
-  const collectionRate = s && s.invoiced > 0 ? Math.round((s.received / s.invoiced) * 100) : 0;
-  const maxAging = Math.max(1, ...(data?.aging ?? []).map((b) => b.amount));
-  const totalExpenses = Math.max(1, ...[data?.expenseCategories?.reduce((a: number, c) => a + c.amount, 0) ?? 0]);
-  const maxCustomer = Math.max(1, ...(data?.customers ?? []).map((c) => c.invoiced));
-  const billablePct =
-    data && data.time.totalHours > 0 ? Math.round((data.time.billableHours / data.time.totalHours) * 100) : 0;
-  const profitPositive = (s?.netProfit ?? 0) >= 0;
+  const { insets, openSidebar, range, setRange, tab, setTab, pickerOpen, setPickerOpen, data, loading, refreshing, load, cur, money, s, rangeLabel, collectionRate, maxAging, totalExpenses, maxCustomer, billablePct, profitPositive } = useReportsScreen();
 
   return (
     <View className="flex-1 bg-white">

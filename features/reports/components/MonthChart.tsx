@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
 import Svg, { Line, Rect, Text as SvgText, G, Path } from 'react-native-svg';
 import { colors } from '@/lib/colors';
-import type { Bar, MonthChartProps } from '@/features/reports/types/props';
+import type { MonthChartProps } from '@/features/reports/types/props';
 
 
 // Same compact formatter the web chart uses for axis ticks.

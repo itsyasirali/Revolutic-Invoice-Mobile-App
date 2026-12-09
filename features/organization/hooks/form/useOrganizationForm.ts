@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import { DeviceEventEmitter } from 'react-native';
 import axios from '@/lib/api';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';

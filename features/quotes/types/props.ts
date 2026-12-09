@@ -1,4 +1,4 @@
-import type { Quote, QuoteItem } from '@/features/quotes/types/models';
+import type { Quote } from '@/features/quotes/types/models';
 export interface Line {
   itemId: string | number | '';
   name: string;
