@@ -34,10 +34,13 @@ const ListMenu: React.FC<{ menu: ListMenuProps }> = ({ menu }) => {
                   menu.sort.onChange(o.value);
                   close();
                 }}
-                className={`flex-row items-center px-3 py-3.5 rounded-md ${active ? 'bg-primary/10' : ''}`}
+                className={`flex-row items-center px-4 py-3.5 rounded-md border mb-2 ${active ? "border-primary" : "border-slate-200"}`}
               >
-                <Text className={`flex-1 text-base ${active ? 'font-bold text-primary' : 'text-slate-700'}`}>{o.label}</Text>
-                {active && <Ionicons name={activeSort?.dir === 'asc' ? 'arrow-up' : 'arrow-down'} size={18} color={colors.primary} />}
+                <View className={`w-5 h-5 rounded-full border-2 items-center justify-center ${active ? "border-primary" : "border-slate-300"}`}>
+                  {active && <View className="w-2.5 h-2.5 rounded-full bg-primary" />}
+                </View>
+                <Text className={`flex-1 ml-3 text-base ${active ? "font-bold text-primary" : "text-slate-700"}`}>{o.label}</Text>
+                {active && <Ionicons name={activeSort?.dir === "asc" ? "arrow-up" : "arrow-down"} size={18} color={colors.primary} />}
               </Pressable>
             );
           })}
@@ -47,7 +50,7 @@ const ListMenu: React.FC<{ menu: ListMenuProps }> = ({ menu }) => {
                 menu.sort.onClear();
                 close();
               }}
-              className="flex-row items-center px-3 py-3.5 mt-1 border-t border-slate-100"
+              className="flex-row items-center px-3 py-3.5 mt-1"
             >
               <Text className="flex-1 text-base text-muted">Clear sort</Text>
               <Ionicons name="close-circle-outline" size={18} color={colors.icon} />
