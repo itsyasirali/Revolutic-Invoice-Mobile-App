@@ -5,121 +5,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useReports from '@/features/reports/hooks/useReports';
 import useSidebar from '@/components/providers/SidebarContext/useSidebar';
 import MonthChart from '@/features/reports/components/MonthChart';
+import { TABS, RANGES } from '@/features/reports/helpers/constants';
 import { colors as palette } from '@/lib/colors';
-
-const TABS = [
-  { key: 'overview', label: 'Overview' },
-  { key: 'sales', label: 'Sales' },
-  { key: 'receivables', label: 'Receivables' },
-  { key: 'expenses', label: 'Expenses' },
-  { key: 'time', label: 'Time' },
-];
-
-const RANGES = [
-  { value: 'this-month', label: 'This Month' },
-  { value: 'last-month', label: 'Last Month' },
-  { value: 'this-quarter', label: 'This Quarter' },
-  { value: 'this-year', label: 'This Year' },
-  { value: 'last-12-months', label: 'Last 12 Months' },
-  { value: 'all-time', label: 'All Time' },
-];
+import Section from '@/features/reports/components/blocks/Section';
+import Kpi from '@/features/reports/components/blocks/Kpi';
+import Empty from '@/features/reports/components/blocks/Empty';
+import ProgressBar from '@/features/reports/components/blocks/ProgressBar';
+import ListRow from '@/features/reports/components/blocks/ListRow';
 
 const BLUE = palette.primary;
 const RED = palette.danger;
 const GREEN = palette.success;
 const AMBER = palette.warning;
-
-/* ───────────── building blocks ───────────── */
-
-const Section: React.FC<{ title: string; hint?: string; right?: React.ReactNode; children: React.ReactNode }> = ({
-  title,
-  hint,
-  right,
-  children,
-}) => (
-  <View className="bg-white rounded-md border border-slate-200 shadow-sm p-4 mb-4">
-    <View className="flex-row items-start justify-between mb-3">
-      <View className="flex-1 pr-2">
-        <Text className="text-base font-bold text-ink">{title}</Text>
-        {!!hint && <Text className="text-xs text-icon mt-0.5">{hint}</Text>}
-      </View>
-      {right}
-    </View>
-    {children}
-  </View>
-);
-
-const Kpi: React.FC<{
-  label: string;
-  value: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  color: string;
-  caption?: string;
-}> = ({ label, value, icon, color, caption }) => (
-  <View className="flex-1 bg-white rounded-md border border-slate-200 shadow-sm p-4">
-    <View className="flex-row items-center justify-between mb-3">
-      <Text className="text-xs font-semibold text-muted uppercase tracking-wide flex-1" numberOfLines={1}>
-        {label}
-      </Text>
-      <View className="w-8 h-8 rounded-full items-center justify-center" style={{ backgroundColor: `${color}1A` }}>
-        <Ionicons name={icon} size={16} color={color} />
-      </View>
-    </View>
-    <Text className="text-xl font-bold text-slate-900" numberOfLines={1} adjustsFontSizeToFit>
-      {value}
-    </Text>
-    {!!caption && <Text className="text-[11px] text-icon mt-1">{caption}</Text>}
-  </View>
-);
-
-const Empty: React.FC<{ icon?: keyof typeof Ionicons.glyphMap; text: string }> = ({ icon = 'file-tray-outline', text }) => (
-  <View className="items-center py-6">
-    <Ionicons name={icon} size={30} color={palette.line} />
-    <Text className="text-icon mt-2 text-sm">{text}</Text>
-  </View>
-);
-
-const ProgressBar: React.FC<{ pct: number; color: string }> = ({ pct, color }) => (
-  <View className="h-2 rounded-full bg-slate-100 overflow-hidden">
-    <View className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, backgroundColor: color }} />
-  </View>
-);
-
-const ListRow: React.FC<{
-  rank?: number;
-  title: string;
-  sub?: string;
-  value: string;
-  valueColor?: string;
-  last?: boolean;
-  children?: React.ReactNode;
-}> = ({ rank, title, sub, value, valueColor = palette.slate[900], last, children }) => (
-  <View className={`py-3 ${last ? '' : 'border-b border-slate-100'}`}>
-    <View className="flex-row items-center">
-      {rank !== undefined && (
-        <View className="w-7 h-7 rounded-full bg-primary/10 items-center justify-center mr-3">
-          <Text className="text-xs font-bold text-primary">{rank}</Text>
-        </View>
-      )}
-      <View className="flex-1 pr-3">
-        <Text className="text-ink font-semibold" numberOfLines={1}>
-          {title}
-        </Text>
-        {!!sub && (
-          <Text className="text-xs text-icon mt-0.5" numberOfLines={1}>
-            {sub}
-          </Text>
-        )}
-      </View>
-      <Text className="font-bold" style={{ color: valueColor }}>
-        {value}
-      </Text>
-    </View>
-    {children && <View className="mt-2">{children}</View>}
-  </View>
-);
-
-/* ───────────── screen ───────────── */
 
 const ReportsScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
