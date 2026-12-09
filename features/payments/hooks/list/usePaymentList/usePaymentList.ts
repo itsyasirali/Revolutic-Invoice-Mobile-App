@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import useSWR, { mutate as globalMutate } from 'swr';
 import axios from '@/lib/api';
-import { Payment } from '@/features/payments/types/payment/payment';
+import type { Payment, RawPaymentDoc } from '@/features/payments/types/payment/payment';
 import { colors } from '@/lib/colors';
 import { paymentsKey } from './shared';
 
@@ -27,7 +27,7 @@ const usePaymentList = () => {
 
     const [showAddForm, setShowAddForm] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
-    const [editingPayment, setEditingPayment] = useState<Payment | null>(null);
+    const [editingPayment, setEditingPayment] = useState<RawPaymentDoc | null>(null);
     const [formLoading, setFormLoading] = useState(false);
 
     const refreshPayments = async () => {
@@ -46,7 +46,7 @@ const usePaymentList = () => {
         setEditingPayment(null);
     };
 
-    const handleEditPayment = (payment: Payment) => {
+    const handleEditPayment = (payment: RawPaymentDoc) => {
         setEditingPayment(payment);
         setShowEditForm(true);
     };
@@ -90,7 +90,7 @@ const usePaymentList = () => {
         }
     };
 
-    const getCustomerName = (payment: any) => {
+    const getCustomerName = (payment: RawPaymentDoc) => {
         if (payment.customer) {
             return payment.customer.customerName || payment.customer.companyName || payment.customer.firstName || 'Unknown Customer';
         }

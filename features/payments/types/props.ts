@@ -1,6 +1,7 @@
+import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
 export interface PaymentFormProps {
-  payment?: any;
-  onSave: (data: any) => Promise<any>;
+  payment?: RawPaymentDoc;
+  onSave: (data: RawPaymentDoc) => Promise<unknown>;
   onCancel: () => void;
   loading?: boolean;
 }

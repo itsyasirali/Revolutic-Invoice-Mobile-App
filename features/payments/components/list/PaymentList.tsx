@@ -65,7 +65,7 @@ const PaymentList = () => {
             return (
               <Pressable
                 key={tab.key}
-                onPress={() => setFilter(tab.key.toLowerCase() as any)}
+                onPress={() => setFilter(tab.key.toLowerCase())}
                 className={`px-5 py-2.5 mr-2 rounded-md border ${isActive
                   ? "bg-primary border-primary"
                   : "bg-white border-slate-200"
@@ -184,7 +184,7 @@ const PaymentList = () => {
         onClose={handleCloseEdit}
       >
         <PaymentForm
-          payment={editingPayment}
+          payment={editingPayment ?? undefined}
           onSave={handleSaveSuccess}
           onCancel={handleCloseEdit}
           loading={formLoading}

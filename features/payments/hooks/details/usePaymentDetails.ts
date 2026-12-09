@@ -9,6 +9,7 @@ import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
 import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 import { colors } from '@/lib/colors';
 import confirmDelete from '@/lib/utils/confirmDelete';
+import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
 
 const usePaymentDetails = () => {
     const { id, payment } = useLocalSearchParams();
@@ -17,7 +18,7 @@ const usePaymentDetails = () => {
     const { templates } = useTemplatesList();
 
     // 1. Initial Data from Params
-    const [paymentData, setPaymentData] = useState<any>(() => {
+    const [paymentData, setPaymentData] = useState<RawPaymentDoc | null>(() => {
         try {
             return payment ? JSON.parse(Array.isArray(payment) ? payment[0] : payment) : null;
         } catch (e) {
@@ -32,7 +33,7 @@ const usePaymentDetails = () => {
         if (!paymentId) return;
         axios.get(`/api/payments/${paymentId}`)
             .then((res) => {
-                if (res.data?.payment) setPaymentData((prev: any) => ({ ...prev, ...res.data.payment }));
+                if (res.data?.payment) setPaymentData((prev) => ({ ...prev, ...res.data.payment }));
             })
             .catch((err) => console.error('Failed to load payment:', err));
     }, [id]);
@@ -44,7 +45,7 @@ const usePaymentDetails = () => {
     const [expandMoreInfo, setExpandMoreInfo] = useState(true);
 
     // 3. Handlers
-    const handleSaveSuccess = async (savedPayment: any) => {
+    const handleSaveSuccess = async (savedPayment?: RawPaymentDoc) => {
         if (savedPayment) {
             setPaymentData(savedPayment);
         }
@@ -56,7 +57,7 @@ const usePaymentDetails = () => {
         confirmDelete({
             message: "Are you sure you want to delete this payment?",
             onConfirm: async () => {
-                const result = await deletePayment(paymentData.id);
+                const result = await deletePayment(String(paymentData?.id ?? ''));
                 if (result.success) router.back();
                 else Alert.alert("Error", result.error || "Delete failed");
             },
@@ -68,13 +69,13 @@ const usePaymentDetails = () => {
         setShowMenu(false);
         try {
             setLoading(true);
-            const templateObj = paymentData.templateId || null;
+            const templateObj = paymentData?.templateId || null;
             const templateConfig = (templateObj && typeof templateObj === 'object')
                 ? (templateObj.design || templateObj.config || templateObj)
-                : templateObj;
+                : null;
 
-            const { uri } = await Print.printToFileAsync(renderReceipt(paymentData, templateConfig));
-            const fileName = `Receipt-${paymentData.paymentNumber || 'draft'}.pdf`;
+            const { uri } = await Print.printToFileAsync(renderReceipt(paymentData ?? {}, templateConfig));
+            const fileName = `Receipt-${paymentData?.paymentNumber || 'draft'}.pdf`;
             await savePDFToDevice(uri, fileName);
         } catch (error) {
             console.error("Download Receipt Error:", error);
@@ -96,7 +97,7 @@ const usePaymentDetails = () => {
         // Ensure template is populated
         let dataToPass = { ...paymentData };
         if (dataToPass.templateId && typeof dataToPass.templateId !== 'object') {
-            const foundTemplate = templates.find((t: any) => t.id === dataToPass.templateId || t.id === dataToPass.templateId);
+            const foundTemplate = templates.find((t) => t.id === dataToPass.templateId);
             if (foundTemplate) {
                 dataToPass.templateId = foundTemplate.raw || foundTemplate;
             }
@@ -114,7 +115,7 @@ const usePaymentDetails = () => {
         // Ensure template is populated
         let dataToPass = { ...paymentData };
         if (dataToPass.templateId && typeof dataToPass.templateId !== 'object') {
-            const foundTemplate = templates.find((t: any) => t.id === dataToPass.templateId || t.id === dataToPass.templateId);
+            const foundTemplate = templates.find((t) => t.id === dataToPass.templateId);
             if (foundTemplate) {
                 dataToPass.templateId = foundTemplate.raw || foundTemplate;
             }
@@ -123,7 +124,7 @@ const usePaymentDetails = () => {
         router.push({
             pathname: "/payments/email",
             params: {
-                paymentId: paymentData.id,
+                paymentId: paymentData?.id,
                 paymentData: JSON.stringify(dataToPass)
             }
         });
@@ -177,25 +178,24 @@ const usePaymentDetails = () => {
         }
     };
 
-    const statusStyle = getStatusStyle(paymentData?.paymentMode);
+    const statusStyle = getStatusStyle(paymentData?.paymentMode ?? '');
 
     const customerName =
         paymentData?.customerName ||
         paymentData?.customer?.customerName ||
         "Unknown Customer";
 
-    const customerInitial = (
+    const customerInitial = String(
         paymentData?.customerName ||
         paymentData?.customer?.id ||
         "C"
-    )?.charAt(0).toUpperCase();
+    ).charAt(0).toUpperCase();
 
     const customerEmail =
         paymentData?.customerEmail ||
-        (typeof paymentData?.customerId === "object"
-            ? paymentData?.customerId?.email ||
-              paymentData?.customerId?.contacts?.[0]?.email
-            : "");
+        paymentData?.customer?.email ||
+        paymentData?.customer?.contacts?.[0]?.email ||
+        "";
 
     const formattedAmount = Number(paymentData?.amountReceived || 0).toFixed(2);
     const formattedPaymentDate = paymentData?.paymentDate ? new Date(paymentData.paymentDate).toLocaleDateString() : "";

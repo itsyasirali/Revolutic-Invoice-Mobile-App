@@ -6,14 +6,16 @@ import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
 import renderReceipt from '@/features/templates/helpers/render/receipt/renderReceipt';
 import axios from '@/lib/api';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
+import type { Template } from '@/features/templates/types/template/template';
 
 const usePaymentPreview = () => {
     const params = useLocalSearchParams();
     const router = useRouter();
     const { paymentData } = params;
 
-    const [payment, setPayment] = useState<any>(null);
-    const [template, setTemplate] = useState<any>(null);
+    const [payment, setPayment] = useState<RawPaymentDoc | null>(null);
+    const [template, setTemplate] = useState<Template | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -42,13 +44,13 @@ const usePaymentPreview = () => {
         }
     }, [paymentData]);
 
-    const selectTemplate = async (picked: any, chosen: boolean) => {
+    const selectTemplate = async (picked: Template, chosen: boolean) => {
         setTemplate(picked);
         if (!chosen) return;
-        setPayment((prev: any) => ({ ...prev, templateId: picked.id }));
+        setPayment((prev) => ({ ...prev, templateId: picked.id }));
         if (Number(payment?.id) > 0) {
             try {
-                await axios.put(`/api/payments/${payment.id}`, { templateId: picked.id });
+                await axios.put(`/api/payments/${payment?.id}`, { templateId: picked.id });
             } catch (e) {
                 Alert.alert("Error", getErrorMessage(e, "Failed to save the template"));
             }

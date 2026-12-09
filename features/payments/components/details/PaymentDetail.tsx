@@ -132,7 +132,7 @@ const PaymentDetail: React.FC = () => {
                 Payment#
               </Text>
               <Text className="text-ink font-bold text-lg">
-                {paymentData.paymentNumber || `#${paymentData.id.slice(-6)}`}
+                {paymentData.paymentNumber || `#${String(paymentData.id ?? '').slice(-6)}`}
               </Text>
             </View>
           </View>
@@ -145,7 +145,7 @@ const PaymentDetail: React.FC = () => {
               <Text className="font-bold text-lg mb-4 text-ink">
                 Applied Invoices ({paymentData.appliedInvoices.length})
               </Text>
-              {paymentData.appliedInvoices.map((item: any, index: number) => (
+              {paymentData.appliedInvoices.map((item, index) => (
                 <View
                   key={index}
                   className="flex-row justify-between items-start py-4 border-b border-slate-50 last:border-0"

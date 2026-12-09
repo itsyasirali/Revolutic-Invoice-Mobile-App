@@ -7,10 +7,15 @@ import useCustomerList from '@/features/customers/hooks/list/useCustomerList/use
 import { PaymentFormData } from '@/features/payments/types/payment/form'; // Ensure this type exists or use any for now if broken
 import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
+import type { Customer } from '@/features/customers/types/customer';
+import type { UnpaidInvoice } from '@/features/payments/types/payment/payment';
+import type { DropdownOption } from '@/types/components/ui';
+import refId from '@/features/invoices/helpers/refId';
 
 const usePaymentForm = (
-    initialPayment?: any,
-    onSave?: (data: any) => Promise<any>,
+    initialPayment?: RawPaymentDoc,
+    onSave?: (data: RawPaymentDoc) => Promise<unknown>,
     onCancel?: () => void
 ) => {
     const params = useLocalSearchParams();
@@ -23,9 +28,9 @@ const usePaymentForm = (
     const [paymentData, setPaymentData] = useState<PaymentFormData>(() => {
         if (initialPayment) {
             return {
-                customerId: initialPayment.customer?.id || initialPayment.customerId?.id || initialPayment.customerId || '',
-                customerName: initialPayment.customer?.customerName || initialPayment.customerId?.customerName || initialPayment.customerName || '',
-                customerEmail: initialPayment.customer?.email || initialPayment.customerId?.email || initialPayment.customerEmail || '',
+                customerId: String(initialPayment.customer?.id ?? initialPayment.customerId ?? ''),
+                customerName: initialPayment.customer?.customerName || initialPayment.customerName || '',
+                customerEmail: initialPayment.customer?.email || initialPayment.customerEmail || '',
                 paymentDate: initialPayment.paymentDate ? new Date(initialPayment.paymentDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
                 paymentMethod: initialPayment.paymentMode || initialPayment.paymentMethod || 'Cash',
                 reference: initialPayment.reference || initialPayment.referenceNo || '',
@@ -35,7 +40,7 @@ const usePaymentForm = (
                 description: initialPayment.description || '',
                 status: initialPayment.status || 'Pending',
                 notes: initialPayment.notes || '',
-                templateId: initialPayment.templateId?.id || initialPayment.templateId || '',
+                templateId: String(refId(initialPayment.templateId) ?? ''),
             };
         }
         return {
@@ -57,8 +62,8 @@ const usePaymentForm = (
 
     const [customerSearchTerm, setCustomerSearchTerm] = useState('');
     const [customerDropdownOpen, setCustomerDropdownOpen] = useState(false);
-    const [selectedCustomerData, setSelectedCustomerData] = useState<any>(null);
-    const [unpaidInvoices, setUnpaidInvoices] = useState<any[]>([]);
+    const [selectedCustomerData, setSelectedCustomerData] = useState<Customer | null>(null);
+    const [unpaidInvoices, setUnpaidInvoices] = useState<UnpaidInvoice[]>([]);
     const [appliedAmounts, setAppliedAmounts] = useState<Record<string, number>>({});
     const [payAllRemaining, setPayAllRemaining] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -86,7 +91,7 @@ const usePaymentForm = (
                 // Use relative path with configured axios
                 const response = await axios.get(`/api/invoices?customerId=${paymentData.customerId}`);
                 const invoices = response.data.invoices || response.data || [];
-                const eligible = invoices.filter((inv: any) => {
+                const eligible = invoices.filter((inv: UnpaidInvoice) => {
                     const status = inv.status?.toLowerCase() || '';
                     return (status === 'sent' || status === 'partially paid' || status === 'overdue') && (inv.remaining || 0) > 0;
                 });
@@ -100,7 +105,7 @@ const usePaymentForm = (
         fetchUnpaidInvoices();
     }, [paymentData.customerId]);
 
-    const selectCustomer = (customer: any) => {
+    const selectCustomer = (customer: Customer) => {
         setPaymentData((prev) => ({
             ...prev,
             customerId: customer.id,
@@ -150,7 +155,7 @@ const usePaymentForm = (
         });
     };
 
-    const handleAppliedAmountChange = (invoiceId: string, value: string) => {
+    const handleAppliedAmountChange = (invoiceId: string | number, value: string) => {
         const numValue = value === '' ? 0 : Number(value);
         setAppliedAmounts((prev) => {
             const newApplied = { ...prev, [invoiceId]: numValue };
@@ -160,7 +165,7 @@ const usePaymentForm = (
         });
     };
 
-    const handlePayInFull = (invoiceId: string, remaining: number) => {
+    const handlePayInFull = (invoiceId: string | number, remaining: number) => {
         setAppliedAmounts((prev) => {
             const newApplied = { ...prev, [invoiceId]: remaining };
             const total = Object.values(newApplied).reduce((sum, val) => sum + (val || 0), 0);
@@ -173,7 +178,7 @@ const usePaymentForm = (
     const amountVal = Number(paymentData.amount || 0);
     const amountInExcess = Math.max(amountVal - totalApplied, 0);
 
-    const activeCustomers = customers.filter((c: any) => {
+    const activeCustomers = customers.filter((c) => {
         const isInactive = String(c.status || '').toLowerCase().includes('inactive');
         return !isInactive || String(c.id) === String(paymentData.customerId);
     });
@@ -239,7 +244,7 @@ const usePaymentForm = (
     };
 
     const handleInputChange = (field: keyof PaymentFormData, value: string | number) => {
-        setPaymentData((prev: any) => ({ ...prev, [field]: value }));
+        setPaymentData((prev) => ({ ...prev, [field]: value }));
 
         if (field === 'amount') {
             const totalAmount = Number(value) || 0;
@@ -271,7 +276,7 @@ const usePaymentForm = (
         return true;
     };
 
-    const submitPayment = async (onSave?: (data: any) => Promise<any>, onCancel?: () => void) => {
+    const submitPayment = async (onSave?: (data: RawPaymentDoc) => Promise<unknown>, onCancel?: () => void) => {
         if (!validatePayment()) return;
 
         const result = await handleSave(false);
@@ -287,7 +292,7 @@ const usePaymentForm = (
         }
     };
 
-    const previewPayment = async (onSave?: (data: any) => Promise<any>, onCancel?: () => void) => {
+    const previewPayment = async (onSave?: (data: RawPaymentDoc) => Promise<unknown>, onCancel?: () => void) => {
         if (!validatePayment()) return;
 
         // Construct payload locally without saving
@@ -303,7 +308,7 @@ const usePaymentForm = (
                 }
             });
 
-        const selectedTemplate = templates.find((t: any) => t.id === paymentData.templateId || t.id === paymentData.templateId);
+        const selectedTemplate = templates.find((t) => t.id === paymentData.templateId);
 
         const previewData = {
             paymentDate: paymentData.paymentDate,
@@ -343,8 +348,8 @@ const usePaymentForm = (
 
     const paymentMethods = ['Cash', 'Bank Transfer', 'Credit Card', 'Check', 'Other'];
 
-    const handleSelectCustomerOption = (opt: any) => {
-        const selected = customers.find((c: any) => c.id === opt.value);
+    const handleSelectCustomerOption = (opt: DropdownOption) => {
+        const selected = customers.find((c) => c.id === opt.value);
         if (selected) selectCustomer(selected);
     };
 

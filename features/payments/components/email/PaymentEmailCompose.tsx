@@ -31,7 +31,7 @@ const PaymentEmailCompose = () => {
         removeEmail,
         updateSubject,
         updateMessage,
-    } = usePaymentEmail(paymentId as string, paymentData);
+    } = usePaymentEmail(paymentId as string, Array.isArray(paymentData) ? paymentData[0] : paymentData);
 
     if (loading) {
         return (

@@ -5,13 +5,15 @@ import axios from '@/lib/api';
 import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 import type { EmailData } from '@/features/payments/types/hooks';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
+import refId from '@/features/invoices/helpers/refId';
 
 
-const usePaymentEmail = (paymentId: string, paymentDataParam?: any) => {
+const usePaymentEmail = (paymentId: string, paymentDataParam?: RawPaymentDoc | string) => {
     const router = useRouter();
     const { user } = useProfile();
 
-    const [payment, setPayment] = useState<any>(null);
+    const [payment, setPayment] = useState<RawPaymentDoc | null>(null);
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
 
@@ -31,7 +33,7 @@ const usePaymentEmail = (paymentId: string, paymentDataParam?: any) => {
             if (!paymentId && !paymentDataParam) return;
 
             try {
-                let paymentData: any;
+                let paymentData: RawPaymentDoc | undefined;
 
                 if (paymentDataParam) {
                     paymentData = typeof paymentDataParam === 'string' ? JSON.parse(paymentDataParam as string) : paymentDataParam;
@@ -47,12 +49,12 @@ const usePaymentEmail = (paymentId: string, paymentDataParam?: any) => {
                 const userEmail = user?.email || '';
                 const companyName = user?.companyName || 'InvoiceSmarty';
 
-                const customer = paymentData.customer || paymentData.customerId;
+                const customer = paymentData.customer;
                 const allCustomerEmails: string[] = [];
                 if (paymentData.customerEmail) allCustomerEmails.push(paymentData.customerEmail);
                 if (customer?.email && !allCustomerEmails.includes(customer.email)) allCustomerEmails.push(customer.email);
                 if (customer?.contacts) {
-                    customer.contacts.forEach((c: any) => {
+                    customer.contacts.forEach((c) => {
                         if (c.email && !allCustomerEmails.includes(c.email)) allCustomerEmails.push(c.email);
                     });
                 }
@@ -101,16 +103,16 @@ ${companyName}`;
 
         setSending(true);
         try {
-            let idToUse = payment.id;
+            let idToUse = payment?.id;
 
             // If draft, create payment first
             if (!idToUse || idToUse === 'preview') {
                 const payload = { ...payment };
                 if (payload.templateId && typeof payload.templateId === 'object') {
-                    payload.templateId = payload.templateId.id || payload.templateId.id;
+                    payload.templateId = refId(payload.templateId);
                 }
                 if (!payload.customerId && payload.customer) { // Ensure customerId
-                    payload.customerId = payload.customer.id || payload.customer.id;
+                    payload.customerId = payload.customer.id;
                 }
 
                 const createResponse = await axios.post(`/api/payments`, payload);
