@@ -32,7 +32,7 @@ const ExpenseDetails = () => {
       ]}
       icon="wallet-outline"
       name={expense?.category?.name || expense?.expenseNumber || ''}
-      badge={expense ? { label: expense.status, ...getStatusStyle(expense.status) } : undefined}
+      badge={expense ? { label: expense.status ?? '', ...getStatusStyle(expense.status) } : undefined}
       description={expense?.description}
       rows={[
         { label: 'Expense Number', value: expense?.expenseNumber },

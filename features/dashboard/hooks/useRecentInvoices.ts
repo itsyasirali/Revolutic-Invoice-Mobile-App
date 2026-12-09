@@ -85,7 +85,7 @@ const useRecentInvoices = (overrides?: {
   };
 
   const handleViewAll = () => {
-    router.push("/invoices" as any);
+    router.push("/invoices");
   };
 
   return {

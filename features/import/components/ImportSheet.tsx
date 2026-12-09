@@ -2,16 +2,16 @@ import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import useImport from '@/features/import/hooks/useImport/useImport';
-import type { RowStatus } from '@/features/import/types/hooks';
+import type { ImportRow, RowStatus } from '@/features/import/types/hooks';
 import StandardModal from '@/components/ui/StandardModal';
 import { colors } from '@/lib/colors';
 import type { ImportSheetProps } from '@/features/import/types/props';
 
 // The most descriptive fields of a draft row, for a compact summary.
-const rowTitle = (r: Record<string, any>) =>
+const rowTitle = (r: ImportRow) =>
   r.customerName || r.name || r.invoiceNumber || r.quoteNumber || r.paymentNumber || r.projectName || r.vendor || r.description || 'Record';
 
-const rowSub = (r: Record<string, any>) =>
+const rowSub = (r: ImportRow) =>
   [r.customerName, r.email, r.invoiceDate || r.quoteDate || r.paymentDate || r.expenseDate || r.date, r.startTime && `${r.startTime} - ${r.endTime}`, r.total ?? r.amount ?? r.sellingPrice]
     .filter((v) => v !== undefined && v !== null && v !== '')
     .join(' · ');

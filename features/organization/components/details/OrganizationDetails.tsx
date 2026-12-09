@@ -53,7 +53,7 @@ const OrganizationDetails: React.FC = () => {
     .filter(Boolean)
     .join(', ');
 
-  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/organization' as any));
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/organization'));
 
   const handleOpenOrg = async () => {
     if (!isCurrent) {

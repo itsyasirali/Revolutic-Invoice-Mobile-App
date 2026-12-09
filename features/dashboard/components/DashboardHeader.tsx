@@ -44,7 +44,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({
         <View className="flex-row items-center gap-2">
           {/* Notification Bell */}
           <Pressable
-            onPress={() => router.push('/notifications' as any)}
+            onPress={() => router.push('/notifications')}
             className="w-10 h-10 rounded-full bg-white items-center justify-center relative border border-slate-200 shadow-sm active:bg-slate-100"
           >
             <Ionicons name="notifications-outline" size={20} color={colors.slate[700]} />

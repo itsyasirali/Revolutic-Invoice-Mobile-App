@@ -25,12 +25,12 @@ const TimeEntryDetails = () => {
       onEdit={locked ? undefined : () => setShowEdit(true)}
       actions={actions}
       stats={[
-        { label: 'Duration', value: formatDuration(entry?.duration) },
+        { label: 'Duration', value: formatDuration(Number(entry?.duration)) },
         { label: 'Amount', value: formatMoney(entry?.amount, entry?.customer?.currency) },
       ]}
       icon="time-outline"
       name={entry?.project || entry?.description || entry?.entryNumber || ''}
-      badge={entry ? { label: entry.status, ...getStatusStyle(entry.status) } : undefined}
+      badge={entry ? { label: entry.status ?? '', ...getStatusStyle(entry.status) } : undefined}
       description={entry?.description}
       rows={[
         { label: 'Entry Number', value: entry?.entryNumber },

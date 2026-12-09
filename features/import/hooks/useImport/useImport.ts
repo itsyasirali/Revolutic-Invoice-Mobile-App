@@ -4,8 +4,9 @@ import * as DocumentPicker from 'expo-document-picker';
 import showToast from '@/lib/utils/toast';
 import type { ImportKind, RowStatus, ImportIssue, ImportRow } from '@/features/import/types/hooks';
 import KIND_ENTITY from './KIND_ENTITY';
+import appendFile from '@/lib/utils/formData/appendFile';
 
-const errorData = (err: any) => err?.response?.data as { message?: string; errors?: ImportIssue[] } | undefined;
+const errorData = (err: unknown) => (err as { response?: { data?: unknown } } | null)?.response?.data as { message?: string; errors?: ImportIssue[] } | undefined;
 
 /** Import flow for one record type. `onDone` runs after records were saved (to refresh the list). */
 const useImport = (kind: ImportKind, onDone?: () => void) => {
@@ -41,11 +42,11 @@ const useImport = (kind: ImportKind, onDone?: () => void) => {
     setDone(null);
     try {
       const form = new FormData();
-      form.append(kind, {
+      appendFile(form, kind, {
         uri: asset.uri,
         name: asset.name || `${kind}.csv`,
         type: asset.mimeType || 'text/csv',
-      } as any);
+      });
       form.append('dryRun', 'true');
       const { data } = await axios.post('/api/import', form, {
         headers: { 'Content-Type': 'multipart/form-data' },

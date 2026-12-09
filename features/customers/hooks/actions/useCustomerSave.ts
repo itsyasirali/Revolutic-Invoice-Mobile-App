@@ -4,6 +4,7 @@ import axios from '@/lib/api';
 import type { Customer } from '@/features/customers/types/customer';
 import buildCustomerFormData from '@/features/customers/helpers/formData';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import appendFile from '@/lib/utils/formData/appendFile';
 
 // Create / update API calls for a customer (multipart form).
 const useCustomerSave = () => {
@@ -20,7 +21,7 @@ const useCustomerSave = () => {
             setLoading(true);
             const formData = buildCustomerFormData(data);
             if (files?.kept) formData.append('existingDocuments', JSON.stringify(files.kept));
-            files?.added.forEach((doc) => formData.append('documents', doc as unknown as Blob));
+            files?.added.forEach((doc) => appendFile(formData, 'documents', doc));
             const res = await axios[method](url, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });

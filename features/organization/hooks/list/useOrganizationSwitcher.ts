@@ -44,7 +44,7 @@ const useOrganizationSwitcher = (): UseOrganizationSwitcherReturn => {
   const handleAddNewOrg = useCallback(() => {
     setIsOpen(false);
     router.push({
-      pathname: '/organization-setup' as any,
+      pathname: '/organization-setup',
       params: { mode: 'new' },
     });
   }, [router]);

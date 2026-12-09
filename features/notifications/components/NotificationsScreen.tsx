@@ -31,11 +31,11 @@ const NotificationsScreen: React.FC = () => {
     if (n.kind === 'invoice') {
       const template = n.raw?.templateId && typeof n.raw.templateId === 'object' ? n.raw.templateId : undefined;
       router.push({
-        pathname: '/invoices/[id]' as any,
+        pathname: '/invoices/[id]',
         params: { invoiceData: JSON.stringify(n.raw), id: String(n.raw.id), template: template ? JSON.stringify(template) : undefined },
       });
     } else {
-      router.push({ pathname: '/payments/[id]' as any, params: { id: String(n.raw.id), payment: JSON.stringify(n.raw) } });
+      router.push({ pathname: '/payments/[id]', params: { id: String(n.raw.id), payment: JSON.stringify(n.raw) } });
     }
   };
 

@@ -2,10 +2,11 @@ import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import useRecordList from '@/hooks/common/data/useRecordList';
 import useTimeEntryListMenu from '@/hooks/common/ui/listMenus/useTimeEntryListMenu';
+import type { TimeEntry } from '@/features/time-tracking/types/models';
 
 const useTimeEntryList = () => {
   const [showAdd, setShowAdd] = useState(false);
-  const list = useRecordList<any>({
+  const list = useRecordList<TimeEntry>({
     url: '/api/time-tracking',
     listKey: 'timeEntries',
     searchText: (t) =>

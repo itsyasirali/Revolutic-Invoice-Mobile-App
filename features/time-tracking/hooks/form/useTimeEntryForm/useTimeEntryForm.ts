@@ -6,6 +6,7 @@ import useProjectOptions from '@/hooks/common/data/useLookups/useProjectOptions'
 import type { DropdownOption } from '@/types/components/ui';
 import type { TimeEntryFormProps } from '@/features/time-tracking/types/props';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { Task } from '@/features/projects/types/props';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -37,7 +38,7 @@ const useTimeEntryForm = ({ entry, preset, onSuccess }: Pick<TimeEntryFormProps,
     }
     axios
       .get(`/api/projects/${projectId}`)
-      .then((r) => setTaskOptions((r.data?.tasks ?? []).map((t: any) => ({ label: t.name, value: t.id }))))
+      .then((r) => setTaskOptions((r.data?.tasks ?? []).map((t: Task) => ({ label: t.name, value: t.id }))))
       .catch(() => setTaskOptions([]))
       .finally(() => setTasksLoaded(true));
   }, [projectId]);

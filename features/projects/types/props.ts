@@ -1,5 +1,6 @@
+import type { Project } from '@/features/projects/types/models';
 export interface ProjectFormProps {
-  project?: any | null;
+  project?: Project | null;
   onCancel: () => void;
   onSuccess: () => void;
 }

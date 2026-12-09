@@ -7,6 +7,7 @@ import useProjectOptions from '@/hooks/common/data/useLookups/useProjectOptions'
 import useExpenseCategoryOptions from '@/hooks/common/data/useLookups/useExpenseCategoryOptions';
 import type { ExpenseFormProps } from '@/features/expenses/types/props';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import appendFile from '@/lib/utils/formData/appendFile';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -36,7 +37,7 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
   // A saved expense keeps its currency; otherwise it follows the selected customer.
   const currency: string =
     (isEditing && String(customerId) === String(expense?.customerId ?? '') ? expense?.currency : undefined) ??
-    (customers.find((c: any) => String(c.id) === String(customerId))?.currency || 'PKR');
+    (customers.find((c) => String(c.id) === String(customerId))?.currency || 'PKR');
   const existingReceipt = !removeReceipt && !receipt ? expense?.attachment : null;
 
   const pickReceipt = async () => {
@@ -66,7 +67,7 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
     setSaving(true);
     setError(null);
     try {
-      const body: Record<string, any> = {
+      const body: Record<string, string | number | boolean | null> = {
         expenseDate,
         categoryName,
         ...(categoryName ? {} : { categoryId: null }),
@@ -79,15 +80,15 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
         billable,
       };
       // A receipt goes up as multipart (same fields the web form sends); otherwise plain JSON.
-      let payload: any = body;
-      let config: any;
+      let payload: FormData | typeof body = body;
+      let config: { headers: Record<string, string> } | undefined;
       if (receipt || removeReceipt) {
         const form = new FormData();
         Object.entries(body).forEach(([k, v]) => {
           if (v !== null && v !== undefined && v !== '') form.append(k, String(v));
         });
         if (!projectId) form.append('projectId', ''); // lets an edit remove the project
-        if (receipt) form.append('attachment', { uri: receipt.uri, name: receipt.name, type: receipt.type } as any);
+        if (receipt) appendFile(form, 'attachment', receipt);
         if (removeReceipt && !receipt) form.append('removeAttachment', 'true');
         payload = form;
         config = { headers: { 'Content-Type': 'multipart/form-data' } };

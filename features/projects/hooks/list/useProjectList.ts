@@ -2,10 +2,11 @@ import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import useRecordList from '@/hooks/common/data/useRecordList';
 import useProjectListMenu from '@/hooks/common/ui/listMenus/useProjectListMenu';
+import type { Project } from '@/features/projects/types/models';
 
 const useProjectList = () => {
   const [showAdd, setShowAdd] = useState(false);
-  const list = useRecordList<any>({
+  const list = useRecordList<Project>({
     url: '/api/projects',
     listKey: 'projects',
     searchText: (p) => `${p.name} ${p.projectNumber} ${p.customer?.customerName || ''} ${p.customer?.companyName || ''}`,

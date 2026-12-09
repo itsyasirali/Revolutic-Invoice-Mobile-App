@@ -45,7 +45,7 @@ const OrganizationList = () => {
 
   const handleOpen = (org: OrganizationData) => {
     router.push({
-      pathname: '/organization/[id]' as any,
+      pathname: '/organization/[id]',
       params: { id: String(org.id), org: JSON.stringify(org) },
     });
   };
@@ -79,7 +79,7 @@ const OrganizationList = () => {
         title="Organizations"
         onAddPress={handleAdd}
         addLabel={organizations.length >= maxOrganizationsPerUser ? 'Request More' : 'New Organization'}
-        onBackPress={() => (router.canGoBack() ? router.back() : router.replace('/settings' as any))}
+        onBackPress={() => (router.canGoBack() ? router.back() : router.replace('/settings'))}
       />
 
       {/* Search Bar */}

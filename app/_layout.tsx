@@ -74,7 +74,7 @@ const RootLayoutNav = () => {
         if (!activeOrg) {
           // Authenticated but no organization set up yet
           if (!isOrgSetup) {
-            router.replace('/organization-setup' as any);
+            router.replace('/organization-setup');
           }
         } else {
           // Authenticated and has organization

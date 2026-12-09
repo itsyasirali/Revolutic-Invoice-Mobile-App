@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import useProjectActions from '@/features/projects/hooks/actions/useProjectActions';
 import type { Task, ProjectTasksProps } from '@/features/projects/types/props';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useProjectTasks = ({ projectId, tasks, onTasks, onTasksChanged }: Pick<ProjectTasksProps, 'projectId' | 'tasks' | 'onTasks' | 'onTasksChanged'>) => {
   const { createTask, updateTask, deleteTask } = useProjectActions();
@@ -11,7 +12,7 @@ const useProjectTasks = ({ projectId, tasks, onTasks, onTasksChanged }: Pick<Pro
   const [description, setDescription] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const fail = (e: any, fallback: string) => Alert.alert('Error', e?.response?.data?.message || fallback);
+  const fail = (e: unknown, fallback: string) => Alert.alert('Error', getErrorMessage(e, fallback));
   const doneCount = tasks.filter((t) => t.status === 'Completed').length;
   const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
 

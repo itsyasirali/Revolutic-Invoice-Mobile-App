@@ -1,5 +1,6 @@
+import type { Expense } from '@/features/expenses/types/models';
 export interface ExpenseFormProps {
-  expense?: any | null;
+  expense?: Expense | null;
   onCancel: () => void;
   onSuccess: () => void;
 }

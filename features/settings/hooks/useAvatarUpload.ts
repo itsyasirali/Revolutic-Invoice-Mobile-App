@@ -6,6 +6,7 @@ import getCachedUser from '@/features/auth/hooks/session/useProfile/getCachedUse
 import updateCachedUser from '@/features/auth/hooks/session/useProfile/updateCachedUser';
 import showToast from '@/lib/utils/toast';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import appendFile from '@/lib/utils/formData/appendFile';
 
 const MAX_BYTES = 2 * 1024 * 1024; // same limit as the server
 
@@ -25,7 +26,7 @@ const useAvatarUpload = () => {
     setUploading(true);
     try {
       const form = new FormData();
-      form.append('image', { uri: asset.uri, name: asset.name || 'profile.jpg', type: asset.mimeType || 'image/jpeg' } as any);
+      appendFile(form, 'image', { uri: asset.uri, name: asset.name || 'profile.jpg', type: asset.mimeType || 'image/jpeg' });
       const { data } = await axios.post('/api/auth/profile/avatar', form, { headers: { 'Content-Type': 'multipart/form-data' } });
 
       // Update the shared profile so Settings, the sidebar and this screen change at once.

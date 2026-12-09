@@ -40,7 +40,7 @@ const ExpenseList = () => {
       keyOf={(e) => String(e.id)}
       renderItem={(e) => (
         <RecordCard
-          onPress={() => router.push({ pathname: '/expenses/[id]' as any, params: { id: String(e.id), record: JSON.stringify(e) } })}
+          onPress={() => router.push({ pathname: '/expenses/[id]', params: { id: String(e.id), record: JSON.stringify(e) } })}
           initial={(e.category?.name?.[0] || 'E').toUpperCase()}
           title={e.category?.name || e.expenseNumber}
           subtitle={[e.expenseNumber, e.description].filter(Boolean).join(' • ')}
