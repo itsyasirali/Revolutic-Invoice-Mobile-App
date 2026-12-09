@@ -25,7 +25,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({
 
   return (
     <View
-      className="px-4 pb-2 bg-white"
+      className="px-4 pb-2 bg-background"
       style={{ paddingTop: insets.top + 3 }}
     >
       <View className="flex-row items-center justify-between">

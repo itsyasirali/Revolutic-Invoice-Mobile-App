@@ -31,7 +31,7 @@ const ListPageHeader: React.FC<ListPageHeaderProps> = ({
 
   return (
     <View
-      className="flex-row items-center justify-between px-4 pb-1 bg-white"
+      className="flex-row items-center justify-between px-4 pb-1 bg-background"
       style={{ paddingTop: insets.top + 3 }}
     >
       <View className="flex-row items-center flex-1 mr-2">
