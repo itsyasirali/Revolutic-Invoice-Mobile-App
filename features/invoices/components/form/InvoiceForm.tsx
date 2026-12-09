@@ -8,6 +8,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import useInvoiceForm from '@/features/invoices/hooks/form/useInvoiceForm';
 import { Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
+import AmountInputRow from '@/features/invoices/components/form/AmountInputRow';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { InvoiceFormProps } from '@/features/invoices/types/invoice/form';
 import { colors } from '@/lib/colors';
@@ -224,49 +225,10 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, sourceUrl, sourc
         </View>
 
         <View className="mb-20 px-2">
-          <View className="flex-row justify-between items-center mb-2">
-            <Text className="text-gray-500 text-sm font-semibold">Discount (%)</Text>
-            <View className="w-20">
-              <InputField
-                label=""
-                value={discountPercent}
-                onChangeText={(v) => setDiscountPercent(sanitizeAmount(v))}
-                keyboardType="decimal-pad"
-                placeholder="0"
-                containerStyle="mb-0"
-                inputStyle="text-right py-1 px-2 h-10"
-              />
-            </View>
-          </View>
-          <View className="flex-row justify-between items-center mb-2">
-            <Text className="text-gray-500 text-sm font-semibold">Tax (%)</Text>
-            <View className="w-20">
-              <InputField
-                label=""
-                value={taxPercent}
-                onChangeText={(v) => setTaxPercent(sanitizeAmount(v))}
-                keyboardType="decimal-pad"
-                placeholder="0"
-                containerStyle="mb-0"
-                inputStyle="text-right py-1 px-2 h-10"
-              />
-            </View>
-          </View>
+          <AmountInputRow label="Discount (%)" value={discountPercent} onChange={setDiscountPercent} placeholder="0" />
+          <AmountInputRow label="Tax (%)" value={taxPercent} onChange={setTaxPercent} placeholder="0" />
           {showShipping && (
-            <View className="flex-row justify-between items-center mb-2">
-              <Text className="text-gray-500 text-sm font-semibold">Shipping</Text>
-              <View className="w-24">
-                <InputField
-                  label=""
-                  value={shipping}
-                  onChangeText={(v) => setShipping(sanitizeAmount(v))}
-                  keyboardType="decimal-pad"
-                  placeholder="0.00"
-                  containerStyle="mb-0"
-                  inputStyle="text-right py-1 px-2 h-10"
-                />
-              </View>
-            </View>
+            <AmountInputRow label="Shipping" value={shipping} onChange={setShipping} placeholder="0.00" widthClass="w-24" />
           )}
           <View className="flex-row justify-between items-center mb-2">
             <Text className="text-gray-500 text-sm font-semibold">Subtotal</Text>

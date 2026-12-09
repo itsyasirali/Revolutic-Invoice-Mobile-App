@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import toCustomerOption from '@/lib/utils/customerOption';
 import { Alert } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import axios from '@/lib/api'; // Use configured axios instance
 import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
 import { PaymentFormData } from '@/features/payments/types/payment/form'; // Ensure this type exists or use any for now if broken
@@ -235,9 +235,6 @@ const usePaymentForm = (
         const selectedTemplate = templates.find((t) => t.id === paymentData.templateId);
         const previewData = buildPaymentPreview({ paymentData, selectedCustomerData, selectedTemplate, appliedInvoicesPayload });
 
-        // Navigate to preview
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
-        const { router } = require('expo-router');
         router.push({
             pathname: "/payments/preview",
             params: { paymentData: JSON.stringify(previewData) }

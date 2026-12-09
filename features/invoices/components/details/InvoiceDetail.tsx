@@ -1,6 +1,6 @@
 import KeyboardLift from '@/components/ui/KeyboardLift';
 import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
-import React, { useState } from "react";
+import React from "react";
 import RenderHtml from "react-native-render-html";
 import { View, Text, Pressable, Modal, ActivityIndicator } from "react-native";
 import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
@@ -11,9 +11,11 @@ import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
 import CommentsCard from "@/components/records/CommentsCard";
+import InvoiceItemsCard from "@/features/invoices/components/details/InvoiceItemsCard";
+import InvoiceTotalsCard from "@/features/invoices/components/details/InvoiceTotalsCard";
+import useInvoiceClone from "@/features/invoices/hooks/details/useInvoiceClone";
 import useWriteOff from "@/features/invoices/hooks/actions/useWriteOff";
 import WriteOffModal from "@/features/invoices/components/details/WriteOffModal";
-import type { RawInvoiceDoc, RawInvoiceLine } from '@/features/invoices/types/invoice/invoice';
 
 const InvoiceDetail: React.FC = () => {
   const insets = useSafeAreaInsets();
@@ -42,14 +44,7 @@ const InvoiceDetail: React.FC = () => {
     reload,
   } = useInvoiceDetails();
   const writeOff = useWriteOff(invoiceData, reload);
-  // A new invoice pre-filled from this one; nothing is saved until Create is pressed
-  const [clone, setClone] = useState<RawInvoiceDoc | null>(null);
-  const openClone = () => {
-    handleCloseMenu();
-    const today = new Date().toISOString().slice(0, 10);
-    const { id, status, previousRemaining, received, remaining, createdAt, updatedAt, writeOffs, ...copy } = invoiceData;
-    setClone({ ...copy, invoiceNumber: '', invoiceDate: today, dueDate: today, terms: 'Due on Receipt' });
-  };
+  const { clone, setClone, openClone } = useInvoiceClone(invoiceData, handleCloseMenu);
 
   if (!invoiceData) {
     return (
@@ -160,61 +155,9 @@ const InvoiceDetail: React.FC = () => {
             </View>
           </View>
 
-          {/* Items Card */}
-          <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-200">
-            <Text className="font-bold text-lg mb-4 text-ink">
-              Items ({invoiceData.items?.length || 0})
-            </Text>
-            {invoiceData.items?.map((item: RawInvoiceLine, index: number) => (
-              <View
-                key={index}
-                className="flex-row justify-between items-start py-4 border-b border-slate-50 last:border-0"
-              >
-                <View className="flex-1 pr-4">
-                  <Text className="font-bold text-ink text-base mb-1">
-                    {item.name || item.description || "Item"}
-                  </Text>
-                  <Text className="text-muted text-sm">
-                    {item.quantity} X {invoiceData.currency}
-                    {Number(item.rate || 0).toFixed(2)}
-                  </Text>
-                </View>
-                <Text className="font-bold text-ink text-base">
-                  {invoiceData.currency}
-                  {Number(Number(item.quantity || 0) * Number(item.rate || 0)).toFixed(2)}
-                </Text>
-              </View>
-            ))}
-          </View>
+          <InvoiceItemsCard invoiceData={invoiceData} />
 
-          {/* Totals Card */}
-          <View className="bg-white rounded-md p-5 mb-6 shadow-sm border border-slate-200">
-            <View className="flex-row justify-between mb-3">
-              <Text className="text-slate-600 font-medium text-base">
-                Sub Total
-              </Text>
-              <Text className="text-ink font-bold text-base">
-                {invoiceData.currency}
-                {Number(invoiceData.subTotal || invoiceData.total || 0).toFixed(2)}
-              </Text>
-            </View>
-            {writeOff.writtenOff > 0 && (
-              <View className="flex-row justify-between mb-3">
-                <Text className="text-slate-600 font-medium text-base">Written Off</Text>
-                <Text className="text-ink font-bold text-base">
-                  {invoiceData.currency}
-                  {writeOff.writtenOff.toFixed(2)}
-                </Text>
-              </View>
-            )}
-            <View className="flex-row justify-between pt-3 border-t border-slate-100">
-              <Text className="text-ink font-bold text-xl">Total</Text>
-              <Text className="text-ink font-bold text-xl">
-                {invoiceData.currency}
-                {Number(invoiceData.total || 0).toFixed(2)}
-              </Text>
-            </View>
-          </View>
+          <InvoiceTotalsCard invoiceData={invoiceData} writtenOff={writeOff.writtenOff} />
 
           {/* More Information (Notes) */}
           <View className="mb-8">
