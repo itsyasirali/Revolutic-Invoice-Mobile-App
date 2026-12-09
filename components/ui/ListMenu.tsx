@@ -19,7 +19,7 @@ const ListMenu: React.FC<{ menu: ListMenuProps }> = ({ menu }) => {
         accessibilityLabel="Sort"
         className="w-10 h-10 rounded-md bg-white border border-slate-200 items-center justify-center ml-2 active:bg-slate-50"
       >
-        <Ionicons name="swap-vertical-outline" size={20} color={activeSort ? colors.primary : colors.slate[600]} />
+        <Ionicons name="swap-vertical-outline" size={20} color={colors.slate[600]} />
       </Pressable>
 
       <StandardModal visible={open} onClose={close} height="auto">
@@ -44,18 +44,6 @@ const ListMenu: React.FC<{ menu: ListMenuProps }> = ({ menu }) => {
               </Pressable>
             );
           })}
-          {activeSort && (
-            <Pressable
-              onPress={() => {
-                menu.sort.onClear();
-                close();
-              }}
-              className="flex-row items-center px-3 py-3.5 mt-1"
-            >
-              <Text className="flex-1 text-base text-muted">Clear sort</Text>
-              <Ionicons name="close-circle-outline" size={18} color={colors.icon} />
-            </Pressable>
-          )}
         </View>
       </StandardModal>
     </>

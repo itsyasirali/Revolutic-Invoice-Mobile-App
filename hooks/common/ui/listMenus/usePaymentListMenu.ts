@@ -8,7 +8,7 @@ const paymentName = (p: RawPaymentDoc) => p.customerName || customerLabel(p.cust
 
 const paymentSort: SortField<RawPaymentDoc>[] = [
   { label: 'Date', value: 'date', get: (p) => time(p.paymentDate) },
-  { label: 'RawPaymentDoc Number', value: 'number', get: (p) => Number(p.paymentNumber ?? 0) },
+  { label: 'Payment Number', value: 'number', get: (p) => Number(p.paymentNumber ?? 0) },
   { label: 'Customer Name', value: 'customer', get: paymentName },
   { label: 'Amount', value: 'amount', get: (p) => Number(p.amountReceived ?? p.amount ?? 0) },
 ];
