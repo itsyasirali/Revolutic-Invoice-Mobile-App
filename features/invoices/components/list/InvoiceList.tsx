@@ -3,7 +3,7 @@ import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import useInvoiceList from '@/hooks/common/data/useInvoiceList/useInvoiceList';
 import { Ionicons } from '@expo/vector-icons';
-import InvoiceForm from '@/components/ui/InvoiceForm';
+import InvoiceForm from '@/features/invoices/components/form/InvoiceForm';
 import InputField from '@/components/ui/InputField';
 import StandardModal from '@/components/ui/StandardModal';
 import useInvoiceListMenu from '@/hooks/common/ui/listMenus/useInvoiceListMenu';

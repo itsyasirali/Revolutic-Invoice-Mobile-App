@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { View, Text, Pressable, ActivityIndicator } from "react-native";
 import useDashboardCharts from "@/features/dashboard/hooks/useDashboardCharts/useDashboardCharts";
-import MonthChart from "@/components/ui/MonthChart";
+import MonthChart from "@/features/reports/components/MonthChart";
 import { colors } from '@/lib/colors';
 
 // Same periods as the web: 1M shows weekly points, the rest the last N months.

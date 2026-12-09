@@ -3,7 +3,7 @@ import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import usePaymentList from '@/hooks/common/data/usePaymentList/usePaymentList';
 import { Ionicons } from '@expo/vector-icons';
-import PaymentForm from '@/components/ui/PaymentForm';
+import PaymentForm from '@/features/payments/components/form/PaymentForm';
 import StandardModal from '@/components/ui/StandardModal';
 import InputField from '@/components/ui/InputField';
 import usePaymentListMenu from '@/hooks/common/ui/listMenus/usePaymentListMenu';

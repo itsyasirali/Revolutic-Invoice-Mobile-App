@@ -3,7 +3,7 @@ import KeyboardScrollView from '@/components/ui/KeyboardScrollView';
 import React, { useState } from "react";
 import RenderHtml from "react-native-render-html";
 import { View, Text, Pressable, Modal, ActivityIndicator } from "react-native";
-import InvoiceForm from "@/components/ui/InvoiceForm";
+import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useInvoiceDetails from "@/features/invoices/hooks/details/useInvoiceDetails";
 import StandardModal from "@/components/ui/StandardModal";
 import DownloadPopIn from "@/components/ui/DownloadPopIn";

@@ -8,7 +8,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import usePaymentDetails from "@/features/payments/hooks/details/usePaymentDetails";
-import PaymentForm from "@/components/ui/PaymentForm";
+import PaymentForm from "@/features/payments/components/form/PaymentForm";
 import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

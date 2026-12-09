@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, SafeAreaView } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import PaymentForm from '@/components/ui/PaymentForm';
+import PaymentForm from '@/features/payments/components/form/PaymentForm';
 import { colors } from '@/lib/colors';
 import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';
 

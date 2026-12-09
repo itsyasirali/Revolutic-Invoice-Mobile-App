@@ -3,7 +3,7 @@ import React from 'react';
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
-import CustomerForm from '@/components/ui/CustomerForm';
+import CustomerForm from '@/features/customers/components/form/CustomerForm';
 import useCustomerList from '@/hooks/common/data/useCustomerList/useCustomerList';
 import InputField from '@/components/ui/InputField';
 import StandardModal from '@/components/ui/StandardModal';

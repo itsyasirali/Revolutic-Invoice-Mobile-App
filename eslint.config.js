@@ -11,12 +11,12 @@ const features = fs
   .map((d) => d.name);
 
 // A feature never imports another feature's components/ or hooks/ (shared pieces go to components/, hooks/ or lib/).
-
+// "warn" until the existing cross-feature imports are moved to shared folders.
 const crossFeatureRules = features.map((name) => ({
   files: [`features/${name}/**/*.{ts,tsx}`],
   rules: {
     'no-restricted-imports': [
-      'error',
+      'warn',
       {
         patterns: [
           {

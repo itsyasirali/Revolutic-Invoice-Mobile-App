@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import useItemList from "@/hooks/common/data/useItemList/useItemList";
 import { MaterialIcons, Ionicons } from "@expo/vector-icons";
-import ItemForm from "@/components/ui/ItemForm";
+import ItemForm from "@/features/items/components/form/ItemForm";
 import InputField from "@/components/ui/InputField";
 import StandardModal from "@/components/ui/StandardModal";
 import useItemListMenu from '@/hooks/common/ui/listMenus/useItemListMenu';

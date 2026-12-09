@@ -7,8 +7,8 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
-import CustomerForm from "@/components/ui/CustomerForm";
-import InvoiceForm from "@/components/ui/InvoiceForm";
+import CustomerForm from "@/features/customers/components/form/CustomerForm";
+import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useCustomerDetails from "@/features/customers/hooks/details/useCustomerDetails";
 import DetailTabs from "@/components/ui/DetailTabs";
 import CustomerInfoTab from "@/features/customers/components/details/CustomerInfoTab";

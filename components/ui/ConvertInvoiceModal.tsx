@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRouter } from 'expo-router';
 import StandardModal from '@/components/ui/StandardModal';
-import InvoiceForm from '@/components/ui/InvoiceForm';
+import InvoiceForm from '@/features/invoices/components/form/InvoiceForm';
 import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 interface Props {
