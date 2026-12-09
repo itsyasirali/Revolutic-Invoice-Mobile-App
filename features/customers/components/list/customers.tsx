@@ -1,7 +1,8 @@
 import KeyboardLift from '@/components/ui/KeyboardLift';
+import Tabs from '@/components/ui/Tabs';
 import React from 'react';
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
-import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
+import { View, Text, Pressable, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import CustomerForm from '@/features/customers/components/form/CustomerForm';
 import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
@@ -50,34 +51,7 @@ const CustomerList = () => {
       </View>
 
       {/* Filter Tabs */}
-      <View className="bg-white border-b border-slate-200 w-full">
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12 }}
-        >
-          {filterTabs.map((tab) => {
-            const isActive = filter === tab.key;
-
-            return (
-              <Pressable
-                key={tab.key}
-                onPress={() => setFilter(tab.key)}
-                className={`px-5 py-2.5 mr-2 rounded-md border ${isActive
-                  ? "bg-primary border-primary"
-                  : "bg-white border-slate-200"
-                  }`}
-              >
-                <Text
-                  className={`font-semibold ${isActive ? 'text-white' : 'text-slate-600'}`}
-                >
-                  {tab.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-      </View>
+      <Tabs tabs={filterTabs} active={filter} onChange={setFilter} />
 
       <View className="flex-1 bg-background">
         {loading && displayCustomers.length === 0 ? (

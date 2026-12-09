@@ -10,7 +10,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import CustomerForm from "@/features/customers/components/form/CustomerForm";
 import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useCustomerDetails from "@/features/customers/hooks/details/useCustomerDetails";
-import DetailTabs from "@/components/ui/DetailTabs";
+import Tabs from '@/components/ui/Tabs';
 import CustomerInfoTab from "@/features/customers/components/details/CustomerInfoTab";
 import CustomerPortalCard from "@/features/customers/components/details/CustomerPortalCard";
 import CustomerStatement from "@/features/customers/components/statement/CustomerStatement";
@@ -81,7 +81,7 @@ const CustomerDetails: React.FC = () => {
   );
 
   const renderTabs = () => (
-    <DetailTabs
+    <Tabs
       tabs={[
         { key: "details", label: "Details" },
         { key: "transactions", label: "Transactions" },

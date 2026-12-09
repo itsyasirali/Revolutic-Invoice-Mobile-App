@@ -1,5 +1,6 @@
 import KeyboardLift from '@/components/ui/KeyboardLift';
-import { View, Text, Pressable, ScrollView, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
+import Tabs from '@/components/ui/Tabs';
+import { View, Text, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import InputField from '@/components/ui/InputField';
 import ListPageHeader from '@/components/ui/ListPageHeader';
@@ -25,26 +26,7 @@ function RecordList<T>(p: RecordListProps<T>) {
       </View>
 
       {p.filters && (
-        <View className="bg-white border-b border-slate-200 w-full">
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12 }}
-          >
-            {p.filters.map((tab) => {
-              const active = p.filter === tab.key;
-              return (
-                <Pressable
-                  key={tab.key}
-                  onPress={() => p.onFilter?.(tab.key)}
-                  className={`px-5 py-2.5 mr-2 rounded-md border ${active ? 'bg-primary border-primary' : 'bg-white border-slate-200'}`}
-                >
-                  <Text className={`font-semibold ${active ? 'text-white' : 'text-slate-600'}`}>{tab.label}</Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-        </View>
+        <Tabs tabs={p.filters} active={p.filter ?? ''} onChange={(key) => p.onFilter?.(key)} />
       )}
 
       {p.header}

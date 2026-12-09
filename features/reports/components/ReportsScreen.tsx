@@ -2,7 +2,8 @@ import React from 'react';
 import { View, Text, Pressable, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import ListPageHeader from '@/components/ui/ListPageHeader';
-import ReportTabs from '@/features/reports/components/ReportTabs';
+import Tabs from '@/components/ui/Tabs';
+import { TABS } from '@/features/reports/helpers/constants';
 import PeriodSheet from '@/features/reports/components/PeriodSheet';
 import OverviewTab from '@/features/reports/components/tabs/OverviewTab';
 import SalesTab from '@/features/reports/components/tabs/SalesTab';
@@ -35,7 +36,7 @@ const ReportsScreen: React.FC = () => {
         }
       />
 
-      <ReportTabs tab={tab} onChange={setTab} />
+      <Tabs tabs={TABS} active={tab} onChange={setTab} />
 
       {loading && !data ? (
         <View className="flex-1 items-center justify-center">

@@ -14,7 +14,7 @@ import StandardModal from "@/components/ui/StandardModal";
 import DetailPageHeader from "@/components/ui/DetailPageHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from '@/lib/colors';
-import DetailTabs from "@/components/ui/DetailTabs";
+import Tabs from '@/components/ui/Tabs';
 import ItemTransactions from "@/features/items/components/details/ItemTransactions";
 import { ITEM_DETAIL_TABS } from "@/features/items/helpers/constants";
 import formatDate from "@/lib/utils/money/formatDate";
@@ -83,7 +83,7 @@ const ItemDetails: React.FC = () => {
       </View>
 
       {/* Tabs */}
-      <DetailTabs
+      <Tabs
         tabs={ITEM_DETAIL_TABS.map((t) => ({ key: t, label: t }))}
         active={activeTab}
         onChange={(k) => setActiveTab(k as ItemDetailTab)}
