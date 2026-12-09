@@ -4,8 +4,8 @@ import { Ionicons } from '@expo/vector-icons';
 import useInvoicePreview from "@/features/invoices/hooks/preview/useInvoicePreview";
 import DownloadPopIn from "@/components/ui/DownloadPopIn";
 import { colors } from '@/lib/colors';
-import PreviewTemplatePicker from '@/features/templates/components/PreviewTemplatePicker';
-import DocumentPreview from '@/features/templates/components/DocumentPreview';
+import PreviewTemplatePicker from '@/components/ui/PreviewTemplatePicker';
+import DocumentPreview from '@/components/ui/DocumentPreview';
 
 const PreviewScreen = () => {
   const {

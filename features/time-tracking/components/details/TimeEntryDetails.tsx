@@ -5,7 +5,7 @@ import formatDuration from '@/lib/utils/money/formatDuration';
 import StandardModal from '@/components/ui/StandardModal';
 import RecordDetails from '@/components/records/RecordDetails';
 import type { DetailAction } from '@/types/components/records';
-import TimeEntryForm from '@/features/time-tracking/components/form/TimeEntryForm';
+import TimeEntryForm from '@/components/ui/TimeEntryForm';
 import useTimeEntryDetails from '@/features/time-tracking/hooks/details/useTimeEntryDetails';
 
 const TimeEntryDetails = () => {

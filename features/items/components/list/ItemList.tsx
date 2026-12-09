@@ -10,7 +10,7 @@ import {
   FlatList,
   RefreshControl,
 } from "react-native";
-import useItemList from "@/features/items/hooks/list/useItemList/useItemList";
+import useItemList from "@/hooks/common/data/useItemList/useItemList";
 import { MaterialIcons, Ionicons } from "@expo/vector-icons";
 import ItemForm from "@/features/items/components/form/ItemForm";
 import InputField from "@/components/ui/InputField";

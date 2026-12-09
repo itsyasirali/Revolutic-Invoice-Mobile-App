@@ -3,7 +3,7 @@ import { View, Text, Pressable, ScrollView, ActivityIndicator, Alert } from 'rea
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import useSettingsScreen from '@/features/settings/hooks/useSettingsScreen';
-import useNotificationPrefs from '@/features/settings/hooks/useNotificationPrefs';
+import useNotificationPrefs from '@/hooks/common/data/useNotificationPrefs';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
 import AppSwitch from '@/components/ui/AppSwitch';
 import Avatar from '@/components/ui/Avatar/Avatar';

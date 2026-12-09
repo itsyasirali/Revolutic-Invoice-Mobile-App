@@ -6,9 +6,9 @@ import StandardModal from '@/components/ui/StandardModal';
 import RecordDetails from '@/components/records/RecordDetails';
 import ProjectForm from '@/features/projects/components/form/ProjectForm';
 import ProjectTasks from '@/features/projects/components/details/ProjectTasks';
-import TimeEntryForm from '@/features/time-tracking/components/form/TimeEntryForm';
-import ConvertInvoiceModal from '@/features/invoices/components/form/ConvertInvoiceModal';
-import useConvertToInvoice from '@/features/invoices/hooks/form/useConvertToInvoice';
+import TimeEntryForm from '@/components/ui/TimeEntryForm';
+import ConvertInvoiceModal from '@/components/ui/ConvertInvoiceModal';
+import useConvertToInvoice from '@/hooks/common/data/useConvertToInvoice';
 import useProjectDetails from '@/features/projects/hooks/details/useProjectDetails';
 
 const hours = (minutes?: number) => `${((minutes || 0) / 60).toFixed(1)} h`;

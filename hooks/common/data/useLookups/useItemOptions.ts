@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import useItemList from '@/features/items/hooks/list/useItemList/useItemList';
+import useItemList from '@/hooks/common/data/useItemList/useItemList';
 import type { DropdownOption } from '@/types/components/ui';
 import { isActive } from './shared';
 

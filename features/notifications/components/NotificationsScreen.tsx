@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import useNotifications from '@/features/notifications/hooks/useNotifications/useNotifications';
 import formatTimeAgo from '@/features/notifications/hooks/useNotifications/formatTimeAgo';
 import type { NotificationItem } from '@/features/notifications/types/hooks';
-import useNotificationPrefs from '@/features/settings/hooks/useNotificationPrefs';
+import useNotificationPrefs from '@/hooks/common/data/useNotificationPrefs';
 import DetailPageHeader from '@/components/ui/DetailPageHeader';
 import { colors } from '@/lib/colors';
 

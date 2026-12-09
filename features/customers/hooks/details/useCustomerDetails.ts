@@ -4,7 +4,7 @@ import { Linking, Alert } from 'react-native';
 import type { Customer, CustomerInvoice } from '@/features/customers/types/customer';
 import axios from '@/lib/api';
 import useCustomerDelete from '@/features/customers/hooks/actions/useCustomerDelete';
-import updateCustomerInCache from '@/features/customers/hooks/list/useCustomerList/updateCustomerInCache';
+import updateCustomerInCache from '@/hooks/common/data/useCustomerList/updateCustomerInCache';
 import confirmDelete from '@/lib/utils/confirmDelete';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';

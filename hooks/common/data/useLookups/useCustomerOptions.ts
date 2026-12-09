@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import toCustomerOption from '@/lib/utils/customerOption';
-import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
+import useCustomerList from '@/hooks/common/data/useCustomerList/useCustomerList';
 import type { DropdownOption } from '@/types/components/ui';
 import { isActive } from './shared';
 

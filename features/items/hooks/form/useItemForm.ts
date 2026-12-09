@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { Item, ItemType } from '@/features/items/types/items';
 import axios from '@/lib/api';
-import updateItemInCache from '@/features/items/hooks/list/useItemList/updateItemInCache';
+import updateItemInCache from '@/hooks/common/data/useItemList/updateItemInCache';
 import unitOptions from '@/features/items/helpers/units/unitOptions';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 

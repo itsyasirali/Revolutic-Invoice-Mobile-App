@@ -6,7 +6,7 @@ import axios from '@/lib/api';
 import setStoredToken from '@/lib/native/authToken/setStoredToken';
 import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
 import updateCachedOrganization from '@/components/providers/OrganizationContext/updateCachedOrganization';
-import updateCachedUser from '@/features/auth/hooks/session/useProfile/updateCachedUser';
+import updateCachedUser from '@/hooks/common/session/useProfile/updateCachedUser';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Step } from '@/features/auth/types';
 import { GoogleSignin, isErrorWithCode, statusCodes } from '@/features/auth/helpers/google';

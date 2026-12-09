@@ -6,7 +6,7 @@ import formatDate from '@/lib/utils/money/formatDate';
 import StandardModal from '@/components/ui/StandardModal';
 import RecordDetails from '@/components/records/RecordDetails';
 import ExpenseForm from '@/features/expenses/components/form/ExpenseForm';
-import ConvertInvoiceModal from '@/features/invoices/components/form/ConvertInvoiceModal';
+import ConvertInvoiceModal from '@/components/ui/ConvertInvoiceModal';
 import useExpenseDetails from '@/features/expenses/hooks/details/useExpenseDetails';
 
 const ExpenseDetails = () => {

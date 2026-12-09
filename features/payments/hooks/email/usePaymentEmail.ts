@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { Alert } from 'react-native';
 import axios from '@/lib/api';
-import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
+import useProfile from '@/hooks/common/session/useProfile/useProfile';
 import type { EmailData } from '@/features/payments/types/hooks';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 import type { RawPaymentDoc } from '@/features/payments/types/payment/payment';

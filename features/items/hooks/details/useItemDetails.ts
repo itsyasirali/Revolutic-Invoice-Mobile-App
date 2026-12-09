@@ -5,8 +5,8 @@ import { Alert } from 'react-native';
 import { Item } from '@/features/items/types/items';
 import useItemDelete from '@/features/items/hooks/actions/useItemDelete';
 import axios from '@/lib/api';
-import updateItemInCache from '@/features/items/hooks/list/useItemList/updateItemInCache';
-import useItemList from '@/features/items/hooks/list/useItemList/useItemList';
+import updateItemInCache from '@/hooks/common/data/useItemList/updateItemInCache';
+import useItemList from '@/hooks/common/data/useItemList/useItemList';
 import confirmDelete from '@/lib/utils/confirmDelete';
 import type { ItemDetailTab } from '@/features/items/types/items';
 

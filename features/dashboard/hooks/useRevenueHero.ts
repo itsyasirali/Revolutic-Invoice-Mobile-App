@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
-import useInvoiceList from '@/features/invoices/hooks/list/useInvoiceList/useInvoiceList';
+import useProfile from '@/hooks/common/session/useProfile/useProfile';
+import useInvoiceList from '@/hooks/common/data/useInvoiceList/useInvoiceList';
 import useOrgCurrency from '@/hooks/common/data/useCurrencyExchange/useOrgCurrency';
 import type { PeriodType, PeriodSummary } from '@/features/dashboard/types/hooks';
 import type { UIInvoiceListItem } from '@/features/invoices/types/invoice/invoice';

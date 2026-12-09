@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
-import removeItemFromCache from '@/features/items/hooks/list/useItemList/removeItemFromCache';
+import removeItemFromCache from '@/hooks/common/data/useItemList/removeItemFromCache';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useItemDelete = () => {

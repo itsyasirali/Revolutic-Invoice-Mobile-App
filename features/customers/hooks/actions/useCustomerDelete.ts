@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import axios from '@/lib/api';
-import removeCustomerFromCache from '@/features/customers/hooks/list/useCustomerList/removeCustomerFromCache';
+import removeCustomerFromCache from '@/hooks/common/data/useCustomerList/removeCustomerFromCache';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useCustomerDelete = () => {

@@ -1,4 +1,4 @@
-import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
+import useProfile from '@/hooks/common/session/useProfile/useProfile';
 
 const useAuth = () => {
     const { user, loading, refetch } = useProfile();
