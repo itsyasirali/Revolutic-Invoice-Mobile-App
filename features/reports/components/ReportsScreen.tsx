@@ -44,7 +44,7 @@ const ReportsScreen: React.FC = () => {
       </View>
 
       {/* Tabs (same look as the list filter tabs) */}
-      <View className="bg-white border-b border-slate-200 w-full">
+      <View className="bg-background border-b border-slate-200 w-full">
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}

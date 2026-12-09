@@ -38,7 +38,7 @@ const InvoiceList = () => {
             <ListPageHeader title="Invoices" onAddPress={handleOpenAdd} menu={menu} />
 
             {/* Search Bar */}
-            <View className="px-4 py-3 bg-white">
+            <View className="px-4 py-3 bg-background">
                 <InputField
                     label=""
                     placeholder="Search invoices..."
@@ -51,7 +51,7 @@ const InvoiceList = () => {
             </View>
 
             {/* Filter Tabs */}
-            <View className="bg-white border-b border-slate-200 w-full">
+            <View className="bg-background border-b border-slate-200 w-full">
                 <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}

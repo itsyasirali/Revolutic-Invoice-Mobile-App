@@ -25,7 +25,7 @@ const OrganizationList = () => {
       />
 
       {/* Search Bar */}
-      <View className="px-4 py-3 bg-white">
+      <View className="px-4 py-3 bg-background">
         <InputField
           label=""
           placeholder="Search organizations..."

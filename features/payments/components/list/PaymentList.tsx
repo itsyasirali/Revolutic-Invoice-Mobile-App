@@ -41,7 +41,7 @@ const PaymentList = () => {
       <ListPageHeader title="Payments" onAddPress={handleOpenAdd} menu={menu} />
 
       {/* Search Bar */}
-      <View className="px-4 py-3 bg-white">
+      <View className="px-4 py-3 bg-background">
         <InputField
           label=""
           placeholder="Search payments..."
@@ -54,7 +54,7 @@ const PaymentList = () => {
       </View>
 
       {/* Filter Tabs */}
-      <View className="bg-white border-b border-slate-200 w-full">
+      <View className="bg-background border-b border-slate-200 w-full">
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
