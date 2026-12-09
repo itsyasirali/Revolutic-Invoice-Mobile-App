@@ -1,26 +1,23 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import FilterChips from '@/components/ui/FilterChips';
-import useItemTransactions from '@/features/items/hooks/details/useItemTransactions';
+import useItemTransactionFilter from '@/features/items/hooks/details/useItemTransactionFilter';
+import { TRANSACTION_TYPES } from '@/features/items/helpers/constants';
 import formatMoney from '@/lib/utils/money/formatMoney';
 import formatDate from '@/lib/utils/money/formatDate';
 import { colors } from '@/lib/colors';
 import type { ItemTransactionsProps } from '@/features/items/types/props';
 
-const TYPES = ['All', 'Invoices', 'Quotes'] as const;
-
 const ItemTransactions: React.FC<ItemTransactionsProps> = ({ itemId }) => {
   const router = useRouter();
-  const { rows: all, loading } = useItemTransactions(itemId);
-  const [type, setType] = useState<(typeof TYPES)[number]>('All');
-  const rows = type === 'All' ? all : all.filter((t) => `${t.type}s` === type);
+  const { rows, loading, type, setType } = useItemTransactionFilter(itemId);
 
   return (
     <View>
       {/* The surrounding scroll view already pads the sides */}
       <View className="-mx-4 -mt-2">
-        <FilterChips options={TYPES} value={type} onChange={setType} />
+        <FilterChips options={TRANSACTION_TYPES} value={type} onChange={setType} />
       </View>
       {loading && (
         <View className="py-16 items-center">

@@ -1,14 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
-import useCustomerPortal from '@/features/customers/hooks/details/useCustomerPortal';
+import useCustomerPortalCard from '@/features/customers/hooks/details/useCustomerPortalCard';
 import { colors } from '@/lib/colors';
 
 /** Shown when the customer has a contact email, like the web card. */
 const CustomerPortalCard: React.FC<{ customerId: number | string; emails: string[] }> = ({ customerId, emails }) => {
-  const { users, busy, invite, remove } = useCustomerPortal(customerId);
-  const [choosing, setChoosing] = useState(false);
-  // Same as the web: once a contact is invited or active, no second one can be enabled
-  const enabled = users.some((u) => u.status !== 'Disabled');
+  const { users, busy, invite, remove, choosing, setChoosing, enabled } = useCustomerPortalCard(customerId);
 
   if (emails.length === 0 && users.length === 0) return null;
 

@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import TemplatePicker from '@/features/templates/components/TemplatePicker';
-import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
+import usePreviewTemplatePicker from '@/features/templates/hooks/usePreviewTemplatePicker';
 import type { Template } from '@/features/templates/types/template/template';
-import refId from '@/features/invoices/helpers/refId';
 
 interface Props {
   /** The document's template (id or loaded object); the default one is used when empty. */
@@ -14,15 +13,7 @@ interface Props {
 
 /** Template choice on a document preview. */
 const PreviewTemplatePicker: React.FC<Props> = ({ templateId, onChange }) => {
-  const { templates } = useTemplatesList();
-  const id = refId(templateId);
-  const current =
-    templates.find((t) => String(t.id) === String(id)) ?? templates.find((t) => t.isDefault) ?? templates[0];
-
-  // Renders the preview with the document's own template as soon as the list arrives
-  useEffect(() => {
-    if (current) onChange(current.raw, false);
-  }, [current?.id]);
+  const { current, templates } = usePreviewTemplatePicker(templateId, onChange);
 
   if (!current) return null;
 

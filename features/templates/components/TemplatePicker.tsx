@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import StandardModal from '@/components/ui/StandardModal';
+import useTemplatePicker from '@/features/templates/hooks/useTemplatePicker';
 import { colors } from '@/lib/colors';
 import type { TemplatePickerProps } from '@/features/templates/types/props';
 
 /** Template field that opens a bottom sheet of template cards. */
 const TemplatePicker: React.FC<TemplatePickerProps> = ({ label, value, options, onSelect, disabled }) => {
-  const [open, setOpen] = useState(false);
-  const selected = options.find((o) => String(o.value) === String(value));
+  const { open, setOpen, selected } = useTemplatePicker(options, value);
 
   return (
     <View>

@@ -1,21 +1,21 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import FilterChips from '@/components/ui/FilterChips';
 import CustomerInvoicesTab from '@/features/customers/components/details/CustomerInvoicesTab';
 import CustomerPaymentsTab from '@/features/customers/components/details/CustomerPaymentsTab';
 import CustomerRecordList from '@/features/customers/components/details/CustomerRecordList';
+import useTransactionType from '@/features/customers/hooks/details/useTransactionType';
+import { TRANSACTION_TYPES } from '@/features/customers/helpers/transactionTypes';
 import type { CustomerInvoice } from '@/features/customers/types/customer';
 import type { CustomerPaymentsTabProps } from '@/features/customers/types/props';
 
-const TYPES = ['Invoices', 'Quotes', 'Payments', 'Expenses', 'Time'] as const;
-
 /** Everything recorded for one customer, one kind at a time. */
 const CustomerTransactionsTab: React.FC<CustomerPaymentsTabProps & { invoices: CustomerInvoice[] }> = ({ invoices, ...props }) => {
-  const [type, setType] = useState<(typeof TYPES)[number]>('Invoices');
+  const { type, setType } = useTransactionType();
 
   return (
     <View className="flex-1 bg-white">
-      <FilterChips options={TYPES} value={type} onChange={setType} />
+      <FilterChips options={TRANSACTION_TYPES} value={type} onChange={setType} />
       {type === 'Invoices' ? (
         <CustomerInvoicesTab invoices={invoices} currency={props.currency} router={props.router} />
       ) : type === 'Payments' ? (

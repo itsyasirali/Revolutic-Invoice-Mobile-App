@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { View, Text, Pressable, ActivityIndicator } from "react-native";
-import useDashboardCharts from "@/features/dashboard/hooks/useDashboardCharts/useDashboardCharts";
+import useIncomeExpense from "@/features/dashboard/hooks/useIncomeExpense";
 import MonthChart from "@/features/reports/components/MonthChart";
 import { colors } from '@/lib/colors';
 
@@ -18,16 +18,7 @@ const BARS = [
 
 /** Income vs Expenses bar chart (web "Revenue Overview"). */
 const IncomeExpenseCard: React.FC = () => {
-  const { data, loading } = useDashboardCharts();
-  const [period, setPeriod] = useState<number>(6);
-  const isWeekly = period === 1;
-
-  const visible = useMemo(() => {
-    if (!data) return [];
-    if (isWeekly) return data.revenueOverviewWeekly ?? [];
-    const all = data.revenueOverview ?? [];
-    return all.slice(Math.max(all.length - period, 0));
-  }, [data, period, isWeekly]);
+  const { data, loading, period, setPeriod, visible } = useIncomeExpense();
 
   return (
     <View className="bg-white rounded-md p-4 border border-slate-200 shadow-sm">
