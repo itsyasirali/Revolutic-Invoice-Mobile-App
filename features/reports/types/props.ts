@@ -39,3 +39,10 @@ export interface ReportData {
     byProject: { name: string; hours: number; billableHours: number; amount: number }[];
   };
 }
+
+export type ReportsState = ReturnType<typeof import('@/features/reports/hooks/useReportsScreen').default>;
+
+export interface ReportsTabProps {
+  report: ReportsState;
+  data: ReportData;
+}

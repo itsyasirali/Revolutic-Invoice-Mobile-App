@@ -1,24 +1,23 @@
 import React from 'react';
-import { View, Text, Pressable, ScrollView, ActivityIndicator, RefreshControl, Modal } from 'react-native';
+import { View, Text, Pressable, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import ListPageHeader from '@/components/ui/ListPageHeader';
-import MonthChart from '@/features/reports/components/MonthChart';
-import { TABS, RANGES } from '@/features/reports/helpers/constants';
-import { colors as palette } from '@/lib/colors';
-import Section from '@/features/reports/components/blocks/Section';
-import Kpi from '@/features/reports/components/blocks/Kpi';
+import ReportTabs from '@/features/reports/components/ReportTabs';
+import PeriodSheet from '@/features/reports/components/PeriodSheet';
+import OverviewTab from '@/features/reports/components/tabs/OverviewTab';
+import SalesTab from '@/features/reports/components/tabs/SalesTab';
+import ReceivablesTab from '@/features/reports/components/tabs/ReceivablesTab';
+import ExpensesTab from '@/features/reports/components/tabs/ExpensesTab';
+import TimeTab from '@/features/reports/components/tabs/TimeTab';
 import Empty from '@/features/reports/components/blocks/Empty';
-import ProgressBar from '@/features/reports/components/blocks/ProgressBar';
-import ListRow from '@/features/reports/components/blocks/ListRow';
 import useReportsScreen from '@/features/reports/hooks/useReportsScreen';
+import { colors as palette } from '@/lib/colors';
 
 const BLUE = palette.primary;
-const RED = palette.danger;
-const GREEN = palette.success;
-const AMBER = palette.warning;
 
 const ReportsScreen: React.FC = () => {
-  const { insets, range, setRange, tab, setTab, pickerOpen, setPickerOpen, data, loading, refreshing, load, cur, money, s, rangeLabel, collectionRate, maxAging, totalExpenses, maxCustomer, billablePct, profitPositive } = useReportsScreen();
+  const report = useReportsScreen();
+  const { range, setRange, tab, setTab, pickerOpen, setPickerOpen, data, loading, refreshing, load, rangeLabel } = report;
 
   return (
     <View className="flex-1 bg-background">
@@ -36,27 +35,7 @@ const ReportsScreen: React.FC = () => {
         }
       />
 
-      {/* Tabs (same look as the list filter tabs) */}
-      <View className="bg-background border-b border-slate-200 w-full">
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12 }}
-        >
-          {TABS.map((t) => {
-            const active = t.key === tab;
-            return (
-              <Pressable
-                key={t.key}
-                onPress={() => setTab(t.key)}
-                className={`px-5 py-2.5 mr-2 rounded-md border ${active ? 'bg-primary border-primary' : 'bg-white border-slate-200'}`}
-              >
-                <Text className={`font-semibold ${active ? 'text-white' : 'text-slate-600'}`}>{t.label}</Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-      </View>
+      <ReportTabs tab={tab} onChange={setTab} />
 
       {loading && !data ? (
         <View className="flex-1 items-center justify-center">
@@ -70,189 +49,15 @@ const ReportsScreen: React.FC = () => {
           contentContainerStyle={{ padding: 16, paddingBottom: 28 }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={BLUE} colors={[BLUE]} />}
         >
-          {tab === 'overview' && (
-            <>
-              <View className="rounded-md p-5 mb-4" style={{ backgroundColor: profitPositive ? palette.teal[700] : palette.red[700] }}>
-                <Text className="text-white/80 text-xs font-semibold uppercase tracking-wide">Net Profit</Text>
-                <Text className="text-white text-3xl font-extrabold mt-1" numberOfLines={1} adjustsFontSizeToFit>
-                  {money(s?.netProfit)}
-                </Text>
-                <Text className="text-white/70 text-xs mt-1">Received minus expenses • {data.rangeLabel}</Text>
-              </View>
-              <View className="flex-row gap-3 mb-3">
-                <Kpi label="Invoiced" value={money(s?.invoiced)} icon="receipt-outline" color={BLUE} />
-                <Kpi label="Received" value={money(s?.received)} icon="arrow-down-circle-outline" color={GREEN} />
-              </View>
-              <View className="flex-row gap-3 mb-4">
-                <Kpi label="Expenses" value={money(s?.expenses)} icon="wallet-outline" color={RED} />
-                <Kpi label="Outstanding" value={money(s?.outstanding)} icon="time-outline" color={AMBER} />
-              </View>
-              <Section title="Income vs Expenses" hint="Payments received against expenses, by month">
-                <MonthChart
-                  months={data.months}
-                  currency={cur}
-                  bars={[
-                    { key: 'income', name: 'Income', color: palette.blue[500] },
-                    { key: 'expenses', name: 'Expenses', color: palette.danger },
-                  ]}
-                />
-              </Section>
-            </>
-          )}
-
-          {tab === 'sales' && (
-            <>
-              <View className="flex-row gap-3 mb-3">
-                <Kpi label="Invoiced" value={money(s?.invoiced)} icon="receipt-outline" color={BLUE} />
-                <Kpi label="Invoices" value={String(s?.invoiceCount)} icon="documents-outline" color={palette.indigo[500]} />
-              </View>
-              <View className="flex-row gap-3 mb-4">
-                <Kpi label="Fully Paid" value={String(s?.paidCount)} icon="checkmark-circle-outline" color={GREEN} />
-                <Kpi label="Collection" value={`${collectionRate}%`} icon="trending-up-outline" color={AMBER} />
-              </View>
-              <Section title="Invoiced by Month" hint="Excludes draft and cancelled invoices">
-                <MonthChart months={data.months} currency={cur} bars={[{ key: 'invoiced', name: 'Invoiced', color: palette.blue[500] }]} />
-              </Section>
-              <Section title="Top Customers" hint="Ranked by amount invoiced">
-                {data.customers.length === 0 ? (
-                  <Empty text="No invoices in this period." />
-                ) : (
-                  data.customers.map((c, i) => (
-                    <ListRow
-                      key={c.name}
-                      rank={i + 1}
-                      title={c.name}
-                      sub={`${c.invoices} invoices • received ${money(c.received)}`}
-                      value={money(c.invoiced)}
-                      last={i === data.customers.length - 1}
-                    >
-                      <ProgressBar pct={(c.invoiced / maxCustomer) * 100} color={BLUE} />
-                    </ListRow>
-                  ))
-                )}
-              </Section>
-            </>
-          )}
-
-          {tab === 'receivables' && (
-            <>
-              <View className="flex-row gap-3 mb-4">
-                <Kpi label="Outstanding" value={money(s?.outstanding)} icon="time-outline" color={AMBER} />
-                <Kpi label="Overdue" value={money(s?.overdue)} icon="alert-circle-outline" color={RED} />
-              </View>
-              <Section title="Receivables Aging" hint="Unpaid balances by how late they are">
-                {data.aging.map((b) => (
-                  <View key={b.label} className="mb-3">
-                    <View className="flex-row justify-between mb-1.5">
-                      <Text className="text-slate-600 text-sm">{b.label}</Text>
-                      <Text className="text-ink text-sm font-semibold">
-                        {money(b.amount)} <Text className="text-xs font-normal text-icon">({b.count})</Text>
-                      </Text>
-                    </View>
-                    <ProgressBar pct={(b.amount / maxAging) * 100} color={b.label === 'Not yet due' ? BLUE : AMBER} />
-                  </View>
-                ))}
-              </Section>
-              <Section title="Most Overdue Invoices">
-                {data.overdueInvoices.length === 0 ? (
-                  <Empty icon="checkmark-done-outline" text="Nothing is overdue." />
-                ) : (
-                  data.overdueInvoices.map((i, idx) => (
-                    <ListRow
-                      key={i.id}
-                      title={`${i.invoiceNumber} • ${i.customerName}`}
-                      sub={`Due ${String(i.dueDate).slice(0, 10)} • ${i.daysOverdue} days overdue`}
-                      value={money(i.amount)}
-                      valueColor={palette.dangerDark}
-                      last={idx === data.overdueInvoices.length - 1}
-                    />
-                  ))
-                )}
-              </Section>
-            </>
-          )}
-
-          {tab === 'expenses' && (
-            <>
-              <View className="flex-row gap-3 mb-4">
-                <Kpi label="Total Expenses" value={money(s?.expenses)} icon="wallet-outline" color={RED} />
-                <Kpi label="Categories" value={String(data.expenseCategories.length)} icon="pricetags-outline" color={palette.indigo[500]} />
-              </View>
-              <Section title="By Category" hint="Share of total expenses">
-                {data.expenseCategories.length === 0 ? (
-                  <Empty text="No expenses in this period." />
-                ) : (
-                  data.expenseCategories.map((c, i) => (
-                    <ListRow
-                      key={c.name}
-                      title={c.name}
-                      sub={`${c.count} expenses • ${Math.round((c.amount / totalExpenses) * 100)}%`}
-                      value={money(c.amount)}
-                      last={i === data.expenseCategories.length - 1}
-                    >
-                      <ProgressBar pct={(c.amount / totalExpenses) * 100} color={RED} />
-                    </ListRow>
-                  ))
-                )}
-              </Section>
-            </>
-          )}
-
-          {tab === 'time' && (
-            <>
-              <View className="flex-row gap-3 mb-3">
-                <Kpi label="Total Hours" value={Number(data.time.totalHours).toFixed(1)} icon="timer-outline" color={BLUE} />
-                <Kpi label="Billable" value={Number(data.time.billableHours).toFixed(1)} icon="cash-outline" color={GREEN} caption={`${billablePct}% of total`} />
-              </View>
-              <View className="flex-row gap-3 mb-4">
-                <Kpi label="Unbilled Amount" value={money(data.time.unbilledAmount)} icon="hourglass-outline" color={AMBER} />
-              </View>
-              <Section title="By Project" hint="Hours logged and billable value">
-                {data.time.byProject.length === 0 ? (
-                  <Empty text="No time logged in this period." />
-                ) : (
-                  data.time.byProject.map((p, i) => (
-                    <ListRow
-                      key={p.name}
-                      title={p.name}
-                      sub={`${Number(p.hours).toFixed(1)} h • ${Number(p.billableHours).toFixed(1)} h billable`}
-                      value={money(p.amount)}
-                      last={i === data.time.byProject.length - 1}
-                    />
-                  ))
-                )}
-              </Section>
-            </>
-          )}
+          {tab === 'overview' && <OverviewTab report={report} data={data} />}
+          {tab === 'sales' && <SalesTab report={report} data={data} />}
+          {tab === 'receivables' && <ReceivablesTab report={report} data={data} />}
+          {tab === 'expenses' && <ExpensesTab report={report} data={data} />}
+          {tab === 'time' && <TimeTab report={report} data={data} />}
         </ScrollView>
       )}
 
-      {/* Period picker */}
-      <Modal visible={pickerOpen} transparent animationType="fade" onRequestClose={() => setPickerOpen(false)}>
-        <Pressable className="flex-1 bg-black/30" onPress={() => setPickerOpen(false)}>
-          <View
-            className="absolute right-4 bg-white rounded-md shadow-xl border border-slate-200 py-1 min-w-[220px]"
-            style={{ top: insets.top + 56 }}
-          >
-            {RANGES.map((r, i) => {
-              const active = r.value === range;
-              return (
-                <Pressable
-                  key={r.value}
-                  onPress={() => {
-                    setRange(r.value);
-                    setPickerOpen(false);
-                  }}
-                  className={`flex-row items-center justify-between px-4 py-3 ${i > 0 ? 'border-t border-slate-50' : ''}`}
-                >
-                  <Text className={`text-base ${active ? 'font-bold text-primary' : 'text-slate-700'}`}>{r.label}</Text>
-                  {active && <Ionicons name="checkmark" size={18} color={BLUE} />}
-                </Pressable>
-              );
-            })}
-          </View>
-        </Pressable>
-      </Modal>
+      <PeriodSheet visible={pickerOpen} range={range} onSelect={setRange} onClose={() => setPickerOpen(false)} />
     </View>
   );
 };
