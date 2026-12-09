@@ -6,6 +6,8 @@ import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
 import type { User, UseProfileReturn } from '@/features/auth/types/hooks';
 import updateCachedUser from './updateCachedUser';
 import { state } from './shared';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import getErrorStatus from '@/lib/utils/errors/getErrorStatus';
 
 const PROFILE_FRESH_MS = 30_000;
 
@@ -44,13 +46,13 @@ const useProfile = (): UseProfileReturn => {
                 state.cachedUser = null;
                 setUser(null);
             }
-        } catch (err: any) {
-            if (err.response?.status === 401) {
+        } catch (err) {
+            if (getErrorStatus(err) === 401) {
                 state.cachedUser = null;
                 state.hasFetchedProfileOnce = false;
                 setUser(null);
             } else {
-                setError(err.response?.data?.message || 'Failed to fetch user profile');
+                setError(getErrorMessage(err, 'Failed to fetch user profile'));
             }
         } finally {
             setLoading(false);

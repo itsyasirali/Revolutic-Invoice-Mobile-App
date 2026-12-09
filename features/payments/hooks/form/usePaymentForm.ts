@@ -6,6 +6,7 @@ import axios from '@/lib/api'; // Use configured axios instance
 import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
 import { PaymentFormData } from '@/features/payments/types/payment/form'; // Ensure this type exists or use any for now if broken
 import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const usePaymentForm = (
     initialPayment?: any,
@@ -228,9 +229,9 @@ const usePaymentForm = (
 
             return { success: true, payment: response.data.payment || response.data };
 
-        } catch (error: any) {
+        } catch (error) {
             console.error('Error saving payment:', error);
-            const errorMessage = error.response?.data?.message || 'Failed to save payment';
+            const errorMessage = getErrorMessage(error, 'Failed to save payment');
             return { success: false, error: errorMessage };
         } finally {
             isDraft ? setIsSaving(false) : setIsSubmitting(false);

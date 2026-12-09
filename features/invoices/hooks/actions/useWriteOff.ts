@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import axios from '@/lib/api';
 import showToast from '@/lib/utils/toast';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const CLOSED = ['Draft', 'Paid', 'Cancelled', 'Written Off'];
 
@@ -33,8 +34,8 @@ const useWriteOff = (invoice: any, onChanged: () => Promise<void>) => {
       await onChanged();
       setOpen(false);
       showToast('success', done);
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || 'Request failed');
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, 'Request failed'));
     } finally {
       setSaving(false);
     }

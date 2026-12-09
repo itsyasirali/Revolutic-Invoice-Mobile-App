@@ -5,6 +5,7 @@ import showToast from '@/lib/utils/toast';
 import useProjectOptions from '@/hooks/common/data/useLookups/useProjectOptions';
 import type { DropdownOption } from '@/types/components/ui';
 import type { TimeEntryFormProps } from '@/features/time-tracking/types/props';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -77,8 +78,8 @@ const useTimeEntryForm = ({ entry, preset, onSuccess }: Pick<TimeEntryFormProps,
       await saveTimeEntry(isEditing ? entry.id : undefined, body);
       showToast('success', isEditing ? 'Time entry updated' : 'Time entry added');
       onSuccess();
-    } catch (e: any) {
-      setError(e?.response?.data?.message || 'Failed to save time entry');
+    } catch (e) {
+      setError(getErrorMessage(e, 'Failed to save time entry'));
     } finally {
       setSaving(false);
     }

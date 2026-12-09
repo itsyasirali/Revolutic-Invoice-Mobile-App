@@ -53,7 +53,7 @@ const useItemDetails = () => {
                 updateItemInCache(res.data.item);
                 Alert.alert('Success', `Item marked as ${newStatus === 'Active' ? 'Active' : 'Inactive'}`);
             }
-        } catch (error: any) {
+        } catch (error) {
             console.error('Failed to update status:', error);
             Alert.alert('Error', 'Failed to update status');
         }

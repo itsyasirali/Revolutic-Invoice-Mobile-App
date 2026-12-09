@@ -3,6 +3,7 @@ import { useState } from 'react';
 import axios from '@/lib/api';
 import type { Customer } from '@/features/customers/types/customer';
 import buildCustomerFormData from '@/features/customers/helpers/formData';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 // Create / update API calls for a customer (multipart form).
 const useCustomerSave = () => {
@@ -24,9 +25,9 @@ const useCustomerSave = () => {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
             return { success: true, customer: res.data.customer };
-        } catch (error: any) {
+        } catch (error) {
             console.error(`Failed to ${isUpdate ? 'update' : 'create'} customer:`, error);
-            return { success: false, error: error.response?.data?.message || `Failed to ${isUpdate ? 'update' : 'create'} customer` };
+            return { success: false, error: getErrorMessage(error, `Failed to ${isUpdate ? 'update' : 'create'} customer`) };
         } finally {
             setLoading(false);
         }

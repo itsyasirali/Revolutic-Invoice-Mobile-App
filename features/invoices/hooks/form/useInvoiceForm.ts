@@ -7,6 +7,7 @@ import axios from '@/lib/api';
 import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
 import useItemList from '@/features/items/hooks/list/useItemList/useItemList';
 import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 // Treat a missing status as Active; only an explicit "inactive" is hidden.
 const isActive = (status?: string) => !String(status || '').toLowerCase().includes('inactive');
@@ -253,9 +254,9 @@ const useInvoiceForm = (
             if (onSaveSuccess && response.data) {
                 onSaveSuccess(response.data);
             }
-        } catch (error: any) {
+        } catch (error) {
             console.error('Invoice save failed:', error);
-            Alert.alert('Error', error.response?.data?.message || 'Failed to save invoice');
+            Alert.alert('Error', getErrorMessage(error, 'Failed to save invoice'));
         } finally {
             setLoading(false);
         }

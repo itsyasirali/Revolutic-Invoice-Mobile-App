@@ -6,6 +6,7 @@ import * as Print from "expo-print";
 import savePDFToDevice from "@/lib/native/fileSystem/savePDFToDevice";
 import axios from "@/lib/api";
 import { renderPrint, renderDocument } from '@/features/templates/helpers/render';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useInvoicePreview = () => {
     const { id, invoiceData, template: templateParam } = useLocalSearchParams();
@@ -98,8 +99,8 @@ const useInvoicePreview = () => {
         if (Number(displayInvoice?.id) > 0) {
             try {
                 await axios.put(`/api/invoices/${displayInvoice.id}`, { templateId: picked.id });
-            } catch (e: any) {
-                Alert.alert("Error", e.response?.data?.message || "Failed to save the template");
+            } catch (e) {
+                Alert.alert("Error", getErrorMessage(e, "Failed to save the template"));
             }
         }
     };
@@ -169,9 +170,9 @@ const useInvoicePreview = () => {
 
             router.push('/invoices');
 
-        } catch (error: any) {
+        } catch (error) {
             console.error("Error saving draft:", error);
-            Alert.alert("Error", error.response?.data?.message || "Failed to save draft.");
+            Alert.alert("Error", getErrorMessage(error, "Failed to save draft."));
         } finally {
             setIsSaving(false);
         }

@@ -9,6 +9,7 @@ import showToast from '@/lib/utils/toast';
 import type { OrganizationData } from '@/features/organization/types/organization';
 import useOrganizationFields from '@/features/organization/hooks/form/useOrganizationFields';
 import type { UseOrganizationFormReturn } from '@/features/organization/types/hooks';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 
 const useOrganizationForm = (
@@ -127,10 +128,12 @@ const useOrganizationForm = (
       } else if (onCancel) {
         onCancel();
       }
-    } catch (err: any) {
+    } catch (err) {
       setError(
-        err?.response?.data?.message ||
-          (isEditing ? 'Failed to update organization. Please try again.' : 'Failed to create organization. Please try again.')
+        getErrorMessage(
+          err,
+          isEditing ? 'Failed to update organization. Please try again.' : 'Failed to create organization. Please try again.',
+        )
       );
     } finally {
       setLoading(false);

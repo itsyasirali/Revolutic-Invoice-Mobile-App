@@ -5,6 +5,7 @@ import useCustomerOptions from '@/hooks/common/data/useLookups/useCustomerOption
 import useItemOptions from '@/hooks/common/data/useLookups/useItemOptions';
 import type { Line, QuoteFormProps } from '@/features/quotes/types/props';
 import emptyLine from './emptyLine';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -95,8 +96,8 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
       await saveQuote(isEditing ? quote.id : undefined, body);
       showToast('success', isEditing ? 'Quote updated' : 'Quote created');
       onSuccess();
-    } catch (e: any) {
-      setError(e?.response?.data?.message || 'Failed to save quote');
+    } catch (e) {
+      setError(getErrorMessage(e, 'Failed to save quote'));
     } finally {
       setSaving(false);
     }

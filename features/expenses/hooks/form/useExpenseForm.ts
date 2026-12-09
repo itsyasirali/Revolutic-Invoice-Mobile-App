@@ -6,6 +6,7 @@ import useCustomerOptions from '@/hooks/common/data/useLookups/useCustomerOption
 import useProjectOptions from '@/hooks/common/data/useLookups/useProjectOptions';
 import useExpenseCategoryOptions from '@/hooks/common/data/useLookups/useExpenseCategoryOptions';
 import type { ExpenseFormProps } from '@/features/expenses/types/props';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -94,8 +95,8 @@ const useExpenseForm = ({ expense, onSuccess }: Pick<ExpenseFormProps, 'expense'
       await saveExpense(isEditing ? expense.id : undefined, payload, config);
       showToast('success', isEditing ? 'Expense updated' : 'Expense created');
       onSuccess();
-    } catch (e: any) {
-      setError(e?.response?.data?.message || 'Failed to save expense');
+    } catch (e) {
+      setError(getErrorMessage(e, 'Failed to save expense'));
     } finally {
       setSaving(false);
     }

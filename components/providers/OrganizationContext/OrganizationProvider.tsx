@@ -15,6 +15,8 @@ import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
 import clearStoredActiveOrgId from '@/lib/native/activeOrg/clearStoredActiveOrgId';
 import OrganizationContext from './OrganizationContext';
 import { state } from './shared';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import getErrorStatus from '@/lib/utils/errors/getErrorStatus';
 
 const OrganizationProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -53,8 +55,8 @@ const OrganizationProvider: React.FC<{ children: React.ReactNode }> = ({
       setOrganization(org);
       setOrganizations(orgs);
       return org;
-    } catch (err: any) {
-      if (err?.response?.status === 401) {
+    } catch (err) {
+      if (getErrorStatus(err) === 401) {
         state.cachedOrg = null;
         state.cachedOrgs = [];
         setOrganization(null);
@@ -95,8 +97,8 @@ const OrganizationProvider: React.FC<{ children: React.ReactNode }> = ({
           return true;
         }
         return false;
-      } catch (err: any) {
-        const msg = err?.response?.data?.message || 'Failed to switch organization';
+      } catch (err) {
+        const msg = getErrorMessage(err, 'Failed to switch organization');
         showToast('error', msg);
         return false;
       } finally {

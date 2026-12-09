@@ -4,6 +4,7 @@ import { Alert } from 'react-native';
 import axios from '@/lib/api';
 import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 import type { EmailData } from '@/features/payments/types/hooks';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 
 const usePaymentEmail = (paymentId: string, paymentDataParam?: any) => {
@@ -129,8 +130,8 @@ ${companyName}`;
             Alert.alert('Success', 'Payment receipt sent successfully', [
                 { text: 'OK', onPress: () => router.replace("/payments") }
             ]);
-        } catch (error: any) {
-            Alert.alert('Error', error.response?.data?.message || 'Failed to send email');
+        } catch (error) {
+            Alert.alert('Error', getErrorMessage(error, 'Failed to send email'));
         } finally {
             setSending(false);
         }

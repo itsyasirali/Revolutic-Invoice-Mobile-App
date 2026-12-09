@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from '@/lib/api';
 import showToast from '@/lib/utils/toast';
 import useProjectOptions from '@/hooks/common/data/useLookups/useProjectOptions';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 interface RunningTimer {
   projectId: number;
@@ -74,8 +75,8 @@ const useRunningTimers = (onSaved: () => unknown) => {
       update((list) => list.filter((t) => t.projectId !== timer.projectId));
       showToast('success', 'Time entry saved');
       onSaved();
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || 'Failed to save the time entry');
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, 'Failed to save the time entry'));
     }
   };
 

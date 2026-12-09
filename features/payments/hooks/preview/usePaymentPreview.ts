@@ -5,6 +5,7 @@ import { Alert } from 'react-native';
 import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
 import renderReceipt from '@/features/templates/helpers/render/receipt/renderReceipt';
 import axios from '@/lib/api';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const usePaymentPreview = () => {
     const params = useLocalSearchParams();
@@ -48,8 +49,8 @@ const usePaymentPreview = () => {
         if (Number(payment?.id) > 0) {
             try {
                 await axios.put(`/api/payments/${payment.id}`, { templateId: picked.id });
-            } catch (e: any) {
-                Alert.alert("Error", e.response?.data?.message || "Failed to save the template");
+            } catch (e) {
+                Alert.alert("Error", getErrorMessage(e, "Failed to save the template"));
             }
         }
     };
@@ -95,9 +96,9 @@ const usePaymentPreview = () => {
                 { text: "OK", onPress: () => router.replace("/payments") }
             ]);
             if (onSuccess) onSuccess();
-        } catch (error: any) {
+        } catch (error) {
             console.error('Error saving payment:', error);
-            const msg = error.response?.data?.message || "Failed to save payment";
+            const msg = getErrorMessage(error, "Failed to save payment");
             Alert.alert("Error", msg);
         } finally {
             setLoading(false);

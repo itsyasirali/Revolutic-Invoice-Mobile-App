@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useQuoteActions from '@/features/quotes/hooks/actions/useQuoteActions';
 import showToast from '@/lib/utils/toast';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const splitEmails = (text: string) =>
@@ -89,8 +90,8 @@ const useQuoteEmail = () => {
       });
       showToast('success', 'Quote sent');
       router.replace({ pathname: '/quotes/[id]' as any, params: { id: String(quoteId) } });
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || 'Failed to send quote');
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, 'Failed to send quote'));
     } finally {
       setSending(false);
     }

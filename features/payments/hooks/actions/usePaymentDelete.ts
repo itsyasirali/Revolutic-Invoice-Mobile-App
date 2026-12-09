@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import axios from '@/lib/api';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const usePaymentDelete = () => {
     const [loading, setLoading] = useState(false);
@@ -14,9 +15,9 @@ const usePaymentDelete = () => {
             // Use relative path with configured axios (baseURL handles IP)
             await axios.delete(`/api/payments/${id}`);
             return { success: true };
-        } catch (err: any) {
+        } catch (err) {
             console.error('Error deleting payment:', err);
-            const errorMessage = err.response?.data?.message || 'Failed to delete payment';
+            const errorMessage = getErrorMessage(err, 'Failed to delete payment');
             setError(errorMessage);
             return { success: false, error: errorMessage };
         } finally {

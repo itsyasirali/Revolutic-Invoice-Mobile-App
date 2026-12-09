@@ -4,6 +4,7 @@ import { Alert } from 'react-native';
 import axios from '@/lib/api';
 import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 import type { EmailData } from '@/features/invoices/types/hooks';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 
 const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
@@ -225,9 +226,9 @@ ${companyName}`;
             Alert.alert('Success', 'Invoice saved and email sent successfully', [
                 { text: 'OK', onPress: () => router.push('/invoices') } // Go to list or detail
             ]);
-        } catch (error: any) {
+        } catch (error) {
             console.error(error);
-            Alert.alert('Error', error.response?.data?.message || 'Failed to send email');
+            Alert.alert('Error', getErrorMessage(error, 'Failed to send email'));
         } finally {
             setSending(false);
         }

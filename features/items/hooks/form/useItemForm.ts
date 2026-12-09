@@ -4,6 +4,7 @@ import { Item, ItemType } from '@/features/items/types/items';
 import axios from '@/lib/api';
 import updateItemInCache from '@/features/items/hooks/list/useItemList/updateItemInCache';
 import unitOptions from '@/features/items/helpers/units/unitOptions';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: any) => void) => {
     const isEditing = !!(item && item.id);
@@ -49,9 +50,9 @@ const useItemForm = (item?: Item | null, onSaveSuccess?: (item?: any) => void) =
             setLoading(true);
             const res = await axios[method](url, data);
             return { success: true, item: res.data.item };
-        } catch (error: any) {
+        } catch (error) {
             console.error(`Failed to ${isUpdate ? 'update' : 'create'} item:`, error);
-            return { success: false, error: error.response?.data?.message || `Failed to ${isUpdate ? 'update' : 'create'} item` };
+            return { success: false, error: getErrorMessage(error, `Failed to ${isUpdate ? 'update' : 'create'} item`) };
         } finally {
             setLoading(false);
         }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Share } from 'react-native';
 import axios from '@/lib/api';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 export interface PortalAccessUser {
   id: number;
@@ -37,8 +38,8 @@ const useCustomerPortal = (customerId: number | string) => {
         { text: 'Close', style: 'cancel' },
         { text: 'Share link', onPress: () => Share.share({ message: data.link }) },
       ]);
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || 'Failed to invite the contact');
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, 'Failed to invite the contact'));
     } finally {
       setBusy(false);
     }
@@ -54,8 +55,8 @@ const useCustomerPortal = (customerId: number | string) => {
           try {
             await axios.delete(`${url}?userId=${user.id}`);
             await load();
-          } catch (e: any) {
-            Alert.alert('Error', e?.response?.data?.message || 'Failed to remove access');
+          } catch (e) {
+            Alert.alert('Error', getErrorMessage(e, 'Failed to remove access'));
           }
         },
       },

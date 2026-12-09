@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import axios from '@/lib/api';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 export type CommentEntity = 'invoice' | 'quote' | 'project';
 
@@ -45,8 +46,8 @@ const useRecordComments = (entityType: CommentEntity, entityId: number | string)
       });
       setText('');
       await load();
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || 'Failed to add the comment');
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, 'Failed to add the comment'));
     } finally {
       setBusy(false);
     }

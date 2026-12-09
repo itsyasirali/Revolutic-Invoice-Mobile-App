@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import showToast from '@/lib/utils/toast';
 import useCustomerStatement from '@/features/customers/hooks/statement/useCustomerStatement';
 import type { StatementRange } from '@/features/customers/types/statement';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const splitEmails = (text: string) =>
@@ -66,8 +67,8 @@ const useCustomerStatementEmail = () => {
       await statement.sendEmail({ to, cc: ccList, bcc: bccList, subject, message });
       showToast('success', 'Statement sent');
       router.back();
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || 'Failed to send statement');
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, 'Failed to send statement'));
     } finally {
       setSending(false);
     }

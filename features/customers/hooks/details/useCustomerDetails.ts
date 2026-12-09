@@ -6,6 +6,7 @@ import axios from '@/lib/api';
 import useCustomerDelete from '@/features/customers/hooks/actions/useCustomerDelete';
 import updateCustomerInCache from '@/features/customers/hooks/list/useCustomerList/updateCustomerInCache';
 import confirmDelete from '@/lib/utils/confirmDelete';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useCustomerDetails = () => {
     const { id, customer } = useLocalSearchParams();
@@ -69,9 +70,9 @@ const useCustomerDetails = () => {
             setCustomerData(updated);
             updateCustomerInCache(updated);
             Alert.alert('Success', `Customer marked as ${makeActive ? 'Active' : 'Inactive'}`);
-        } catch (error: any) {
+        } catch (error) {
             console.error('Failed to update status:', error);
-            Alert.alert('Error', error?.response?.data?.message || 'Failed to update status');
+            Alert.alert('Error', getErrorMessage(error, 'Failed to update status'));
         }
         setShowMenu(false);
     }, [customerData]);

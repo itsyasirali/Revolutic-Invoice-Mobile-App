@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
 import type { UpdateProfileInput, ChangePasswordInput } from '@/features/settings/types/hooks';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 
 const useProfileSettings = () => {
@@ -13,8 +14,8 @@ const useProfileSettings = () => {
     try {
       const response = await axios.put('/api/auth/profile', input);
       return { success: true, user: response.data?.user };
-    } catch (err: any) {
-      const message = err.response?.data?.message || 'Failed to update profile';
+    } catch (err) {
+      const message = getErrorMessage(err, 'Failed to update profile');
       setError(message);
       return { success: false, message };
     } finally {
@@ -31,8 +32,8 @@ const useProfileSettings = () => {
         newPassword: input.newPassword,
       });
       return { success: true };
-    } catch (err: any) {
-      const message = err.response?.data?.message || 'Failed to change password';
+    } catch (err) {
+      const message = getErrorMessage(err, 'Failed to change password');
       setError(message);
       return { success: false, message };
     } finally {

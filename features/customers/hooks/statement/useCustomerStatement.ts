@@ -7,6 +7,7 @@ import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
 import getRangeBounds from '@/features/customers/helpers/statement/getRangeBounds';
 import buildStatementHtml from '@/features/customers/helpers/statement/buildStatementHtml';
 import type { StatementRange, StatementRow } from '@/features/customers/types/statement';
+import getErrorText from '@/lib/utils/errors/getErrorText';
 
 const toTime = (v: unknown) => {
   const t = new Date(v as string).getTime();
@@ -137,8 +138,8 @@ const useCustomerStatement = (
     try {
       const { uri } = await buildPdf();
       await savePDFToDevice(uri, filename);
-    } catch (e: any) {
-      Alert.alert('Error', e?.message || 'Failed to create the statement PDF');
+    } catch (e) {
+      Alert.alert('Error', getErrorText(e, 'Failed to create the statement PDF'));
     } finally {
       setDownloading(false);
     }

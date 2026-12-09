@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
 import showToast from '@/lib/utils/toast';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 interface Conversion {
   url: string;
@@ -16,8 +17,8 @@ const useConvertToInvoice = () => {
     try {
       const res = await axios.post(url, { ...body, preview: true });
       setConversion({ url, body, draft: res.data.draft });
-    } catch (e: any) {
-      showToast('error', e?.response?.data?.message || 'Could not load the invoice details');
+    } catch (e) {
+      showToast('error', getErrorMessage(e, 'Could not load the invoice details'));
     }
   };
 

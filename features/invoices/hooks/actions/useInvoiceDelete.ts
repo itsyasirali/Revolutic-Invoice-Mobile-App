@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useInvoiceDelete = (onSuccess?: () => void) => {
     const [deleteLoading, setDeleteLoading] = useState(false);
@@ -10,9 +11,9 @@ const useInvoiceDelete = (onSuccess?: () => void) => {
             await axios.delete(`/api/invoices/${id}`);
             if (onSuccess) onSuccess();
             return { success: true };
-        } catch (error: any) {
+        } catch (error) {
             console.error('Failed to delete invoice:', error);
-            return { success: false, error: error.response?.data?.message || 'Failed to delete invoice' };
+            return { success: false, error: getErrorMessage(error, 'Failed to delete invoice') };
         } finally {
             setDeleteLoading(false);
         }

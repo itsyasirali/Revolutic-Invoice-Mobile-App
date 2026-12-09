@@ -1,6 +1,7 @@
 import { Platform, Alert, NativeModules } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import showToast from '@/lib/utils/toast';
+import getErrorText from '@/lib/utils/errors/getErrorText';
 
 // Native Android module (android/app/src/main/java/com/invoicesmarty/InvoiceFilesModule.kt).
 const InvoiceFiles: {
@@ -26,9 +27,9 @@ const saveFileToDevice = async (uri: string, fileName: string, mimeType: string)
         await FileSystem.copyAsync({ from: uri, to: `${folder}${fileName}` });
         showToast(`Saved to ${FOLDER_NAME} folder`);
         return true;
-    } catch (e: any) {
+    } catch (e) {
         console.error('File save error:', e);
-        Alert.alert('Error', `Failed to save file: ${e?.message || 'Unknown error'}`);
+        Alert.alert('Error', `Failed to save file: ${getErrorText(e, 'Unknown error')}`);
         return false;
     }
 };

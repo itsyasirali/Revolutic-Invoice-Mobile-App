@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Alert, DeviceEventEmitter } from 'react-native';
 import axios from '@/lib/api';
 import clearStoredToken from '@/lib/native/authToken/clearStoredToken';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useLogout = () => {
     const [loading, setLoading] = useState(false);
@@ -15,9 +16,9 @@ const useLogout = () => {
             DeviceEventEmitter.emit('auth.changed');
             Alert.alert('Success', 'Logged out successfully');
             router.replace('/auth');
-        } catch (error: any) {
+        } catch (error) {
             console.error('Logout failed:', error);
-            Alert.alert('Error', error.response?.data?.message || 'Failed to logout');
+            Alert.alert('Error', getErrorMessage(error, 'Failed to logout'));
         } finally {
             await clearStoredToken();
             setLoading(false);

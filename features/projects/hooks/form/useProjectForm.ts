@@ -3,6 +3,7 @@ import useProjectActions from '@/features/projects/hooks/actions/useProjectActio
 import showToast from '@/lib/utils/toast';
 import useCustomerOptions from '@/hooks/common/data/useLookups/useCustomerOptions';
 import type { ProjectFormProps } from '@/features/projects/types/props';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project' | 'onSuccess'>) => {
   const isEditing = !!project?.id;
@@ -41,8 +42,8 @@ const useProjectForm = ({ project, onSuccess }: Pick<ProjectFormProps, 'project'
       else await createProject({ ...body, tasks: tasks.filter((t) => t.name.trim()) });
       showToast('success', isEditing ? 'Project updated' : 'Project created');
       onSuccess();
-    } catch (e: any) {
-      setError(e?.response?.data?.message || 'Failed to save project');
+    } catch (e) {
+      setError(getErrorMessage(e, 'Failed to save project'));
     } finally {
       setSaving(false);
     }

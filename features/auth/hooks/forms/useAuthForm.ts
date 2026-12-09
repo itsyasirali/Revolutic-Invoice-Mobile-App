@@ -11,6 +11,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Step } from '@/features/auth/types';
 import { GoogleSignin, isErrorWithCode, statusCodes } from '@/features/auth/helpers/google';
 import { RESEND_SECONDS } from '@/features/auth/helpers/constants';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import getErrorStatus from '@/lib/utils/errors/getErrorStatus';
+import getErrorText from '@/lib/utils/errors/getErrorText';
 
 const useAuthForm = () => {
   const [isSignup, setIsSignup] = useState(false);
@@ -113,7 +116,7 @@ const useAuthForm = () => {
         await completeLogin(data);
         resetForm();
       }
-    } catch (err: any) {
+    } catch (err) {
       if (isErrorWithCode(err)) {
         if (err.code === statusCodes.SIGN_IN_CANCELLED) return;
         if (err.code === statusCodes.IN_PROGRESS) return;
@@ -121,7 +124,7 @@ const useAuthForm = () => {
           return Alert.alert('Google Sign-In', 'Google Play services are not available on this phone.');
         }
       }
-      Alert.alert('Google Sign-In', err?.response?.data?.message || `Google sign-in failed (${err?.code ?? ''} ${err?.message ?? 'unknown'}). Please try again.`);
+      Alert.alert('Google Sign-In', getErrorMessage(err, `Google sign-in failed (${(err as { code?: string }).code ?? ''} ${getErrorText(err, 'unknown')}). Please try again.`));
     } finally {
       setGoogleLoading(false);
     }
@@ -140,8 +143,8 @@ const useAuthForm = () => {
       await axios.post('/api/auth/forgot-password', { email: address });
       setStep('forgotSent');
       setResendIn(RESEND_SECONDS);
-    } catch (err: any) {
-      Alert.alert('Forgot password', err?.response?.data?.message || `Could not send the reset link (${err?.message || 'no response'}). Please try again.`);
+    } catch (err) {
+      Alert.alert('Forgot password', getErrorMessage(err, `Could not send the reset link (${getErrorText(err, 'no response')}). Please try again.`));
     } finally {
       setLoading(false);
     }
@@ -158,21 +161,21 @@ const useAuthForm = () => {
         await completeLogin(response.data);
         resetForm();
       }
-    } catch (err: any) {
-      if (err.response?.status === 403 && /account locked/i.test(err.response?.data?.message || '')) {
+    } catch (err) {
+      if (getErrorStatus(err) === 403 && /account locked/i.test(getErrorMessage(err, ''))) {
         setUnlocking(true);
         setOtp('');
         setStep('otp');
         setResendIn(RESEND_SECONDS);
-        Alert.alert('Account locked', err.response.data.message);
+        Alert.alert('Account locked', getErrorMessage(err, 'Account locked'));
         return;
       }
-      if (err.response?.status === 403 && /verify your email/i.test(err.response?.data?.message || '')) {
+      if (getErrorStatus(err) === 403 && /verify your email/i.test(getErrorMessage(err, ''))) {
         // Account exists but email isn't verified yet: send a fresh code and ask for it.
         await startVerification();
         return;
       }
-      const errorMessage = err.response?.data?.message || `Login failed (${err?.message || 'no response'}). Try again.`;
+      const errorMessage = getErrorMessage(err, `Login failed (${getErrorText(err, 'no response')}). Try again.`);
       Alert.alert('Login Failed', errorMessage);
     } finally {
       setLoading(false);
@@ -191,8 +194,8 @@ const useAuthForm = () => {
   const startVerification = async () => {
     try {
       await requestSignupCode();
-    } catch (err: any) {
-      Alert.alert('Verification', err?.response?.data?.message || 'Could not send the verification code. Please try again.');
+    } catch (err) {
+      Alert.alert('Verification', getErrorMessage(err, 'Could not send the verification code. Please try again.'));
     }
   };
 
@@ -210,8 +213,8 @@ const useAuthForm = () => {
     setLoading(true);
     try {
       await requestSignupCode();
-    } catch (err: any) {
-      Alert.alert('Signup Failed', err?.response?.data?.message || `Signup failed (${err?.message || 'no response'}). Try again.`);
+    } catch (err) {
+      Alert.alert('Signup Failed', getErrorMessage(err, `Signup failed (${getErrorText(err, 'no response')}). Try again.`));
     } finally {
       setLoading(false);
     }
@@ -227,8 +230,8 @@ const useAuthForm = () => {
         await completeLogin(data);
         resetForm();
       }
-    } catch (err: any) {
-      Alert.alert('Verification failed', err?.response?.data?.message || 'Could not verify the code. Please try again.');
+    } catch (err) {
+      Alert.alert('Verification failed', getErrorMessage(err, 'Could not verify the code. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -245,8 +248,8 @@ const useAuthForm = () => {
         await requestSignupCode();
       }
       Alert.alert('Code sent', 'A new verification code has been sent to your email.');
-    } catch (err: any) {
-      Alert.alert('Verification', err?.response?.data?.message || 'Could not resend the code. Please try again.');
+    } catch (err) {
+      Alert.alert('Verification', getErrorMessage(err, 'Could not resend the code. Please try again.'));
     } finally {
       setLoading(false);
     }

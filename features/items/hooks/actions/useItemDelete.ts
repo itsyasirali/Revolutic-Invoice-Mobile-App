@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
 import removeItemFromCache from '@/features/items/hooks/list/useItemList/removeItemFromCache';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useItemDelete = () => {
     const [deleteLoading, setDeleteLoading] = useState(false);
@@ -12,10 +13,10 @@ const useItemDelete = () => {
             removeItemFromCache(id);
             setDeleteLoading(false);
             return { success: true };
-        } catch (error: any) {
+        } catch (error) {
             console.error('Failed to delete item:', error);
             setDeleteLoading(false);
-            return { success: false, error: error.response?.data?.message || 'Failed to delete item' };
+            return { success: false, error: getErrorMessage(error, 'Failed to delete item') };
         }
     };
 

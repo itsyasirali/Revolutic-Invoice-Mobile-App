@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from '@/lib/api';
 import type { Template, TemplateListItem } from '@/features/templates/types/template/template';
 import type { UseTemplatesListReturn } from '@/features/templates/types/template/hooks';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useTemplatesList = (): UseTemplatesListReturn => {
     const [templates, setTemplates] = useState<TemplateListItem[]>([]);
@@ -28,9 +29,9 @@ const useTemplatesList = (): UseTemplatesListReturn => {
             }));
 
             setTemplates(listItems);
-        } catch (err: any) {
+        } catch (err) {
             console.error('Error fetching templates:', err);
-            setError(err.response?.data?.message || 'Failed to fetch templates');
+            setError(getErrorMessage(err, 'Failed to fetch templates'));
         } finally {
             setLoading(false);
         }

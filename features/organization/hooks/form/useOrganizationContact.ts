@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from '@/lib/api';
 import getCachedUser from '@/features/auth/hooks/session/useProfile/getCachedUser';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 /** Request for more organizations once the limit is reached */
 const useOrganizationContact = () => {
@@ -22,8 +23,8 @@ const useOrganizationContact = () => {
     try {
       await axios.post('/api/organizations/contact', { name: name.trim(), phone: phone.trim(), organizationCount: Number(organizationCount), message: message.trim() });
       setSent(true);
-    } catch (err: any) {
-      setError(err?.response?.data?.message || 'Could not send your request. Please try again.');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Could not send your request. Please try again.'));
     } finally {
       setLoading(false);
     }

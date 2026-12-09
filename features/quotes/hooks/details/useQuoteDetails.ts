@@ -9,6 +9,7 @@ import * as Print from 'expo-print';
 import savePDFToDevice from '@/lib/native/fileSystem/savePDFToDevice';
 import buildQuotePrint from '@/features/quotes/helpers/quoteDocument/buildQuotePrint';
 import confirmDelete from '@/lib/utils/confirmDelete';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const useQuoteDetails = () => {
   const router = useRouter();
@@ -25,8 +26,8 @@ const useQuoteDetails = () => {
   const run = async (fn: () => Promise<void>, fallback: string) => {
     try {
       await fn();
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || fallback);
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, fallback));
     }
   };
 
@@ -60,8 +61,8 @@ const useQuoteDetails = () => {
       const res = await axios.post(`/api/quotes/${quote.id}/project`);
       await reload();
       router.push({ pathname: '/projects/[id]' as any, params: { id: String(res.data.project.id) } });
-    } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message || 'Failed to create the project');
+    } catch (e) {
+      Alert.alert('Error', getErrorMessage(e, 'Failed to create the project'));
     }
   };
 

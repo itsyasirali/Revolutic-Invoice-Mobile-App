@@ -12,6 +12,7 @@ import setStoredActiveOrgId from '@/lib/native/activeOrg/setStoredActiveOrgId';
 import maxOrganizationsPerUser from '@/features/organization/helpers/maxOrganizationsPerUser';
 import useOrganizationFields from '@/features/organization/hooks/form/useOrganizationFields';
 import type { UseOrganizationSetupReturn } from '@/features/organization/types/hooks';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 
 const useOrganizationSetup = (): UseOrganizationSetupReturn => {
@@ -115,9 +116,9 @@ const useOrganizationSetup = (): UseOrganizationSetupReturn => {
       );
 
       router.replace('/home');
-    } catch (err: any) {
+    } catch (err) {
       setError(
-        err?.response?.data?.message || 'Failed to set up organization. Please try again.'
+        getErrorMessage(err, 'Failed to set up organization. Please try again.')
       );
     } finally {
       setLoading(false);

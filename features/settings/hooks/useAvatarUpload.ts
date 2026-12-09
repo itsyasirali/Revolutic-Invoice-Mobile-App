@@ -5,6 +5,7 @@ import axios from '@/lib/api';
 import getCachedUser from '@/features/auth/hooks/session/useProfile/getCachedUser';
 import updateCachedUser from '@/features/auth/hooks/session/useProfile/updateCachedUser';
 import showToast from '@/lib/utils/toast';
+import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
 const MAX_BYTES = 2 * 1024 * 1024; // same limit as the server
 
@@ -35,8 +36,8 @@ const useAvatarUpload = () => {
         DeviceEventEmitter.emit('auth.changed', { user: next });
       }
       showToast('success', 'Profile picture updated');
-    } catch (e: any) {
-      Alert.alert('Upload failed', e?.response?.data?.message || 'Could not upload the image.');
+    } catch (e) {
+      Alert.alert('Upload failed', getErrorMessage(e, 'Could not upload the image.'));
     } finally {
       setUploading(false);
     }
