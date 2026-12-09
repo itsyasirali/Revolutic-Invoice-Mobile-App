@@ -8,6 +8,7 @@ import useAuth from '@/features/auth/hooks/session/useAuth';
 import useIntroSeen from '@/hooks/common/ui/useIntroSeen';
 import OrganizationProvider from '@/components/providers/OrganizationContext/OrganizationProvider';
 import useOrganization from '@/components/providers/OrganizationContext/useOrganization';
+import AppSplash from '@/components/layout/AppSplash';
 import {
   useFonts,
   Roboto_400Regular,
@@ -41,11 +42,6 @@ const RootLayoutNav = () => {
   });
 
   const loading = authLoading || (user ? orgLoading : false) || !fontsLoaded || !introReady;
-
-  // Only the native splash is used: it stays up until the session, fonts and routing are ready.
-  useEffect(() => {
-    if (!loading && isReady) SplashScreen.hideAsync().catch(() => {});
-  }, [loading, isReady]);
 
   useEffect(() => {
     if (loading) return;
@@ -89,9 +85,9 @@ const RootLayoutNav = () => {
     performRouting();
   }, [user, organization, loading, segments, isReady, params?.mode, introSeen]);
 
-  // Native splash is still visible while loading, so render nothing yet
+  // The splash image stays up until the session, fonts and routing are ready
   if (loading || !isReady) {
-    return null;
+    return <AppSplash />;
   }
 
   return (
