@@ -57,14 +57,14 @@ const CustomerDetails: React.FC = () => {
 
   if (!customerData) {
     return (
-      <View className="flex-1 p-4 bg-white items-center justify-center">
+      <View className="flex-1 p-4 bg-background items-center justify-center">
         <Text className="text-muted">Loading...</Text>
       </View>
     );
   }
 
   const renderHeaderStats = () => (
-    <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
+    <View className="bg-background px-4 py-4 flex-row border-b border-slate-200">
       <View className="flex-1 pl-4">
         <Text className="text-muted text-sm uppercase mb-1">Received</Text>
         <Text className="text-2xl font-bold text-ink">
@@ -93,7 +93,7 @@ const CustomerDetails: React.FC = () => {
   );
 
   return (
-    <View className="flex-1 bg-white ">
+    <View className="flex-1 bg-background">
       {/* Top Header */}
       <DetailPageHeader
         title={customerData.customerName}

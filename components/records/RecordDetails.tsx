@@ -17,7 +17,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
 
   if (p.loading) {
     return (
-      <View className="flex-1 p-4 bg-white items-center justify-center">
+      <View className="flex-1 p-4 bg-background items-center justify-center">
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -32,7 +32,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
         onMenu={p.actions?.length ? () => setMenu(true) : undefined}
       />
 
-      <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
+      <View className="bg-background px-4 py-4 flex-row border-b border-slate-200">
         {p.stats.map((s, i) => (
           <View key={s.label} className={`flex-1 ${i === 0 ? 'pl-4' : 'pr-4 border-l pl-4 border-icon'}`}>
             <Text className="text-muted text-sm uppercase mb-1">{s.label}</Text>

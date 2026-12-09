@@ -20,7 +20,7 @@ const OrganizationDetails: React.FC = () => {
 
   if (!data) {
     return (
-      <View className="flex-1 p-4 bg-white items-center justify-center">
+      <View className="flex-1 p-4 bg-background items-center justify-center">
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -47,7 +47,7 @@ const OrganizationDetails: React.FC = () => {
       <DetailPageHeader title={data.name} onBack={handleBack} onEdit={() => setShowEditForm(true)} />
 
       {/* Header stats section */}
-      <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
+      <View className="bg-background px-4 py-4 flex-row border-b border-slate-200">
         <View className="flex-1 pl-4">
           <Text className="text-muted text-sm uppercase mb-1">Industry</Text>
           <Text className="text-2xl font-bold text-ink" numberOfLines={1}>

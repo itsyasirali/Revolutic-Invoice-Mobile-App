@@ -48,7 +48,7 @@ const InvoiceDetail: React.FC = () => {
 
   if (!invoiceData) {
     return (
-      <View className="flex-1 p-4 bg-white items-center justify-center">
+      <View className="flex-1 p-4 bg-background items-center justify-center">
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -65,7 +65,7 @@ const InvoiceDetail: React.FC = () => {
       />
 
       {/* Header Stats */}
-      <View className="bg-white px-4 py-4 flex-row border-b border-slate-200">
+      <View className="bg-background px-4 py-4 flex-row border-b border-slate-200">
         <View className="flex-1 pl-4">
           <Text className="text-muted text-sm uppercase mb-1">
             Total Amount
