@@ -1,4 +1,4 @@
-import { Stack, router, useSegments, useGlobalSearchParams } from 'expo-router';
+import { Stack, router, useSegments, useGlobalSearchParams, SplashScreen } from 'expo-router';
 import { LogBox, StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -23,6 +23,9 @@ LogBox.ignoreLogs([
   "setLayoutAnimationEnabledExperimental",
 ]);
 
+// Keep native splash screen visible while loading resources
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 const RootLayoutNav = () => {
   const { user, loading: authLoading } = useAuth();
   const { organization, loading: orgLoading } = useOrganization();
@@ -38,6 +41,11 @@ const RootLayoutNav = () => {
   });
 
   const loading = authLoading || (user ? orgLoading : false) || !fontsLoaded || !introReady;
+
+  // Only the native splash is used: it stays up until the session, fonts and routing are ready.
+  useEffect(() => {
+    if (!loading && isReady) SplashScreen.hideAsync().catch(() => {});
+  }, [loading, isReady]);
 
   useEffect(() => {
     if (loading) return;
@@ -81,7 +89,7 @@ const RootLayoutNav = () => {
     performRouting();
   }, [user, organization, loading, segments, isReady, params?.mode, introSeen]);
 
-  // Render nothing yet: the window background (native splash image) shows until the app is ready
+  // Native splash is still visible while loading, so render nothing yet
   if (loading || !isReady) {
     return null;
   }
