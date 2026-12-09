@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import axios from '@/lib/api';
+import type { Quote } from '@/features/quotes/types/models';
+import type { Template } from '@/features/templates/types/template/template';
 
 const useQuotePreviewData = (quoteId: string | number) => {
-  const [quote, setQuote] = useState<any>(null);
-  const [template, setTemplate] = useState<any>(null);
+  const [quote, setQuote] = useState<Quote | null>(null);
+  const [template, setTemplate] = useState<Template | Quote['template'] | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -18,7 +20,7 @@ const useQuotePreviewData = (quoteId: string | number) => {
         if (!tpl) {
           // Same fallback as the web: the default template, else the first one.
           const list = await axios.get('/api/templates');
-          const all: any[] = list.data?.templates ?? list.data ?? [];
+          const all: Template[] = list.data?.templates ?? list.data ?? [];
           tpl = all.find((t) => t.isDefault) || all[0] || null;
         }
         if (alive) setTemplate(tpl);

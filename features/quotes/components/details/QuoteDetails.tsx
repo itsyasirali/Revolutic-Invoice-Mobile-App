@@ -31,7 +31,7 @@ const QuoteDetails = () => {
   actions.push({ label: 'Clone Quote', icon: 'content-copy', onPress: handleClone });
   actions.push({ label: 'Delete', icon: 'delete-outline', danger: true, onPress: handleDelete });
 
-  const items: any[] = quote?.items ?? [];
+  const items = quote?.items ?? [];
 
   return (
     <RecordDetails

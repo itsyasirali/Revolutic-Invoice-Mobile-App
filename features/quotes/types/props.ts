@@ -1,3 +1,4 @@
+import type { Quote, QuoteItem } from '@/features/quotes/types/models';
 export interface Line {
   itemId: string | number | '';
   name: string;
@@ -6,7 +7,7 @@ export interface Line {
 }
 
 export interface QuoteFormProps {
-  quote?: any | null;
+  quote?: Quote | null;
   onCancel: () => void;
   onSuccess: () => void;
 }

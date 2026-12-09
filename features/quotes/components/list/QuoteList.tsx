@@ -45,7 +45,7 @@ const QuoteList = () => {
         const name = q.customer?.customerName || q.customer?.companyName || 'Customer';
         return (
           <RecordCard
-            onPress={() => router.push({ pathname: '/quotes/[id]' as any, params: { id: String(q.id), record: JSON.stringify(q) } })}
+            onPress={() => router.push({ pathname: '/quotes/[id]', params: { id: String(q.id), record: JSON.stringify(q) } })}
             initial={name[0]?.toUpperCase() || 'Q'}
             title={name}
             subtitle={q.quoteNumber}

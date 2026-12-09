@@ -81,7 +81,7 @@ export interface RenderLine {
 export interface RenderDoc {
   invoiceNumber?: string;
   invoiceDate?: string;
-  dueDate?: string;
+  dueDate?: string | null;
   formattedDueDate?: string;
   isReceipt?: boolean;
   customer?: { customerName?: string; companyName?: string; firstName?: string; address?: string } | null;

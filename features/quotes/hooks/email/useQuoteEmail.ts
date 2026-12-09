@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useQuoteActions from '@/features/quotes/hooks/actions/useQuoteActions';
 import showToast from '@/lib/utils/toast';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { Quote } from '@/features/quotes/types/models';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const splitEmails = (text: string) =>
@@ -21,7 +22,7 @@ const useQuoteEmail = () => {
   const { id, record } = useLocalSearchParams();
   const quoteId = Array.isArray(id) ? id[0] : id;
 
-  const [quote, setQuote] = useState<any>(() => {
+  const [quote, setQuote] = useState<Quote | null>(() => {
     try {
       const raw = Array.isArray(record) ? record[0] : record;
       return raw ? JSON.parse(raw) : null;
@@ -51,7 +52,7 @@ const useQuoteEmail = () => {
   // Prefill once the quote (and its customer contacts) is known.
   useEffect(() => {
     if (!quote) return;
-    const emails = (quote.customer?.contacts ?? []).map((c: any) => c.email).filter(Boolean);
+    const emails = (quote.customer?.contacts ?? []).map((c) => c.email).filter(Boolean);
     setTo((prev) => (prev.length ? prev : Array.from(new Set(emails as string[])).slice(0, 1)));
     setSubject((s) => s || `Quote - ${quote.quoteNumber}`);
     setMessage(
@@ -89,7 +90,7 @@ const useQuoteEmail = () => {
         attachPDF,
       });
       showToast('success', 'Quote sent');
-      router.replace({ pathname: '/quotes/[id]' as any, params: { id: String(quoteId) } });
+      router.replace({ pathname: '/quotes/[id]', params: { id: String(quoteId) } });
     } catch (e) {
       Alert.alert('Error', getErrorMessage(e, 'Failed to send quote'));
     } finally {

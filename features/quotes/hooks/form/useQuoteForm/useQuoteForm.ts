@@ -22,7 +22,7 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
   const [referenceNumber, setReferenceNumber] = useState(quote?.referenceNumber || '');
   const [lines, setLines] = useState<Line[]>(
     quote?.items?.length
-      ? quote.items.map((i: any) => ({
+      ? quote.items.map((i) => ({
           itemId: i.itemId ?? '',
           name: i.name || '',
           quantity: String(i.quantity ?? 1),
@@ -38,12 +38,12 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const customer = customers.find((c: any) => String(c.id) === String(customerId));
+  const customer = customers.find((c) => String(c.id) === String(customerId));
   const currency = quote?.currency || customer?.currency || '';
 
   // Shipping applies only when a line is a catalog item of type Goods.
   const showShipping = lines.some(
-    (l: any) => (catalog as any[]).find((i) => String(i.id) === String(l.itemId))?.type === 'Goods'
+    (l) => catalog.find((i) => String(i.id) === String(l.itemId))?.type === 'Goods'
   );
 
   // Same math as the server (the server remains the source of truth).
@@ -58,7 +58,7 @@ const useQuoteForm = ({ quote, onSuccess }: Pick<QuoteFormProps, 'quote' | 'onSu
     setLines((prev) => prev.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
 
   const pickItem = (i: number, itemId: string | number) => {
-    const found = catalog.find((c: any) => String(c.id) === String(itemId));
+    const found = catalog.find((c) => String(c.id) === String(itemId));
     setLine(i, { itemId, name: found?.name || '', rate: found?.sellingPrice != null ? String(found.sellingPrice) : '' });
   };
 

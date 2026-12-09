@@ -1,11 +1,12 @@
 import quoteNotesWithTerms from './quoteNotesWithTerms';
+import type { Quote, QuoteItem } from '@/features/quotes/types/models';
 
 // Invoice-shaped view of a quote so the existing invoice HTML/PDF renderer can
 // be reused (mirrors utils/quotes/quoteInvoiceAdapter.ts on the web).
 
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
-const quoteToInvoiceDocument = (quote: any) => {
+const quoteToInvoiceDocument = (quote?: Quote | null) => {
   const lines = [...(quote?.items || [])]
     .sort((a, b) => num(a.sortOrder) - num(b.sortOrder))
     .map((i) => ({

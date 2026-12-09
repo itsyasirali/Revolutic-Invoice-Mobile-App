@@ -6,7 +6,7 @@ import getErrorMessage from "@/lib/utils/errors/getErrorMessage";
 import type { Template } from "@/features/templates/types/template/template";
 
 /** Template picked on the preview; saved only while the quote is a draft */
-const useQuoteTemplateChoice = <T extends { id?: string | number } = Template,>(quote?: { id: number; status: string } | null) => {
+const useQuoteTemplateChoice = <T extends { id?: string | number } = Template,>(quote?: { id: number; status?: string } | null) => {
   const [picked, setPicked] = useState<T | null>(null);
   const selectTemplate = async (next: T, isChosen: boolean) => {
     setPicked(next);

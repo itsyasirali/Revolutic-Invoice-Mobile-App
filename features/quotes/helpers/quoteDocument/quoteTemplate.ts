@@ -1,5 +1,6 @@
+import type { Template } from '@/features/templates/types/template/template';
 /** Template config with quote wording, as the web does before rendering. */
-const quoteTemplate = (template: any) => ({
+const quoteTemplate = (template?: Partial<Template> | null) => ({
   ...(template || {}),
   invoiceLabel: 'QUOTE',
   invoiceDateLabel: 'Quote Date',

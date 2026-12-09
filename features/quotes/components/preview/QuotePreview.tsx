@@ -34,6 +34,7 @@ const QuotePreview = () => {
   const html = print?.html ?? '';
 
   const handlePDF = async () => {
+    if (!quote) return;
     try {
       const { uri } = await Print.printToFileAsync(print ?? { html });
       const name = `Quote-${quote.quoteNumber || 'preview'}.pdf`;
@@ -48,7 +49,7 @@ const QuotePreview = () => {
   };
 
   const handleSend = () =>
-    router.push({ pathname: '/quotes/email' as any, params: { id: String(quote.id), record: JSON.stringify(quote) } });
+    quote && router.push({ pathname: '/quotes/email', params: { id: String(quote.id), record: JSON.stringify(quote) } });
 
   if (loading) {
     return (
@@ -69,7 +70,7 @@ const QuotePreview = () => {
     );
   }
 
-  const canSend = ['Draft', 'Sent', 'Viewed'].includes(quote.status);
+  const canSend = ['Draft', 'Sent', 'Viewed'].includes(quote.status ?? '');
 
   return (
     <View className="flex-1 bg-white">
