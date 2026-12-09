@@ -11,7 +11,7 @@ const DetailTabs: React.FC<{ tabs: DetailTab[]; active: string; onChange: (key: 
   active,
   onChange,
 }) => (
-  <View className="bg-background px-4 border-b border-slate-200">
+  <View className="bg-white px-4 border-b border-slate-200">
     <View className="flex-row">
       {tabs.map((tab) => {
         const isActive = active === tab.key;

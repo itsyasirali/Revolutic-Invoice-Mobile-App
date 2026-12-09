@@ -50,7 +50,7 @@ const CustomerList = () => {
       </View>
 
       {/* Filter Tabs */}
-      <View className="bg-background border-b border-slate-200 w-full">
+      <View className="bg-white border-b border-slate-200 w-full">
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
