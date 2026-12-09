@@ -1,8 +1,7 @@
 import KeyboardLift from '@/components/ui/KeyboardLift';
 import Tabs from '@/components/ui/Tabs';
 import { View, Text, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import { MaterialIcons, Ionicons } from '@expo/vector-icons';
-import InputField from '@/components/ui/InputField';
+import { MaterialIcons } from '@expo/vector-icons';
 import ListPageHeader from '@/components/ui/ListPageHeader';
 import { colors as palette } from '@/lib/colors';
 import type { RecordListProps } from '@/types/components/records';
@@ -11,19 +10,8 @@ import type { RecordListProps } from '@/types/components/records';
 function RecordList<T>(p: RecordListProps<T>) {
   return (
     <View className="flex-1 bg-background">
-      <ListPageHeader title={p.title} onAddPress={p.onAdd} menu={p.menu} />
+      <ListPageHeader search={{ value: p.search, onChange: p.onSearch, placeholder: p.searchPlaceholder }} title={p.title} onAddPress={p.onAdd} menu={p.menu} />
 
-      <View className="px-4 py-3 bg-background">
-        <InputField
-          label=""
-          placeholder={p.searchPlaceholder}
-          value={p.search}
-          onChangeText={p.onSearch}
-          containerStyle="mb-0"
-          inputStyle="bg-slate-50 text-ink text-base"
-          leftIcon={<Ionicons name="search" size={20} color={palette.icon} />}
-        />
-      </View>
 
       {p.filters && (
         <Tabs tabs={p.filters} active={p.filter ?? ''} onChange={(key) => p.onFilter?.(key)} />

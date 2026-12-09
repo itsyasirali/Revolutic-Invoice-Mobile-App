@@ -65,6 +65,8 @@ export interface ListPageHeaderProps {
   actions?: React.ReactNode;
   /** The sort menu, shown next to the add button. */
   menu?: ListMenuProps;
+  /** Search text; shown by tapping the search icon in the header */
+  search?: { value: string; onChange: (text: string) => void; placeholder: string };
   showBackButton?: boolean;
   onBackPress?: () => void;
 }

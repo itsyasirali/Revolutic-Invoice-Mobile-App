@@ -3,10 +3,9 @@ import Tabs from '@/components/ui/Tabs';
 import React from 'react';
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import { View, Text, Pressable, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import { MaterialIcons, Ionicons } from '@expo/vector-icons';
+import { MaterialIcons } from '@expo/vector-icons';
 import CustomerForm from '@/features/customers/components/form/CustomerForm';
 import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
-import InputField from '@/components/ui/InputField';
 import StandardModal from '@/components/ui/StandardModal';
 import useCustomerListMenu from '@/hooks/common/ui/listMenus/useCustomerListMenu';
 import ListPageHeader from '@/components/ui/ListPageHeader';
@@ -34,21 +33,9 @@ const CustomerList = () => {
 
   return (
     <View className="flex-1 bg-background">
-      <ListPageHeader title="Customers" onAddPress={handleOpenAdd} menu={menu} />
+      <ListPageHeader search={{ value: searchQuery, onChange: setSearchQuery, placeholder: "Search customers..." }} title="Customers" onAddPress={handleOpenAdd} menu={menu} />
 
 
-      {/* Search Bar */}
-      <View className="px-4 py-3 bg-background">
-        <InputField
-          label=""
-          placeholder="Search customers..."
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          containerStyle="mb-0"
-          inputStyle="bg-slate-50 text-ink text-base"
-          leftIcon={<Ionicons name="search" size={20} color={palette.icon} />}
-        />
-      </View>
 
       {/* Filter Tabs */}
       <Tabs tabs={filterTabs} active={filter} onChange={setFilter} />

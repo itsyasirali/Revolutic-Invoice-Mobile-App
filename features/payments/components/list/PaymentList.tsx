@@ -6,7 +6,6 @@ import usePaymentList from '@/features/payments/hooks/list/usePaymentList/usePay
 import { Ionicons } from '@expo/vector-icons';
 import PaymentForm from '@/features/payments/components/form/PaymentForm';
 import StandardModal from '@/components/ui/StandardModal';
-import InputField from '@/components/ui/InputField';
 import usePaymentListMenu from '@/hooks/common/ui/listMenus/usePaymentListMenu';
 import ListPageHeader from '@/components/ui/ListPageHeader';
 import { colors as palette } from '@/lib/colors';
@@ -39,20 +38,8 @@ const PaymentList = () => {
 
   return (
     <View className="flex-1 bg-background">
-      <ListPageHeader title="Payments" onAddPress={handleOpenAdd} menu={menu} />
+      <ListPageHeader search={{ value: searchQuery, onChange: setSearchQuery, placeholder: "Search payments..." }} title="Payments" onAddPress={handleOpenAdd} menu={menu} />
 
-      {/* Search Bar */}
-      <View className="px-4 py-3 bg-background">
-        <InputField
-          label=""
-          placeholder="Search payments..."
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          containerStyle="mb-0"
-          inputStyle="bg-slate-50 text-ink text-base"
-          leftIcon={<Ionicons name="search" size={20} color={palette.icon} />}
-        />
-      </View>
 
       {/* Filter Tabs */}
       <Tabs

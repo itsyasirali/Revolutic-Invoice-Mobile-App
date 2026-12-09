@@ -1,9 +1,8 @@
 import KeyboardLift from '@/components/ui/KeyboardLift';
 import React from 'react';
 import { View, Text, Pressable, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import { MaterialIcons, Ionicons } from '@expo/vector-icons';
+import { MaterialIcons } from '@expo/vector-icons';
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
-import InputField from '@/components/ui/InputField';
 import StandardModal from '@/components/ui/StandardModal';
 import ListPageHeader from '@/components/ui/ListPageHeader';
 import OrganizationForm from '@/features/organization/components/form/OrganizationForm';
@@ -17,25 +16,13 @@ const OrganizationList = () => {
 
   return (
     <View className="flex-1 bg-background">
-      <ListPageHeader
+      <ListPageHeader search={{ value: searchQuery, onChange: setSearchQuery, placeholder: "Search organizations..." }}
         title="Organizations"
         onAddPress={handleAdd}
         addLabel={organizations.length >= maxOrganizationsPerUser ? 'Request More' : 'New Organization'}
         onBackPress={() => (router.canGoBack() ? router.back() : router.replace('/settings'))}
       />
 
-      {/* Search Bar */}
-      <View className="px-4 py-3 bg-background">
-        <InputField
-          label=""
-          placeholder="Search organizations..."
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          containerStyle="mb-0"
-          inputStyle="bg-slate-50"
-          leftIcon={<Ionicons name="search" size={20} color={palette.icon} />}
-        />
-      </View>
 
       <View className="flex-1 bg-background">
         {loading && displayOrganizations.length === 0 ? (

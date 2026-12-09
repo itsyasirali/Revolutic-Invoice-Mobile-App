@@ -4,9 +4,8 @@ import React from "react";
 import getStatusStyle from '@/features/invoices/helpers/invoiceStatus/getStatusStyle';
 import { View, Text, Pressable, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import useItemList from "@/features/items/hooks/list/useItemList/useItemList";
-import { MaterialIcons, Ionicons } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 import ItemForm from "@/features/items/components/form/ItemForm";
-import InputField from "@/components/ui/InputField";
 import StandardModal from "@/components/ui/StandardModal";
 import useItemListMenu from '@/hooks/common/ui/listMenus/useItemListMenu';
 import ListPageHeader from "@/components/ui/ListPageHeader";
@@ -34,21 +33,9 @@ const ItemList: React.FC = () => {
 
   return (
     <View className="flex-1 bg-background">
-      <ListPageHeader title="Items" onAddPress={handleOpenAdd} menu={menu} />
+      <ListPageHeader search={{ value: searchQuery, onChange: setSearchQuery, placeholder: "Search items..." }} title="Items" onAddPress={handleOpenAdd} menu={menu} />
 
 
-      {/* Search Bar */}
-      <View className="px-4 py-3 bg-background">
-        <InputField
-          label=""
-          placeholder="Search items..."
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          containerStyle="mb-0"
-          inputStyle="bg-slate-50 text-ink text-base"
-          leftIcon={<Ionicons name="search" size={20} color={palette.icon} />}
-        />
-      </View>
 
       {/* Filter Tabs */}
       <Tabs tabs={filterTabs} active={filter} onChange={setFilter} />
