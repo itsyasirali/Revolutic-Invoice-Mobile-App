@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Text, Pressable, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import StandardModal from '@/components/ui/StandardModal';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ListMenuProps } from '@/types/hooks';
 import { colors } from '@/lib/colors';
 
-/** Sort button of a list screen: opens the sort fields in a bottom sheet, a second tap flips the direction */
+/** Sort button of a list screen: opens a dropdown of sort fields, a second tap flips the direction */
 const ListMenu: React.FC<{ menu: ListMenuProps }> = ({ menu }) => {
+  const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const activeSort = menu.sort.active;
 
@@ -22,39 +23,44 @@ const ListMenu: React.FC<{ menu: ListMenuProps }> = ({ menu }) => {
         <Ionicons name="swap-vertical-outline" size={20} color={activeSort ? colors.primary : colors.slate[600]} />
       </Pressable>
 
-      <StandardModal visible={open} onClose={close} height="auto">
-        <View className="px-5 pt-8 pb-4">
-          <Text className="text-lg font-bold text-ink mb-3">Sort by</Text>
-          {menu.sort.options.map((o) => {
-            const active = activeSort?.value === o.value;
-            return (
+      <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
+        <Pressable style={{ flex: 1, backgroundColor: colors.scrim }} onPress={close}>
+          <View
+            className="absolute right-3 bg-white rounded-md shadow-xl border border-slate-200 min-w-[260px] overflow-hidden"
+            style={{ top: insets.top + 8 }}
+          >
+            <Text className="px-4 pt-3.5 pb-2 text-xs font-bold uppercase tracking-wider text-muted">Sort by</Text>
+            {menu.sort.options.map((o) => {
+              const active = activeSort?.value === o.value;
+              return (
+                <Pressable
+                  key={o.value}
+                  onPress={() => {
+                    menu.sort.onChange(o.value);
+                    close();
+                  }}
+                  className={`flex-row items-center px-4 py-3 border-t border-slate-50 ${active ? 'bg-primary/10' : ''}`}
+                >
+                  <Text className={`flex-1 text-[15px] ${active ? 'font-bold text-primary' : 'text-slate-700'}`}>{o.label}</Text>
+                  {active && <Ionicons name={activeSort?.dir === 'asc' ? 'arrow-up' : 'arrow-down'} size={16} color={colors.primary} />}
+                </Pressable>
+              );
+            })}
+            {activeSort && (
               <Pressable
-                key={o.value}
                 onPress={() => {
-                  menu.sort.onChange(o.value);
+                  menu.sort.onClear();
                   close();
                 }}
-                className={`flex-row items-center px-3 py-3.5 rounded-md ${active ? 'bg-primary/10' : ''}`}
+                className="flex-row items-center px-4 py-3 border-t border-slate-50"
               >
-                <Text className={`flex-1 text-base ${active ? 'font-bold text-primary' : 'text-slate-700'}`}>{o.label}</Text>
-                {active && <Ionicons name={activeSort?.dir === 'asc' ? 'arrow-up' : 'arrow-down'} size={18} color={colors.primary} />}
+                <Text className="flex-1 text-[15px] text-muted">Clear sort</Text>
+                <Ionicons name="close-circle-outline" size={16} color={colors.icon} />
               </Pressable>
-            );
-          })}
-          {activeSort && (
-            <Pressable
-              onPress={() => {
-                menu.sort.onClear();
-                close();
-              }}
-              className="flex-row items-center px-3 py-3.5 mt-1 border-t border-slate-100"
-            >
-              <Text className="flex-1 text-base text-muted">Clear sort</Text>
-              <Ionicons name="close-circle-outline" size={18} color={colors.icon} />
-            </Pressable>
-          )}
-        </View>
-      </StandardModal>
+            )}
+          </View>
+        </Pressable>
+      </Modal>
     </>
   );
 };
