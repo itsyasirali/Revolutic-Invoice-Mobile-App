@@ -40,7 +40,7 @@ const CustomerList = () => {
       {/* Filter Tabs */}
       <Tabs tabs={filterTabs} active={filter} onChange={setFilter} />
 
-      <View className="flex-1 bg-background">
+      <View className="flex-1 bg-white">
         {loading && displayCustomers.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />
@@ -51,7 +51,7 @@ const CustomerList = () => {
               keyboardShouldPersistTaps="handled"
               data={displayCustomers}
               keyExtractor={(item, index) => item.id || index.toString()}
-              contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+              contentContainerStyle={{ paddingBottom: 24 }}
               refreshControl={
                 <RefreshControl
                   refreshing={refreshing}
@@ -71,7 +71,7 @@ const CustomerList = () => {
               renderItem={({ item }) => (
                 <Pressable
                   onPress={() => handleCustomerPress(item)}
-                  className="bg-white rounded-md mb-4 p-5 shadow-sm elevation-2 border border-slate-200"
+                  className="bg-white px-4 py-4 border-b border-slate-200"
                 >
                   <View className="flex-row items-center justify-between mb-3">
                     <View className="flex-row items-center flex-1">

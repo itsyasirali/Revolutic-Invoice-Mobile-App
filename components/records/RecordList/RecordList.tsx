@@ -19,7 +19,7 @@ function RecordList<T>(p: RecordListProps<T>) {
 
       {p.header}
 
-      <View className="flex-1 bg-background">
+      <View className="flex-1 bg-white">
         {p.loading && p.data.length === 0 ? (
           <View className="flex-1 justify-center items-center">
             <ActivityIndicator size="large" color={palette.primary} />
@@ -30,7 +30,7 @@ function RecordList<T>(p: RecordListProps<T>) {
               keyboardShouldPersistTaps="handled"
               data={p.data}
               keyExtractor={p.keyOf}
-              contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+              contentContainerStyle={{ paddingBottom: 24 }}
               refreshControl={
                 <RefreshControl refreshing={p.refreshing} onRefresh={p.onRefresh} tintColor={palette.primary} colors={[palette.primary]} />
               }
