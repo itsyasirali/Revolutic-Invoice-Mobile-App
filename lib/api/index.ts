@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { DeviceEventEmitter } from 'react-native';
 import IP from '@/lib/native/IP';
 import getStoredToken from '@/lib/native/authToken/getStoredToken';
 import clearStoredToken from '@/lib/native/authToken/clearStoredToken';
@@ -56,6 +57,8 @@ axios.interceptors.request.use(
       getStoredActiveOrgId(),
     ]);
 
+    // The API reads the bearer token; an empty Cookie keeps a stale native cookie out of the request
+    config.headers.Cookie = '';
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -77,8 +80,11 @@ axios.interceptors.response.use(
     return response;
   },
   async (error) => {
-    if (error.response?.status === 401) {
+    // "Origin required" means a cookie-only session from before tokens: sign in again for a token
+    const isCookieOnlySession = error.response?.status === 403 && error.response?.data?.message === 'Origin required';
+    if (error.response?.status === 401 || isCookieOnlySession) {
       await Promise.all([clearStoredToken(), clearStoredActiveOrgId()]);
+      if (isCookieOnlySession) DeviceEventEmitter.emit('auth.changed');
     } else {
       // 4xx are expected user errors (validation, unverified email): log quietly, no red error screen.
       const log = error.response?.status >= 500 ? console.error : console.log;
