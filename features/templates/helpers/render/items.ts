@@ -2,11 +2,11 @@ import colgroupHtml from '@/features/templates/helpers/render/columns/colgroupHt
 import headerCells from '@/features/templates/helpers/render/columns/headerCells';
 import esc from '@/features/templates/helpers/render/format/esc';
 import fixed from '@/features/templates/helpers/render/format/fixed';
-import type { RenderColumn, RenderContext } from '@/features/templates/types/render';
+import type { RenderColumn, RenderContext, RenderLine } from '@/features/templates/types/render';
 
 const NAME_KEYS = ['items', 'item', 'name', 'itemName', 'product'];
 
-const cellText = (col: RenderColumn, item: any, index: number): string => {
+const cellText = (col: RenderColumn, item: RenderLine, index: number): string => {
   switch (col.key) {
     case 'index': return String(index + 1);
     case 'items': case 'item': case 'name': case 'itemName': case 'product':
@@ -25,7 +25,7 @@ const cellText = (col: RenderColumn, item: any, index: number): string => {
   }
 };
 
-const rowHtml = (item: any, index: number, columns: RenderColumn[], ctx: RenderContext): string => {
+const rowHtml = (item: RenderLine, index: number, columns: RenderColumn[], ctx: RenderContext): string => {
   const { t, fonts } = ctx;
   const desc = t.showItemDescription !== false && item.description ? String(item.description) : '';
   const cells = columns.map((c) => {
@@ -41,7 +41,7 @@ const rowHtml = (item: any, index: number, columns: RenderColumn[], ctx: RenderC
 const itemsHtml = (columns: RenderColumn[], ctx: RenderContext): string => {
   const { t, doc } = ctx;
   const showHeader = t.showTableHeader !== false && String(t.showTableHeader) !== 'false';
-  const rows = (doc.items || []).map((item: any, i: number) => rowHtml(item, i, columns, ctx)).join('');
+  const rows = (doc.items || []).map((item: RenderLine, i: number) => rowHtml(item, i, columns, ctx)).join('');
   return `<table class="items">${colgroupHtml(columns)}${showHeader ? `<thead><tr style="height:22pt">${headerCells(columns)}</tr></thead>` : ''}<tbody>${rows}</tbody></table>`;
 };
 

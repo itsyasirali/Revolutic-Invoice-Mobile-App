@@ -89,5 +89,72 @@ export interface UIInvoiceListItem {
   amount: number;
   currency: string;
   status: string;
-  raw: any; // Keep raw for now to pass to details if needed
+  raw: RawInvoiceDoc;
+}
+
+type RawCustomerRef = {
+  id?: number | string;
+  customerName?: string;
+  companyName?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  contacts?: { firstName?: string; lastName?: string; email?: string; contact?: string }[];
+};
+
+export interface RawInvoiceLine {
+  id?: number;
+  itemId?: number | string | { id?: number | string; name?: string; unit?: string } | null;
+  title?: string;
+  name?: string;
+  description?: string;
+  quantity?: number | string;
+  rate?: number | string;
+  amount?: number | string;
+  unit?: string;
+  sourceKey?: string;
+}
+
+export interface InvoiceWriteOff {
+  id?: number;
+  amount?: number | string;
+  reason?: string | null;
+  reversedAt?: string | null;
+}
+
+/** An invoice-like record from the API, a list row or a draft; every field may be missing */
+export interface RawInvoiceDoc {
+  id?: number | string;
+  invoiceNumber?: string;
+  invoiceLabel?: string;
+  invoiceDate?: string;
+  dueDate?: string;
+  terms?: string;
+  status?: string;
+  currency?: string;
+  total?: number | string;
+  received?: number | string;
+  remaining?: number | string;
+  previousRemaining?: number | string;
+  subTotal?: number | string;
+  shipping?: number | string;
+  discountPercent?: number | string;
+  taxPercent?: number | string;
+  notes?: string;
+  recipients?: string[];
+  customerName?: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  customerAddress?: string;
+  customerId?: number | string | RawCustomerRef | null;
+  customer?: RawCustomerRef | null;
+  templateId?: number | string | { id?: number | string } | null;
+  template?: { id?: number | string; raw?: unknown } | null;
+  items?: RawInvoiceLine[];
+  writeOffs?: InvoiceWriteOff[];
+  documents?: string[];
+  createdAt?: string;
+  updatedAt?: string;
+  sentAt?: string;
+  paidAt?: string;
 }

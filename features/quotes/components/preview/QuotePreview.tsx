@@ -14,6 +14,7 @@ import DownloadPopIn from '@/components/ui/DownloadPopIn';
 import { colors } from '@/lib/colors';
 import PreviewTemplatePicker from '@/features/templates/components/PreviewTemplatePicker';
 import DocumentPreview from '@/features/templates/components/DocumentPreview';
+import type { Template } from '@/features/templates/types/template/template';
 
 const QuotePreview = () => {
   const router = useRouter();
@@ -23,7 +24,7 @@ const QuotePreview = () => {
 
   const { quote, template, loading } = useQuotePreviewData(quoteId as string);
   const [done, setDone] = useState(false);
-  const { picked, selectTemplate } = useQuoteTemplateChoice(quote);
+  const { picked, selectTemplate } = useQuoteTemplateChoice<Template>(quote);
   const [fileName, setFileName] = useState('');
 
   const print = useMemo(

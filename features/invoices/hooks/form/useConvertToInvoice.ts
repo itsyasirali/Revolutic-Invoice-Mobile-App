@@ -2,11 +2,12 @@ import { useState } from 'react';
 import axios from '@/lib/api';
 import showToast from '@/lib/utils/toast';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 interface Conversion {
   url: string;
   body?: object;
-  draft: any;
+  draft: RawInvoiceDoc;
 }
 
 /** Loads the prefill for converting a record; the invoice is created when the form is saved. */

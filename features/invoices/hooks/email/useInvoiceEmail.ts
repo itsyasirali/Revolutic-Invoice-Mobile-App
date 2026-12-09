@@ -5,16 +5,18 @@ import axios from '@/lib/api';
 import useProfile from '@/features/auth/hooks/session/useProfile/useProfile';
 import type { EmailData } from '@/features/invoices/types/hooks';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import refId from '@/features/invoices/helpers/refId';
+import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 
-const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
+const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: RawInvoiceDoc | string) => {
     const router = useRouter();
     const params = useLocalSearchParams();
     const invoiceId = passedInvoiceId || (Array.isArray(params.invoiceId) ? params.invoiceId[0] : params.invoiceId);
     const initialData = passedInitialData !== undefined ? passedInitialData : params.invoiceData;
     const { user } = useProfile();
 
-    const [invoice, setInvoice] = useState<any>(null);
+    const [invoice, setInvoice] = useState<RawInvoiceDoc | null>(null);
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
 
@@ -38,17 +40,17 @@ const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
     // Initialize data
     useEffect(() => {
         const initialize = async () => {
-            let data = initialData;
+            let data: RawInvoiceDoc | string | string[] | undefined = initialData;
 
             if (typeof data === 'string') {
                 try {
-                    data = JSON.parse(data);
+                    data = JSON.parse(data) as RawInvoiceDoc;
                 } catch (e) {
                     console.error("Failed to parse initial invoice data", e);
                 }
             }
 
-            if (data) {
+            if (data && typeof data === 'object' && !Array.isArray(data)) {
                 setInvoice(data);
                 prepareEmailData(data);
                 setLoading(false);
@@ -76,7 +78,7 @@ const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
         initialize();
     }, [invoiceId, initialData, user]);
 
-    const prepareEmailData = (invoiceData: any) => {
+    const prepareEmailData = (invoiceData: RawInvoiceDoc) => {
         const userEmail = user?.email || 'your-email@company.com';
         const companyName = user?.companyName || 'Personal';
 
@@ -89,13 +91,14 @@ const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
 
 
         // 2. Check customer object email
-        if (invoiceData.customerId?.email && !allCustomerEmails.includes(invoiceData.customerId.email)) {
-            allCustomerEmails.push(invoiceData.customerId.email);
+        const customerRef = invoiceData.customerId && typeof invoiceData.customerId === 'object' ? invoiceData.customerId : null;
+        if (customerRef?.email && !allCustomerEmails.includes(customerRef.email)) {
+            allCustomerEmails.push(customerRef.email);
         }
 
         // 3. Check customer object contacts
-        if (invoiceData.customerId?.contacts) {
-            invoiceData.customerId.contacts.forEach((contact: any) => {
+        if (customerRef?.contacts) {
+            customerRef.contacts.forEach((contact) => {
                 if (contact.email && !allCustomerEmails.includes(contact.email)) {
                     allCustomerEmails.push(contact.email);
                 }
@@ -114,7 +117,7 @@ const useInvoiceEmail = (passedInvoiceId?: string, passedInitialData?: any) => {
         const previousRemaining = Number(invoiceData.previousRemaining) || 0;
         const totalBalanceDue = currentInvoiceAmount + previousRemaining;
 
-        const customerName = invoiceData.customer?.customerName || invoiceData.customerName || invoiceData.customerId?.customerName || 'Customer';
+        const customerName = invoiceData.customer?.customerName || invoiceData.customerName || customerRef?.customerName || 'Customer';
 
         let formattedDate = 'N/A';
         try {
@@ -172,7 +175,7 @@ ${companyName}`;
                 // Create invoice first
                 if (!invoice) throw new Error("No invoice data to save");
 
-                const extractedCustomerId = typeof invoice.customerId === 'object' ? invoice.customerId?.id : invoice.customerId;
+                const extractedCustomerId = refId(invoice.customerId);
                 const payload = {
                     invoiceNumber: invoice.invoiceNumber,
                     invoiceDate: invoice.invoiceDate,
@@ -183,31 +186,19 @@ ${companyName}`;
                     notes: invoice.notes,
                     discountPercent: invoice.discountPercent,
                     taxPercent: invoice.taxPercent,
-                    templateId: typeof invoice.templateId === 'object' ? invoice.templateId?.id : invoice.templateId,
+                    templateId: refId(invoice.templateId),
                     status: (invoice.status === 'Paid' || invoice.status === 'Partially Paid') ? invoice.status : 'Sent',
                     customerId: Number(extractedCustomerId),
-                    items: invoice.items?.map((item: any) => ({
-                        itemId: typeof item.itemId === 'object' ? item.itemId?.id : item.itemId,
+                    items: invoice.items?.map((item) => ({
+                        itemId: refId(item.itemId),
                         title: item.title,
                         description: item.description,
                         quantity: Number(item.quantity || 1),
                         rate: Number(item.rate || 0),
                         amount: Number(item.amount || 0),
                         unit: item.unit
-                    })).filter((i: any) => i.itemId)
+                    })).filter((i) => i.itemId)
                 };
-
-                // If item logic is complex, might be better to just pass what we have if the backend handles it, 
-                // but typically backend needs itemId. If items are plain objects from form:
-                if (invoice.items && invoice.items[0]) {
-                    // Check if items need formatting
-                }
-
-                // Clean payload
-                delete (payload as any).id;
-                delete (payload as any).createdAt;
-                delete (payload as any).updatedAt;
-                delete (payload as any).__v;
 
                 const createRes = await axios.post('/api/invoices', payload);
                 targetId = createRes.data.invoice?.id || createRes.data.id;

@@ -7,13 +7,19 @@ import savePDFToDevice from "@/lib/native/fileSystem/savePDFToDevice";
 import axios from "@/lib/api";
 import { renderPrint, renderDocument } from '@/features/templates/helpers/render';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { RawInvoiceDoc, RawInvoiceLine } from '@/features/invoices/types/invoice/invoice';
+import refId from '@/features/invoices/helpers/refId';
+import type { Template } from '@/features/templates/types/template/template';
+
+// Fields the server sets itself or derives from the customer
+const SERVER_FIELDS = ['id', 'createdAt', 'updatedAt', '__v', 'customerName', 'customerEmail', 'customerPhone', 'customerAddress', 'customerCurrency'];
 
 const useInvoicePreview = () => {
     const { id, invoiceData, template: templateParam } = useLocalSearchParams();
     const router = useRouter();
 
-    const [displayInvoice, setDisplayInvoice] = useState<any>(null);
-    const [template, setTemplate] = useState<any>(null);
+    const [displayInvoice, setDisplayInvoice] = useState<RawInvoiceDoc | null>(null);
+    const [template, setTemplate] = useState<Template | null>(null);
     const [fetching, setFetching] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
 
@@ -91,12 +97,12 @@ const useInvoicePreview = () => {
         };
     }, [id, invoiceData, templateParam]);
 
-    const selectTemplate = async (picked: any, chosen: boolean) => {
+    const selectTemplate = async (picked: Template, chosen: boolean) => {
         setTemplate(picked);
         if (!chosen) return;
-        setDisplayInvoice((prev: any) => ({ ...prev, templateId: picked.id }));
+        setDisplayInvoice((prev) => ({ ...prev, templateId: picked.id }));
         // The template may change even after sending; an unsaved preview keeps it until Save
-        if (Number(displayInvoice?.id) > 0) {
+        if (displayInvoice && Number(displayInvoice.id) > 0) {
             try {
                 await axios.put(`/api/invoices/${displayInvoice.id}`, { templateId: picked.id });
             } catch (e) {
@@ -138,34 +144,26 @@ const useInvoicePreview = () => {
             const payload = {
                 ...displayInvoice,
                 status: statusToSave,
-                templateId: displayInvoice.templateId?.id || displayInvoice.templateId,
-                customerId: displayInvoice.customerId?.id || displayInvoice.customerId,
-                items: displayInvoice.items.map((item: any) => ({
-                    itemId: item.itemId?.id || item.itemId || undefined,
+                templateId: refId(displayInvoice.templateId),
+                customerId: refId(displayInvoice.customerId),
+                items: (displayInvoice.items ?? []).map((item: RawInvoiceLine) => ({
+                    itemId: refId(item.itemId),
                     title: item.title,
                     description: item.description,
                     quantity: item.quantity,
                     rate: item.rate,
                     amount: item.amount,
                     unit: item.unit
-                })).filter((i: any) => i.itemId || i.title) // typed, expense and time lines have no catalog item
+                })).filter((i: { itemId?: unknown; title?: string }) => i.itemId || i.title) // typed, expense and time lines have no catalog item
             };
 
-            delete payload.id;
-            delete payload.createdAt;
-            delete payload.updatedAt;
-            delete payload.__v;
-            delete payload.customerName;
-            delete payload.customerEmail;
-            delete payload.customerPhone;
-            delete payload.customerAddress;
-            delete payload.customerCurrency;
+            const payloadBody = Object.fromEntries(Object.entries(payload).filter(([key]) => !SERVER_FIELDS.includes(key)));
 
             // An unsaved preview carries a placeholder id, not a number
             if (Number(displayInvoice.id) > 0) {
-                await axios.put(`/api/invoices/${displayInvoice.id}`, { ...payload, status: statusToSave });
+                await axios.put(`/api/invoices/${displayInvoice.id}`, { ...payloadBody, status: statusToSave });
             } else {
-                await axios.post('/api/invoices', payload);
+                await axios.post('/api/invoices', payloadBody);
             }
 
             router.push('/invoices');

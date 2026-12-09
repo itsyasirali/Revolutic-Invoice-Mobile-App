@@ -8,6 +8,7 @@ import useInvoiceDelete from '@/features/invoices/hooks/actions/useInvoiceDelete
 import * as Print from "expo-print";
 import { renderPrint, renderDocument } from '@/features/templates/helpers/render';
 import confirmDelete from '@/lib/utils/confirmDelete';
+import type { RawInvoiceDoc, RawInvoiceLine } from '@/features/invoices/types/invoice/invoice';
 
 const useInvoiceDetails = () => {
     const [downloadSuccess, setDownloadSuccess] = useState(false);
@@ -17,7 +18,7 @@ const useInvoiceDetails = () => {
     const router = useRouter();
     const { deleteInvoice } = useInvoiceDelete();
 
-    const [invoiceData, setInvoiceData] = useState<any>(() => {
+    const [invoiceData, setInvoiceData] = useState<RawInvoiceDoc>(() => {
         const passedData = invoice || invoiceDataParam;
         if (passedData) {
             try {
@@ -71,7 +72,7 @@ const useInvoiceDetails = () => {
         if (!invoiceId) return;
         try {
             const res = await axios.get(`/api/invoices/${invoiceId}`);
-            if (res.data?.invoice) setInvoiceData((prev: any) => ({ ...prev, ...res.data.invoice }));
+            if (res.data?.invoice) setInvoiceData((prev: RawInvoiceDoc) => ({ ...prev, ...res.data.invoice }));
         } catch (err) {
             console.error('Failed to refresh invoice:', err);
         }
@@ -81,8 +82,8 @@ const useInvoiceDetails = () => {
         reload();
     }, [id]);
 
-    const handleSaveSuccess = (updatedInvoice: any) => {
-        setInvoiceData((prev: any) => ({ ...prev, ...updatedInvoice }));
+    const handleSaveSuccess = (updatedInvoice?: RawInvoiceDoc) => {
+        setInvoiceData((prev: RawInvoiceDoc) => ({ ...prev, ...updatedInvoice }));
         setShowEditForm(false);
         Alert.alert("Success", "Invoice updated");
     };
@@ -92,7 +93,7 @@ const useInvoiceDetails = () => {
         confirmDelete({
             message: "Are you sure you want to delete this invoice?",
             onConfirm: async () => {
-                const result = await deleteInvoice(invoiceData.id);
+                const result = await deleteInvoice(String(invoiceData.id));
                 if (result.success) router.back();
                 else Alert.alert("Error", result.error || "Delete failed");
             },

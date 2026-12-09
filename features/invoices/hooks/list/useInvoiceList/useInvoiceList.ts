@@ -6,14 +6,15 @@ import axios from '@/lib/api';
 import { UIInvoiceListItem } from '@/features/invoices/types/invoice/invoice';
 import INVOICES_KEY from './INVOICES_KEY';
 import INVOICE_FILTER_TABS from './INVOICE_FILTER_TABS';
+import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 const fetchInvoices = async (): Promise<UIInvoiceListItem[]> => {
     const response = await axios.get(INVOICES_KEY);
     const data = Array.isArray(response.data) ? response.data : response.data.invoices || [];
-    return data.map((inv: any) => ({
+    return data.map((inv: RawInvoiceDoc) => ({
         id: inv.id,
         invoiceNumber: inv.invoiceNumber,
-        customerName: inv.customer?.customerName || inv.customerName || inv.customerId?.customerName || inv.customerName || 'Unknown',
+        customerName: inv.customer?.customerName || inv.customerName || (typeof inv.customerId === 'object' ? inv.customerId?.customerName : undefined) || 'Unknown',
         date: inv.invoiceDate,
         dueDate: inv.dueDate,
         amount: inv.total || 0,
@@ -39,7 +40,7 @@ const useInvoiceList = () => {
 
     const [showAddForm, setShowAddForm] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
-    const [editingInvoice, setEditingInvoice] = useState<any>(null);
+    const [editingInvoice, setEditingInvoice] = useState<RawInvoiceDoc | null>(null);
 
     const refreshInvoices = async () => {
         setRefreshing(true);
@@ -61,7 +62,7 @@ const useInvoiceList = () => {
         return matchesFilter && matchesSearch;
     });
 
-    const handleEdit = (invoice: any) => {
+    const handleEdit = (invoice: RawInvoiceDoc) => {
         setEditingInvoice(invoice);
         setShowEditForm(true);
     };
@@ -82,13 +83,13 @@ const useInvoiceList = () => {
     };
 
     const handleInvoicePress = (item: UIInvoiceListItem) => {
-        const invoice = item as any;
-        const templateData = (invoice.raw?.templateId && typeof invoice.raw.templateId === 'object') ? invoice.raw.templateId : null;
+        const raw = item.raw;
+        const templateData = raw.templateId && typeof raw.templateId === 'object' ? raw.templateId : null;
         router.push({
             pathname: "/invoices/[id]",
             params: {
-                id: String((invoice.raw || invoice).id),
-                invoiceData: JSON.stringify(invoice.raw || invoice),
+                id: String(raw.id),
+                invoiceData: JSON.stringify(raw),
                 template: templateData ? JSON.stringify(templateData) : undefined
             }
         });

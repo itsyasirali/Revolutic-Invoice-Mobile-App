@@ -1,4 +1,17 @@
-import type { InvoiceItem } from './invoice';
+import type { InvoiceItem, RawInvoiceDoc } from './invoice';
+
+/** One editable line of the invoice form */
+export interface InvoiceFormLine {
+  id: number;
+  itemId: string | number;
+  title: string;
+  description: string;
+  quantity: number;
+  rate: number;
+  amount: number;
+  unit: string;
+  sourceKey?: string;
+}
 
 export interface InvoiceFormData {
   customerId: string;
@@ -22,11 +35,11 @@ export interface InvoiceFormData {
 }
 
 export interface InvoiceFormProps {
-  initialData?: any;
+  initialData?: RawInvoiceDoc;
   /** Endpoint of the quote or expense being converted; saving goes there. */
   sourceUrl?: string;
   /** Extra body for that endpoint (e.g. the expense ids). */
   sourceBody?: object;
   onCancel: () => void;
-  onSaveSuccess?: (invoice?: any) => void;
+  onSaveSuccess?: (invoice?: RawInvoiceDoc) => void;
 }

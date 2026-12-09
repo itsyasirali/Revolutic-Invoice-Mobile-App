@@ -16,9 +16,9 @@ const withDefaults = (template?: RenderTemplate | null): RenderTemplate => {
 const pickBank = (t: RenderTemplate): RenderBankRow[] => {
   if (t.showBankAccount === false) return [];
   const accounts = Array.isArray(t.bankAccounts) ? t.bankAccounts : [];
-  const account = accounts.find((a: any) => a?.isDefault) ?? accounts[0];
+  const account = accounts.find((a) => a?.isDefault) ?? accounts[0];
   return (account?.details ?? [])
-    .map((d: any) => ({ key: String(d?.key ?? ''), value: String(d?.value ?? '') }))
+    .map((d) => ({ key: String(d?.key ?? ''), value: String(d?.value ?? '') }))
     .filter((d: RenderBankRow) => d.key.trim() || d.value.trim());
 };
 
@@ -73,12 +73,15 @@ const buildContext = (doc: RenderDoc, template?: RenderTemplate | null): RenderC
   const previousRemaining = num(doc.previousRemaining);
   const total = num(doc.total);
   const writeOff = (doc.writeOffs || []).reduce(
-    (sum: number, w: any) => sum + (w?.reversedAt ? 0 : num(w?.amount)),
+    (sum: number, w) => sum + (w?.reversedAt ? 0 : num(w?.amount)),
     0,
   );
 
-  const bankRows: RenderBankRow[] = Array.isArray(doc.bankDetails?.details)
-    ? doc.bankDetails.details.filter((d: RenderBankRow) => d.key || d.value)
+  const docBankDetails = doc.bankDetails?.details;
+  const bankRows: RenderBankRow[] = Array.isArray(docBankDetails)
+    ? docBankDetails
+        .map((d) => ({ key: String(d.key ?? ''), value: String(d.value ?? '') }))
+        .filter((d) => d.key || d.value)
     : pickBank(t);
 
   const notesText = doc.notes ? htmlToText(String(doc.notes)) : '';

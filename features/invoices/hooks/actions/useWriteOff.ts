@@ -4,11 +4,12 @@ import axios from '@/lib/api';
 import showToast from '@/lib/utils/toast';
 import sanitizeAmount from '@/lib/utils/money/sanitizeAmount';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import type { InvoiceWriteOff, RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 const CLOSED = ['Draft', 'Paid', 'Cancelled', 'Written Off'];
 
 /** Writing off part or all of an invoice's balance, and reversing it. */
-const useWriteOff = (invoice: any, onChanged: () => Promise<void>) => {
+const useWriteOff = (invoice: RawInvoiceDoc, onChanged: () => Promise<void>) => {
   const [open, setOpen] = useState(false);
   const [amount, setAmountText] = useState('');
   const [reason, setReason] = useState('');
@@ -16,7 +17,7 @@ const useWriteOff = (invoice: any, onChanged: () => Promise<void>) => {
 
   const max = Number(Number(invoice?.remaining || 0).toFixed(2));
   const writtenOff: number = (invoice?.writeOffs ?? []).reduce(
-    (sum: number, w: any) => sum + (w.reversedAt ? 0 : Number(w.amount || 0)),
+    (sum: number, w: InvoiceWriteOff) => sum + (w.reversedAt ? 0 : Number(w.amount || 0)),
     0,
   );
   const tooHigh = Number(amount) > max;
@@ -65,7 +66,7 @@ const useWriteOff = (invoice: any, onChanged: () => Promise<void>) => {
     writtenOff,
     amountError: tooHigh ? `Amount cannot be more than the remaining balance (${max})` : '',
     canSubmit: Number(amount) > 0 && !tooHigh && !!reason.trim() && !saving,
-    canWriteOff: !!invoice && !CLOSED.includes(invoice.status) && max > 0,
+    canWriteOff: !!invoice && !CLOSED.includes(invoice.status ?? '') && max > 0,
   };
 };
 

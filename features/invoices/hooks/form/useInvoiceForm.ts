@@ -8,13 +8,19 @@ import useCustomerList from '@/features/customers/hooks/list/useCustomerList/use
 import useItemList from '@/features/items/hooks/list/useItemList/useItemList';
 import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
+import refId from '@/features/invoices/helpers/refId';
+import type { DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import type { Customer } from '@/features/customers/types/customer';
+import type { DropdownOption } from '@/types/components/ui';
+import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
+import type { InvoiceFormLine } from '@/features/invoices/types/invoice/form';
 
 // Treat a missing status as Active; only an explicit "inactive" is hidden.
 const isActive = (status?: string) => !String(status || '').toLowerCase().includes('inactive');
 
 const useInvoiceForm = (
-    initialData: any,
-    onSaveSuccess?: (invoice: any) => void,
+    initialData: RawInvoiceDoc | undefined,
+    onSaveSuccess?: (invoice: RawInvoiceDoc) => void,
     sourceUrl?: string,
     sourceBody?: object,
 ) => {
@@ -26,13 +32,13 @@ const useInvoiceForm = (
     const [invoiceNumber, setInvoiceNumber] = useState<string>('');
     const [invoiceDate, setInvoiceDate] = useState<string>(new Date().toISOString().slice(0, 10));
     const [dueDate, setDueDate] = useState<string>(new Date().toISOString().slice(0, 10));
-    const [customer, setCustomer] = useState<any | null>(null);
+    const [customer, setCustomer] = useState<Customer | null>(null);
     const [templateId, setTemplateId] = useState<string>('');
     const [discountPercent, setDiscountPercent] = useState<string>('');
     const [shipping, setShipping] = useState<string>('');
     const [taxPercent, setTaxPercent] = useState<string>('');
     const [notes, setNotes] = useState<string>('');
-    const [items, setItems] = useState<any[]>([
+    const [items, setItems] = useState<InvoiceFormLine[]>([
         { id: 1, itemId: '', title: '', description: '', quantity: 1, rate: 0, amount: 0, unit: '' },
     ]);
     const [previousDue, setPreviousDue] = useState<number>(0);
@@ -50,12 +56,12 @@ const useInvoiceForm = (
     // Dropdown options
     const customerOptions = useMemo(() => {
         // Only Active customers can be picked (the already-selected one stays visible when editing).
-        const isSelected = (c: any) => customer && String(c.id) === String(customer.id);
-        return customers.filter((c: any) => isActive(c.status) || isSelected(c)).map(toCustomerOption);
+        const isSelected = (c: Customer) => customer && String(c.id) === String(customer.id);
+        return customers.filter((c) => isActive(c.status) || isSelected(c)).map(toCustomerOption);
     }, [customers, customer]);
 
     const itemDropdownOptions = useMemo(() => {
-        return itemOptions.filter((i: any) => isActive(i.status)).map(i => ({
+        return itemOptions.filter((i) => isActive(i.status)).map(i => ({
             label: i.name || 'Unnamed Item',
             value: i.id,
             sublabel: i.sellingPrice ? `Price: PKR ${i.sellingPrice} | Unit: ${i.unit || '-'}` : undefined,
@@ -69,7 +75,7 @@ const useInvoiceForm = (
             setInvoiceNumber(initialData.invoiceNumber || '');
             setInvoiceDate(initialData.invoiceDate ? new Date(initialData.invoiceDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
             setDueDate(initialData.dueDate ? new Date(initialData.dueDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
-            setTemplateId(initialData.templateId?.id || initialData.templateId || '');
+            setTemplateId(String(refId(initialData.templateId) ?? ''));
             setDiscountPercent(initialData.discountPercent?.toString() || '');
             setTaxPercent(Number(initialData.taxPercent) ? String(initialData.taxPercent) : '');
             setShipping(Number(initialData.shipping) ? String(initialData.shipping) : '');
@@ -79,24 +85,24 @@ const useInvoiceForm = (
             if (String(initialData.status).toLowerCase().includes('partially paid')) {
                 setPreviousDue(0);
             } else {
-                setPreviousDue(initialData.previousRemaining || 0);
+                setPreviousDue(Number(initialData.previousRemaining) || 0);
             }
 
-            const customerId = initialData.customerId?.id || initialData.customerId;
-            const foundCustomer = customers.find((c: any) => c.id === customerId);
+            const customerId = refId(initialData.customerId);
+            const foundCustomer = customers.find((c) => String(c.id) === String(customerId));
             if (foundCustomer) {
                 setCustomer(foundCustomer);
             }
 
             if (initialData.items && initialData.items.length > 0) {
-                setItems(initialData.items.map((item: any, index: number) => ({
+                setItems(initialData.items.map((item, index) => ({
                     id: index + 1,
-                    itemId: item.itemId?.id || item.itemId || '',
+                    itemId: refId(item.itemId) ?? '',
                     title: item.title || '',
                     description: item.description || '',
-                    quantity: item.quantity || 1,
-                    rate: item.rate || 0,
-                    amount: item.amount || 0,
+                    quantity: Number(item.quantity) || 1,
+                    rate: Number(item.rate) || 0,
+                    amount: Number(item.amount) || 0,
                     unit: item.unit || '',
                     sourceKey: item.sourceKey,
                 })));
@@ -113,21 +119,21 @@ const useInvoiceForm = (
                         const response = await axios.get(`/api/invoices?customerId=${customer.id}`);
                         const allInvoices = Array.isArray(response.data) ? response.data : response.data.invoices || [];
 
-                        const payableInvoices = allInvoices.filter((inv: any) => {
+                        const payableInvoices = allInvoices.filter((inv: RawInvoiceDoc) => {
                             const status = (inv.status || '').toLowerCase();
                             return ['sent', 'partially paid', 'overdue'].includes(status);
                         });
 
-                        const totalDue = payableInvoices.reduce((sum: number, inv: any) => sum + (inv.remaining || 0), 0);
+                        const totalDue = payableInvoices.reduce((sum: number, inv: RawInvoiceDoc) => sum + (Number(inv.remaining) || 0), 0);
                         setPreviousDue(totalDue);
 
                         // A converted invoice keeps the template it came with.
                         if (initialData?.templateId) return;
                         if (allInvoices.length > 0) {
-                            allInvoices.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+                            allInvoices.sort((a: RawInvoiceDoc, b: RawInvoiceDoc) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
                             const lastInvoice = allInvoices[0];
                             if (lastInvoice.templateId) {
-                                setTemplateId(lastInvoice.templateId.id || lastInvoice.templateId);
+                                setTemplateId(String(refId(lastInvoice.templateId)));
                             } else {
                                 setTemplateId('');
                             }
@@ -145,7 +151,7 @@ const useInvoiceForm = (
         }
     }, [customer, isEditing, initialData]);
 
-    const handleDateChange = (event: any, selectedDate?: Date) => {
+    const handleDateChange = (_event: DateTimePickerEvent, selectedDate?: Date) => {
         const currentDate = selectedDate || new Date();
         if (showInvoiceDatePicker) {
             const next = currentDate.toISOString().slice(0, 10);
@@ -160,7 +166,7 @@ const useInvoiceForm = (
         }
     };
 
-    const handleCustomerSelect = (opt: any) => {
+    const handleCustomerSelect = (opt: DropdownOption | null) => {
         if (!opt) {
             setCustomer(null);
             return;
@@ -180,7 +186,7 @@ const useInvoiceForm = (
 
     // Shipping applies only when a line is a catalog item of type Goods.
     const showShipping = items.some(
-        (row: any) => (itemOptions as any[]).find((it) => String(it.id) === String(row.itemId))?.type === 'Goods'
+        (row) => itemOptions.find((it) => String(it.id) === String(row.itemId))?.type === 'Goods'
     );
     const shippingAmount = showShipping ? Math.max(0, parseFloat(shipping) || 0) : 0;
 
@@ -313,7 +319,7 @@ const useInvoiceForm = (
         }
     };
 
-    const handleItemChange = (rowId: number, field: string, value: any) => {
+    const handleItemChange = (rowId: number, field: string, value: string) => {
         const updatedItems = items.map(row => {
             if (row.id === rowId) {
                 const newRow = { ...row };

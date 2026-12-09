@@ -1,4 +1,5 @@
 import type { Align, RenderColumn, RenderContext } from '@/features/templates/types/render';
+import type { RenderColumnSetting, RenderTemplate } from '@/features/templates/types/render';
 
 const DEFAULT_WIDTHS: Record<string, number> = {
   index: 25, itemName: 200, items: 200, item: 200, description: 150,
@@ -15,7 +16,7 @@ const parseWidth = (w: unknown, key: string, total: number): number => {
   return fallback;
 };
 
-const defaultLabel = (key: string, t: Record<string, any>): string => {
+const defaultLabel = (key: string, t: RenderTemplate): string => {
   switch (key) {
     case 'index': return '#';
     case 'itemName': case 'name': case 'item': case 'items': case 'description': return t.itemsLabel ?? '';
@@ -39,7 +40,7 @@ const buildColumns = ({ t, contentWidth }: RenderContext): RenderColumn[] => {
 
   let active: RenderColumn[];
   if (Array.isArray(settings) && settings.length > 0) {
-    active = (settings as any[])
+    active = (settings as RenderColumnSetting[])
       .filter((c) => c.visible !== false && c.enabled !== false)
       .map((c) => {
         const key = String(c.columnName || c.key || '');

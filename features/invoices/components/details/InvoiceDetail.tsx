@@ -13,6 +13,7 @@ import { colors } from '@/lib/colors';
 import CommentsCard from "@/components/records/CommentsCard";
 import useWriteOff from "@/features/invoices/hooks/actions/useWriteOff";
 import WriteOffModal from "@/features/invoices/components/details/WriteOffModal";
+import type { RawInvoiceDoc, RawInvoiceLine } from '@/features/invoices/types/invoice/invoice';
 
 const InvoiceDetail: React.FC = () => {
   const insets = useSafeAreaInsets();
@@ -42,7 +43,7 @@ const InvoiceDetail: React.FC = () => {
   } = useInvoiceDetails();
   const writeOff = useWriteOff(invoiceData, reload);
   // A new invoice pre-filled from this one; nothing is saved until Create is pressed
-  const [clone, setClone] = useState<any>(null);
+  const [clone, setClone] = useState<RawInvoiceDoc | null>(null);
   const openClone = () => {
     handleCloseMenu();
     const today = new Date().toISOString().slice(0, 10);
@@ -123,7 +124,7 @@ const InvoiceDetail: React.FC = () => {
                 <Text className="text-muted text-sm mb-1">
                   Due on:{" "}
                   <Text className="font-bold text-ink">
-                    {new Date(invoiceData.dueDate).toLocaleDateString()}
+                    {new Date(invoiceData.dueDate ?? '').toLocaleDateString()}
                   </Text>
                 </Text>
                 <Text className="text-icon text-xs">
@@ -153,7 +154,7 @@ const InvoiceDetail: React.FC = () => {
                   Invoice Date
                 </Text>
                 <Text className="text-ink font-bold text-lg">
-                  {new Date(invoiceData.invoiceDate).toLocaleDateString()}
+                  {new Date(invoiceData.invoiceDate ?? '').toLocaleDateString()}
                 </Text>
               </View>
             </View>
@@ -164,7 +165,7 @@ const InvoiceDetail: React.FC = () => {
             <Text className="font-bold text-lg mb-4 text-ink">
               Items ({invoiceData.items?.length || 0})
             </Text>
-            {invoiceData.items?.map((item: any, index: number) => (
+            {invoiceData.items?.map((item: RawInvoiceLine, index: number) => (
               <View
                 key={index}
                 className="flex-row justify-between items-start py-4 border-b border-slate-50 last:border-0"
@@ -180,7 +181,7 @@ const InvoiceDetail: React.FC = () => {
                 </View>
                 <Text className="font-bold text-ink text-base">
                   {invoiceData.currency}
-                  {Number((item.quantity || 0) * (item.rate || 0)).toFixed(2)}
+                  {Number(Number(item.quantity || 0) * Number(item.rate || 0)).toFixed(2)}
                 </Text>
               </View>
             ))}
@@ -238,7 +239,7 @@ const InvoiceDetail: React.FC = () => {
             )}
           </View>
 
-          <CommentsCard entityType="invoice" entityId={invoiceData.id} />
+          <CommentsCard entityType="invoice" entityId={invoiceData.id ?? ''} />
         </KeyboardScrollView>
       </KeyboardLift>
 
@@ -326,7 +327,7 @@ const InvoiceDetail: React.FC = () => {
         {clone ? <InvoiceForm initialData={clone} onCancel={() => setClone(null)} onSaveSuccess={() => setClone(null)} /> : null}
       </StandardModal>
 
-      <WriteOffModal writeOff={writeOff} currency={invoiceData.currency} />
+      <WriteOffModal writeOff={writeOff} currency={invoiceData.currency ?? ''} />
 
       <DownloadPopIn
         visible={downloadSuccess}
