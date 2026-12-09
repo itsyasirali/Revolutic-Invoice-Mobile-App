@@ -221,7 +221,7 @@ const useAuthForm = () => {
     }
   };
 
-  const changeOtp = (t: string) => setOtp(t.replace(/D/g, '').slice(0, 6));
+  const changeOtp = (t: string) => setOtp(t.replace(/\D/g, '').slice(0, 6));
 
   const busy = loading || googleLoading;
 
