@@ -30,7 +30,7 @@ const ItemTransactions: React.FC<ItemTransactionsProps> = ({ itemId }) => {
         </Text>
       )}
       {!loading && rows.length > 0 && (
-        <View className="bg-white rounded-md shadow-sm border border-slate-200 overflow-hidden">
+        <View className="bg-white border-b border-slate-200 overflow-hidden">
           {rows.map((t) => (
             <Pressable
               key={t.key}

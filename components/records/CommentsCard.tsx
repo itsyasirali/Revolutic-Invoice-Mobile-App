@@ -20,7 +20,7 @@ const CommentsCard: React.FC<{ entityType: CommentEntity; entityId: number | str
   const { comments, text, setText, visible, setVisible, busy, send } = useRecordComments(entityType, entityId);
 
   return (
-    <View className="bg-white p-4 rounded-md border border-slate-200 mb-4">
+    <View className="bg-white p-4 border-b border-slate-200">
       <Text className="text-lg font-semibold text-ink mb-2">Comments</Text>
       {comments.length === 0 && <Text className="text-muted mb-3">No comments yet.</Text>}
       {comments.map((c) => (

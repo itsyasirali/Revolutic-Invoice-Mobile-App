@@ -26,11 +26,11 @@ const Tabs = <K extends string>({
         onLayout={handleTabLayout(tab.key)}
         accessibilityRole="tab"
         accessibilityState={{ selected: isActive }}
-        className={`items-center justify-center min-h-[52px] px-5 border-b-2 ${isEqual ? 'flex-1' : ''} ${
+        className={`items-center justify-center min-h-[66px] px-5 border-b-2 ${isEqual ? 'flex-1' : ''} ${
           isActive ? 'border-primary' : 'border-transparent'
         }`}
       >
-        <Text className={`text-base ${isActive ? 'font-bold text-primary' : 'font-medium text-muted'}`} numberOfLines={1}>
+        <Text className={`text-lg ${isActive ? 'font-bold text-primary' : 'font-medium text-muted'}`} numberOfLines={1}>
           {tab.label}
         </Text>
       </Pressable>
@@ -38,7 +38,7 @@ const Tabs = <K extends string>({
   });
 
   return (
-    <View className="bg-background border-b border-slate-200 w-full" onLayout={handleBarLayout}>
+    <View className="bg-white border-b border-slate-200 w-full" onLayout={handleBarLayout}>
       {isEqual ? (
         <View className="flex-row">{items}</View>
       ) : (

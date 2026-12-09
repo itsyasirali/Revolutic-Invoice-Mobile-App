@@ -44,8 +44,8 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
       </View>
 
       <KeyboardLift>
-        <KeyboardScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16 }}>
-          <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
+        <KeyboardScrollView className="flex-1 bg-white" contentContainerStyle={{ paddingBottom: 24 }}>
+          <View className="bg-white p-4 border-b border-slate-200">
             <View className="flex-row items-center mb-1">
               <Ionicons name={p.icon} size={20} color={colors.muted} />
               <Text className="ml-2 text-2xl font-normal text-ink flex-shrink" numberOfLines={1}>
@@ -62,7 +62,7 @@ const RecordDetails: React.FC<RecordDetailsProps> = (p) => {
 
           {p.extra}
 
-          <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
+          <View className="bg-white border-b border-slate-200 overflow-hidden">
             <Pressable onPress={() => setExpand((v) => !v)} className="flex-row justify-between items-center p-4 bg-white">
               <View className="flex-row items-center">
                 <MaterialIcons name="grid-view" size={20} color={colors.slate[600]} />

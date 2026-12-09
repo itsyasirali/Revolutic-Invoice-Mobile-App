@@ -79,8 +79,8 @@ const PaymentDetail: React.FC = () => {
 
       {/* Details content */}
       <ScrollView
-        className="flex-1 bg-background"
-        contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+        className="flex-1 bg-white"
+        contentContainerStyle={{ paddingBottom: 24 }}
       >
         {/* Customer Profile Card */}
         <View className="bg-white rounded-md mb-4 border border-primary/20 p-5">
@@ -104,7 +104,7 @@ const PaymentDetail: React.FC = () => {
         </View>
 
         {/* Metadata Card */}
-        <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-200">
+        <View className="bg-white p-5 border-b border-slate-200">
           <View className="flex-row justify-between items-start mb-6">
             <View>
               <Text className="text-muted text-sm mb-1">
@@ -141,7 +141,7 @@ const PaymentDetail: React.FC = () => {
         {/* Applied Invoices List */}
         {paymentData.appliedInvoices &&
           paymentData.appliedInvoices.length > 0 && (
-            <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-200">
+            <View className="bg-white p-5 border-b border-slate-200">
               <Text className="font-bold text-lg mb-4 text-ink">
                 Applied Invoices ({paymentData.appliedInvoices.length})
               </Text>
@@ -173,7 +173,7 @@ const PaymentDetail: React.FC = () => {
           )}
 
         {/* Totals Card */}
-        <View className="bg-white rounded-md p-5 mb-6 shadow-sm border border-slate-200">
+        <View className="bg-white p-5 border-b border-slate-200">
           <View className="flex-row justify-between pt-1">
             <Text className="text-ink font-bold text-xl">
               Amount Received
@@ -190,7 +190,7 @@ const PaymentDetail: React.FC = () => {
             More Information
           </Text>
           {paymentData.notes ? (
-            <View className="bg-white rounded-md p-5 shadow-sm border border-slate-200">
+            <View className="bg-white p-5 border-b border-slate-200">
               <Text className="text-slate-700 text-base leading-6">
                 {paymentData.notes}
               </Text>

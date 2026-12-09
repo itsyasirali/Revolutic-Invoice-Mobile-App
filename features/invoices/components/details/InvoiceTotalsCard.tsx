@@ -7,7 +7,7 @@ const InvoiceTotalsCard: React.FC<{ invoiceData: RawInvoiceDoc; writtenOff: numb
   invoiceData,
   writtenOff,
 }) => (
-  <View className="bg-white rounded-md p-5 mb-6 shadow-sm border border-slate-200">
+  <View className="bg-white p-5 border-b border-slate-200">
     <View className="flex-row justify-between mb-3">
       <Text className="text-slate-600 font-medium text-base">Sub Total</Text>
       <Text className="text-ink font-bold text-base">

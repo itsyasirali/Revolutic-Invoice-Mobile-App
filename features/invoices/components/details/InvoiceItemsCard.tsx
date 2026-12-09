@@ -4,7 +4,7 @@ import type { RawInvoiceDoc, RawInvoiceLine } from '@/features/invoices/types/in
 
 /** Card listing the invoice lines */
 const InvoiceItemsCard: React.FC<{ invoiceData: RawInvoiceDoc }> = ({ invoiceData }) => (
-  <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-200">
+  <View className="bg-white p-5 border-b border-slate-200">
     <Text className="font-bold text-lg mb-4 text-ink">Items ({invoiceData.items?.length || 0})</Text>
     {invoiceData.items?.map((item: RawInvoiceLine, index: number) => (
       <View key={index} className="flex-row justify-between items-start py-4 border-b border-slate-50 last:border-0">

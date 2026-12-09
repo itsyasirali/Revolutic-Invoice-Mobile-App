@@ -10,7 +10,7 @@ const CustomerPortalCard: React.FC<{ customerId: number | string; emails: string
   if (emails.length === 0 && users.length === 0) return null;
 
   return (
-    <View className="bg-white p-4 rounded-md border border-slate-200 mb-4">
+    <View className="bg-white p-4 border-b border-slate-200">
       <Text className="text-lg font-semibold text-ink mb-2">Customer Portal</Text>
       {users.map((u) => (
         <View key={u.id} className="flex-row items-center py-2 border-b border-slate-50">

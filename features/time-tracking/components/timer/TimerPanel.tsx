@@ -10,7 +10,7 @@ const TimerPanel: React.FC<{ onSaved: () => unknown }> = ({ onSaved }) => {
   const { options, running, start, stop, pause, resume } = useRunningTimers(onSaved);
 
   return (
-    <View className="px-4 pt-3">
+    <View className="px-4 pt-3 bg-white border-b border-slate-200">
       <SearchableDropdown
         label="Start Timer"
         placeholder="Select a project to start"

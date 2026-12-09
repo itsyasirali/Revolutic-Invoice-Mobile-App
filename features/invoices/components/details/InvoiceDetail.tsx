@@ -88,8 +88,8 @@ const InvoiceDetail: React.FC = () => {
       {/* Details Tab Content */}
       <KeyboardLift>
         <KeyboardScrollView
-          className="flex-1 bg-background"
-          contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+          className="flex-1 bg-white"
+          contentContainerStyle={{ paddingBottom: 24 }}
         >
           {/* Customer Profile Card */}
           <View className="bg-white rounded-md mb-4 border border-primary/20 p-5">
@@ -113,7 +113,7 @@ const InvoiceDetail: React.FC = () => {
           </View>
 
           {/* Metadata Card */}
-          <View className="bg-white rounded-md p-5 mb-4 shadow-sm border border-slate-200">
+          <View className="bg-white p-5 border-b border-slate-200">
             <View className="flex-row justify-between items-start mb-6">
               <View>
                 <Text className="text-muted text-sm mb-1">
@@ -165,7 +165,7 @@ const InvoiceDetail: React.FC = () => {
               More Information
             </Text>
             {invoiceData.notes ? (
-              <View className="bg-white rounded-md p-5 shadow-sm border border-slate-200">
+              <View className="bg-white p-5 border-b border-slate-200">
                 <RenderHtml
                   contentWidth={width - 72}
                   source={{ html: invoiceData.notes }}

@@ -56,9 +56,9 @@ const OrganizationDetails: React.FC = () => {
         </View>
       </View>
 
-      <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16 }}>
+      <ScrollView className="flex-1 bg-white" contentContainerStyle={{ paddingBottom: 24 }}>
         {/* Profile Card */}
-        <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
+        <View className="bg-white p-4 border-b border-slate-200">
           <View className="flex-row items-center mb-1">
             <Ionicons name="business-outline" size={20} color={colors.muted} />
             <Text className="ml-2 text-2xl font-normal text-ink flex-shrink" numberOfLines={1}>
@@ -74,7 +74,7 @@ const OrganizationDetails: React.FC = () => {
         </View>
 
         {/* Accordion: More Information */}
-        <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
+        <View className="bg-white border-b border-slate-200 overflow-hidden">
           <Pressable
             onPress={() => setExpandMoreInfo((v) => !v)}
             className="flex-row justify-between items-center p-4 bg-white"

@@ -91,13 +91,13 @@ const ItemDetails: React.FC = () => {
 
       {/* Details tab content */}
       <ScrollView
-        className="flex-1 bg-background"
-        contentContainerStyle={{ padding: 16 }}
+        className="flex-1 bg-white"
+        contentContainerStyle={{ paddingBottom: 24 }}
       >
         {activeTab === "Overview" && (
         <>
         {/* Profile Card */}
-        <View className="bg-white p-4 rounded-md shadow-sm mb-4 border border-slate-200">
+        <View className="bg-white p-4 border-b border-slate-200">
           <View className="flex-row items-center mb-1">
             <Ionicons name="cube-outline" size={20} color={colors.muted} />
             <Text className="ml-2 text-2xl font-normal text-ink">
@@ -117,7 +117,7 @@ const ItemDetails: React.FC = () => {
         </View>
 
         {/* Accordion: More Information */}
-        <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
+        <View className="bg-white border-b border-slate-200 overflow-hidden">
           <Pressable
             onPress={toggleExpandMoreInfo}
             className="flex-row justify-between items-center p-4 bg-white"
@@ -169,7 +169,7 @@ const ItemDetails: React.FC = () => {
         {activeTab === "Transactions" && <ItemTransactions itemId={itemData.id} />}
 
         {activeTab === "History" && (
-          <View className="bg-white p-4 rounded-md shadow-sm border border-slate-200">
+          <View className="bg-white p-4 border-b border-slate-200">
             <View className="flex-row py-2 border-b border-slate-50">
               <Text className="text-muted flex-1">Created</Text>
               <Text className="text-ink text-base flex-1 text-right">{formatDate(itemData.createdAt) || "-"}</Text>

@@ -12,7 +12,7 @@ const ProjectTasks: React.FC<ProjectTasksProps> = ({ projectId, tasks, onTasks, 
   const { editing, open, setOpen, name, setName, description, setDescription, saving, doneCount, pct, openAdd, openEdit, save, toggle, remove } = useProjectTasks({ projectId, tasks, onTasks, onTasksChanged });
 
   return (
-    <View className="bg-white rounded-md shadow-sm mb-4 border border-slate-200 overflow-hidden">
+    <View className="bg-white border-b border-slate-200 overflow-hidden">
       {/* Header */}
       <View className="flex-row items-center justify-between px-4 pt-4">
         <View className="flex-row items-center">
