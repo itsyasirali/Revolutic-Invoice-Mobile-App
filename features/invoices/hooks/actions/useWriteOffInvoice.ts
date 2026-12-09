@@ -9,7 +9,7 @@ import type { InvoiceWriteOff, RawInvoiceDoc } from '@/features/invoices/types/i
 const CLOSED = ['Draft', 'Paid', 'Cancelled', 'Written Off'];
 
 /** Writing off part or all of an invoice's balance, and reversing it. */
-const useWriteOff = (invoice: RawInvoiceDoc, onChanged: () => Promise<void>) => {
+const useWriteOffInvoice = (invoice: RawInvoiceDoc, onChanged: () => Promise<void>) => {
   const [open, setOpen] = useState(false);
   const [amount, setAmountText] = useState('');
   const [reason, setReason] = useState('');
@@ -70,4 +70,4 @@ const useWriteOff = (invoice: RawInvoiceDoc, onChanged: () => Promise<void>) => 
   };
 };
 
-export default useWriteOff;
+export default useWriteOffInvoice;

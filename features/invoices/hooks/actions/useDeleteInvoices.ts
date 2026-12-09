@@ -2,7 +2,7 @@ import { useState } from 'react';
 import axios from '@/lib/api';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 
-const useInvoiceDelete = (onSuccess?: () => void) => {
+const useDeleteInvoices = (onSuccess?: () => void) => {
     const [deleteLoading, setDeleteLoading] = useState(false);
 
     const deleteInvoice = async (id: string) => {
@@ -25,4 +25,4 @@ const useInvoiceDelete = (onSuccess?: () => void) => {
     };
 };
 
-export default useInvoiceDelete;
+export default useDeleteInvoices;

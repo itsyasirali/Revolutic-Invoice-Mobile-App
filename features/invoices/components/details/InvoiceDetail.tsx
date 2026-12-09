@@ -13,8 +13,8 @@ import { colors } from '@/lib/colors';
 import CommentsCard from "@/components/records/CommentsCard";
 import InvoiceItemsCard from "@/features/invoices/components/details/InvoiceItemsCard";
 import InvoiceTotalsCard from "@/features/invoices/components/details/InvoiceTotalsCard";
-import useInvoiceClone from "@/features/invoices/hooks/details/useInvoiceClone";
-import useWriteOff from "@/features/invoices/hooks/actions/useWriteOff";
+import useCloneInvoice from "@/features/invoices/hooks/details/useCloneInvoice";
+import useWriteOffInvoice from "@/features/invoices/hooks/actions/useWriteOffInvoice";
 import WriteOffModal from "@/features/invoices/components/details/WriteOffModal";
 
 const InvoiceDetail: React.FC = () => {
@@ -43,8 +43,8 @@ const InvoiceDetail: React.FC = () => {
     width,
     reload,
   } = useInvoiceDetails();
-  const writeOff = useWriteOff(invoiceData, reload);
-  const { clone, setClone, openClone } = useInvoiceClone(invoiceData, handleCloseMenu);
+  const writeOff = useWriteOffInvoice(invoiceData, reload);
+  const { clone, setClone, openClone } = useCloneInvoice(invoiceData, handleCloseMenu);
 
   if (!invoiceData) {
     return (

@@ -9,7 +9,7 @@ interface CatalogItem {
 }
 
 /** Add, pick and edit the item rows of the invoice form */
-const useInvoiceLines = (
+const useInvoiceLineItems = (
   items: InvoiceFormLine[],
   setItems: (lines: InvoiceFormLine[]) => void,
   itemOptions: CatalogItem[],
@@ -80,4 +80,4 @@ const useInvoiceLines = (
   return { handleItemSelect, handleItemChange, addItemRow };
 };
 
-export default useInvoiceLines;
+export default useInvoiceLineItems;

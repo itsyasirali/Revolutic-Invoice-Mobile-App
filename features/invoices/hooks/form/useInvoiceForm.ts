@@ -6,7 +6,7 @@ import { useRouter } from 'expo-router';
 import axios from '@/lib/api';
 import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
 import useItemList from '@/features/items/hooks/list/useItemList/useItemList';
-import useInvoiceLines from '@/features/invoices/hooks/form/useInvoiceLines';
+import useInvoiceLineItems from '@/features/invoices/hooks/form/useInvoiceLineItems';
 import useInvoicePrefill from '@/features/invoices/hooks/form/useInvoicePrefill';
 import usePreviousDue from '@/features/invoices/hooks/form/usePreviousDue';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
@@ -220,7 +220,7 @@ const useInvoiceForm = (
         });
     };
 
-    const { handleItemSelect, handleItemChange, addItemRow } = useInvoiceLines(items, setItems, itemOptions);
+    const { handleItemSelect, handleItemChange, addItemRow } = useInvoiceLineItems(items, setItems, itemOptions);
 
     const subTotalFormatted = Number(calculateSubTotal() || 0).toFixed(2);
     const grandTotalFormatted = (Number(appliedPrevious || 0) + calculateTotalAmount()).toFixed(2);

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { RawInvoiceDoc } from '@/features/invoices/types/invoice/invoice';
 
 /** A new invoice pre-filled from this one; nothing is saved until Create is pressed */
-const useInvoiceClone = (invoiceData: RawInvoiceDoc, onCloseMenu: () => void) => {
+const useCloneInvoice = (invoiceData: RawInvoiceDoc, onCloseMenu: () => void) => {
   const [clone, setClone] = useState<RawInvoiceDoc | null>(null);
   const openClone = () => {
     onCloseMenu();
@@ -15,4 +15,4 @@ const useInvoiceClone = (invoiceData: RawInvoiceDoc, onCloseMenu: () => void) =>
   return { clone, setClone, openClone };
 };
 
-export default useInvoiceClone;
+export default useCloneInvoice;

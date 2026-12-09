@@ -3,9 +3,9 @@ import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import StandardModal from '@/components/ui/StandardModal';
 import InputField from '@/components/ui/InputField';
 import { colors } from '@/lib/colors';
-import type useWriteOff from '@/features/invoices/hooks/actions/useWriteOff';
+import type useWriteOffInvoice from '@/features/invoices/hooks/actions/useWriteOffInvoice';
 
-const WriteOffModal: React.FC<{ writeOff: ReturnType<typeof useWriteOff>; currency: string }> = ({ writeOff, currency }) => (
+const WriteOffModal: React.FC<{ writeOff: ReturnType<typeof useWriteOffInvoice>; currency: string }> = ({ writeOff, currency }) => (
   <StandardModal visible={writeOff.open} onClose={writeOff.close} height="auto">
     <View className="p-5 pb-8">
       <Text className="text-lg font-bold text-ink">Write Off Invoice</Text>

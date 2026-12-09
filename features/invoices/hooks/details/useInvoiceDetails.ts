@@ -4,7 +4,7 @@ import axios from '@/lib/api';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Alert, useWindowDimensions } from 'react-native';
 import savePDFToDevice from "@/lib/native/fileSystem/savePDFToDevice";
-import useInvoiceDelete from '@/features/invoices/hooks/actions/useInvoiceDelete';
+import useDeleteInvoices from '@/features/invoices/hooks/actions/useDeleteInvoices';
 import * as Print from "expo-print";
 import { renderPrint, renderDocument } from '@/features/templates/helpers/render';
 import confirmDelete from '@/lib/utils/confirmDelete';
@@ -16,7 +16,7 @@ const useInvoiceDetails = () => {
 
     const { id, invoice, invoiceData: invoiceDataParam, template } = useLocalSearchParams();
     const router = useRouter();
-    const { deleteInvoice } = useInvoiceDelete();
+    const { deleteInvoice } = useDeleteInvoices();
 
     const [invoiceData, setInvoiceData] = useState<RawInvoiceDoc>(() => {
         const passedData = invoice || invoiceDataParam;
