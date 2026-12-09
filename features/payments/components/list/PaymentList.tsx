@@ -46,6 +46,7 @@ const PaymentList = () => {
         tabs={filterTabs}
         active={filterTabs.find((tab) => tab.key.toLowerCase() === filter.toLowerCase())?.key ?? filterTabs[0].key}
         onChange={(key) => setFilter(key.toLowerCase())}
+        background="gray"
       />
 
       {/* List */}

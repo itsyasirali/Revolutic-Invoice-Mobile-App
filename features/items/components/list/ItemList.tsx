@@ -38,7 +38,7 @@ const ItemList: React.FC = () => {
 
 
       {/* Filter Tabs */}
-      <Tabs tabs={filterTabs} active={filter} onChange={setFilter} />
+      <Tabs tabs={filterTabs} active={filter} onChange={setFilter} background="gray" />
 
       <View className="flex-1 bg-white">
         {loading && displayItems.length === 0 ? (

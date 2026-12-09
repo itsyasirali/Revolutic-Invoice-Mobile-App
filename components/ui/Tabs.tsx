@@ -9,10 +9,12 @@ const Tabs = <K extends string>({
   tabs,
   active,
   onChange,
+  background = 'white',
 }: {
   tabs: readonly { key: K; label: string }[];
   active: K;
   onChange: (key: K) => void;
+  background?: 'gray' | 'white';
 }) => {
   const { scrollRef, handleBarLayout, handleTabLayout } = useTabsScroll(active);
   const isEqual = tabs.length <= MAX_EQUAL_TABS;
@@ -38,7 +40,7 @@ const Tabs = <K extends string>({
   });
 
   return (
-    <View className="bg-white border-b border-slate-200 w-full" onLayout={handleBarLayout}>
+    <View className={`${background === 'gray' ? 'bg-background' : 'bg-white'} border-b border-slate-200 w-full`} onLayout={handleBarLayout}>
       {isEqual ? (
         <View className="flex-row">{items}</View>
       ) : (

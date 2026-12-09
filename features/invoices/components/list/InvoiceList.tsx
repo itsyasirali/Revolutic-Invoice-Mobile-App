@@ -39,7 +39,7 @@ const InvoiceList = () => {
 
 
             {/* Filter Tabs */}
-            <Tabs tabs={filterTabs} active={filter} onChange={setFilter} />
+            <Tabs tabs={filterTabs} active={filter} onChange={setFilter} background="gray" />
 
             {/* List */}
             <View className="flex-1 bg-white">

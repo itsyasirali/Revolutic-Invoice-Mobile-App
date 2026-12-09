@@ -14,7 +14,7 @@ function RecordList<T>(p: RecordListProps<T>) {
 
 
       {p.filters && (
-        <Tabs tabs={p.filters} active={p.filter ?? ''} onChange={(key) => p.onFilter?.(key)} />
+        <Tabs tabs={p.filters} active={p.filter ?? ''} onChange={(key) => p.onFilter?.(key)} background="gray" />
       )}
 
       {p.header}

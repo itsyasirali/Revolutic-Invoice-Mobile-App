@@ -38,7 +38,7 @@ const CustomerList = () => {
 
 
       {/* Filter Tabs */}
-      <Tabs tabs={filterTabs} active={filter} onChange={setFilter} />
+      <Tabs tabs={filterTabs} active={filter} onChange={setFilter} background="gray" />
 
       <View className="flex-1 bg-white">
         {loading && displayCustomers.length === 0 ? (
