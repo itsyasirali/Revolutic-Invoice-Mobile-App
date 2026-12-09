@@ -129,7 +129,8 @@ const useOrganizationForm = (
       }
     } catch (err: any) {
       setError(
-        err?.response?.data?.message || isEditing ? 'Failed to update organization. Please try again.' : 'Failed to create organization. Please try again.'
+        err?.response?.data?.message ||
+          (isEditing ? 'Failed to update organization. Please try again.' : 'Failed to create organization. Please try again.')
       );
     } finally {
       setLoading(false);
