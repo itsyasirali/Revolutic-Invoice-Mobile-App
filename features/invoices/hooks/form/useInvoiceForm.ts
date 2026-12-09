@@ -1,14 +1,14 @@
 import { calculateDueDate } from '@/features/invoices/helpers/dueDate';
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import toCustomerOption from '@/lib/utils/customerOption';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import axios from '@/lib/api';
 import useCustomerList from '@/features/customers/hooks/list/useCustomerList/useCustomerList';
 import useItemList from '@/features/items/hooks/list/useItemList/useItemList';
-import useTemplatesList from '@/features/templates/hooks/useTemplatesList';
+import useInvoicePrefill from '@/features/invoices/hooks/form/useInvoicePrefill';
+import usePreviousDue from '@/features/invoices/hooks/form/usePreviousDue';
 import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
-import refId from '@/features/invoices/helpers/refId';
 import type { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import type { Customer } from '@/features/customers/types/customer';
 import type { DropdownOption } from '@/types/components/ui';
@@ -27,7 +27,6 @@ const useInvoiceForm = (
     const router = useRouter();
     const { customers } = useCustomerList();
     const { items: itemOptions } = useItemList();
-    const { templates } = useTemplatesList();
 
     const [invoiceNumber, setInvoiceNumber] = useState<string>('');
     const [invoiceDate, setInvoiceDate] = useState<string>(new Date().toISOString().slice(0, 10));
@@ -69,87 +68,11 @@ const useInvoiceForm = (
     }, [itemOptions]);
 
 
-    // Initialize logic
-    useEffect(() => {
-        if (initialData && customers.length > 0) {
-            setInvoiceNumber(initialData.invoiceNumber || '');
-            setInvoiceDate(initialData.invoiceDate ? new Date(initialData.invoiceDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
-            setDueDate(initialData.dueDate ? new Date(initialData.dueDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
-            setTemplateId(String(refId(initialData.templateId) ?? ''));
-            setDiscountPercent(initialData.discountPercent?.toString() || '');
-            setTaxPercent(Number(initialData.taxPercent) ? String(initialData.taxPercent) : '');
-            setShipping(Number(initialData.shipping) ? String(initialData.shipping) : '');
-            setNotes(initialData.notes || '');
-            setTerms(initialData.terms || (initialData.id ? 'Custom' : 'Due on Receipt'));
-
-            if (String(initialData.status).toLowerCase().includes('partially paid')) {
-                setPreviousDue(0);
-            } else {
-                setPreviousDue(Number(initialData.previousRemaining) || 0);
-            }
-
-            const customerId = refId(initialData.customerId);
-            const foundCustomer = customers.find((c) => String(c.id) === String(customerId));
-            if (foundCustomer) {
-                setCustomer(foundCustomer);
-            }
-
-            if (initialData.items && initialData.items.length > 0) {
-                setItems(initialData.items.map((item, index) => ({
-                    id: index + 1,
-                    itemId: refId(item.itemId) ?? '',
-                    title: item.title || '',
-                    description: item.description || '',
-                    quantity: Number(item.quantity) || 1,
-                    rate: Number(item.rate) || 0,
-                    amount: Number(item.amount) || 0,
-                    unit: item.unit || '',
-                    sourceKey: item.sourceKey,
-                })));
-            }
-        }
-    }, [initialData, customers]);
-
-    // Handle Customer Change (Create Mode)
-    useEffect(() => {
-        if (!isEditing) {
-            if (customer) {
-                const fetchCustomerData = async () => {
-                    try {
-                        const response = await axios.get(`/api/invoices?customerId=${customer.id}`);
-                        const allInvoices = Array.isArray(response.data) ? response.data : response.data.invoices || [];
-
-                        const payableInvoices = allInvoices.filter((inv: RawInvoiceDoc) => {
-                            const status = (inv.status || '').toLowerCase();
-                            return ['sent', 'partially paid', 'overdue'].includes(status);
-                        });
-
-                        const totalDue = payableInvoices.reduce((sum: number, inv: RawInvoiceDoc) => sum + (Number(inv.remaining) || 0), 0);
-                        setPreviousDue(totalDue);
-
-                        // A converted invoice keeps the template it came with.
-                        if (initialData?.templateId) return;
-                        if (allInvoices.length > 0) {
-                            allInvoices.sort((a: RawInvoiceDoc, b: RawInvoiceDoc) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
-                            const lastInvoice = allInvoices[0];
-                            if (lastInvoice.templateId) {
-                                setTemplateId(String(refId(lastInvoice.templateId)));
-                            } else {
-                                setTemplateId('');
-                            }
-                        } else {
-                            setTemplateId('');
-                        }
-                    } catch {
-                        // ignored
-                    }
-                };
-                fetchCustomerData();
-            } else {
-                setPreviousDue(0);
-            }
-        }
-    }, [customer, isEditing, initialData]);
+    useInvoicePrefill(initialData, customers, {
+        setInvoiceNumber, setInvoiceDate, setDueDate, setTemplateId, setDiscountPercent, setTaxPercent,
+        setShipping, setNotes, setTerms, setPreviousDue, setCustomer, setItems,
+    });
+    usePreviousDue({ customer, isEditing, initialData, setPreviousDue, setTemplateId });
 
     const handleDateChange = (_event: DateTimePickerEvent, selectedDate?: Date) => {
         const currentDate = selectedDate || new Date();
