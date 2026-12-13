@@ -160,14 +160,14 @@ const InvoiceDetail: React.FC = () => {
           <InvoiceTotalsCard invoiceData={invoiceData} writtenOff={writeOff.writtenOff} />
 
           {/* More Information (Notes) */}
-          <View className="mb-8">
-            <Text className="font-bold text-lg text-ink mb-3 ml-1">
+          <View className="mb-8 px-5">
+            <Text className="font-bold text-lg text-ink mb-3">
               More Information
             </Text>
             {invoiceData.notes ? (
-              <View className="bg-white p-5 border-b border-slate-200">
+              <View className="bg-white py-5 border-b border-slate-200">
                 <RenderHtml
-                  contentWidth={width - 72}
+                  contentWidth={width - 40}
                   source={{ html: invoiceData.notes }}
                   tagsStyles={{
                     body: { color: colors.slate[700], fontSize: 15, lineHeight: 22 },
@@ -176,7 +176,7 @@ const InvoiceDetail: React.FC = () => {
         />
               </View>
             ) : (
-              <Text className="text-icon italic ml-1">
+              <Text className="text-icon italic">
                 No additional notes.
               </Text>
             )}
