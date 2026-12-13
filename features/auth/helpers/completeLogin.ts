@@ -10,7 +10,10 @@ const completeLogin = async (data: { user: User; token?: string }) => {
   const userData = data.user;
   const orgData = userData.organization || null;
 
-  if (data.token) await setStoredToken(data.token);
+  if (!data.token) {
+    throw new Error('The API did not return a mobile session token. Please try again.');
+  }
+  await setStoredToken(data.token);
   if (orgData?.id) await setStoredActiveOrgId(orgData.id);
 
   updateCachedUser(userData);

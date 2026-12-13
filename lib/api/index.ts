@@ -89,6 +89,12 @@ axios.interceptors.response.use(
     // "Origin required" means a cookie-only session from before tokens: sign in again for a token
     const isCookieOnlySession = error.response?.status === 403 && error.response?.data?.message === 'Origin required';
     if (error.response?.status === 401 || isCookieOnlySession) {
+      if (error.response?.status === 401) {
+        console.error('API rejected the mobile session:', {
+          path: error.config?.url,
+          hasBearerToken: Boolean(error.config?.headers?.Authorization),
+        });
+      }
       await Promise.all([clearStoredToken(), clearStoredActiveOrgId()]);
       if (isCookieOnlySession) DeviceEventEmitter.emit('auth.changed');
     } else {

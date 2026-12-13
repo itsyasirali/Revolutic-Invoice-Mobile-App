@@ -7,7 +7,8 @@ const getStoredToken = async (): Promise<string | null> => {
     const stored = await SecureStore.getItemAsync(AUTH_TOKEN_KEY);
     if (stored) state.token = stored;
     return stored;
-  } catch {
+  } catch (error) {
+    console.error('Unable to read the mobile session token:', error);
     return null;
   }
 };
