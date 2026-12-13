@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { isAxiosError } from 'axios';
 import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { DeviceEventEmitter } from 'react-native';
 import IP from '@/lib/native/IP';
@@ -19,9 +19,28 @@ axios.defaults.headers.common['Content-Type'] = 'application/json';
 axios.defaults.headers.common['x-client'] = 'mobile';
 
 const GET_CACHE_MS = 3000;
+const GET_RETRY_DELAY_MS = 500;
 const inflight = new Map<string, Promise<AxiosResponse>>();
 const recent = new Map<string, { at: number; response: AxiosResponse }>();
 const baseAdapter = axios.getAdapter(axios.defaults.adapter);
+
+const executeGet = async (config: InternalAxiosRequestConfig): Promise<AxiosResponse> => {
+  try {
+    return await baseAdapter(config);
+  } catch (error) {
+    if (
+      !isAxiosError(error) ||
+      error.response ||
+      error.code === 'ERR_CANCELED'
+    ) {
+      throw error;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, GET_RETRY_DELAY_MS));
+    console.warn('Retrying API GET after a connection error:', config.url);
+    return baseAdapter(config);
+  }
+};
 
 const requestKey = (config: InternalAxiosRequestConfig) =>
   JSON.stringify([
@@ -45,7 +64,7 @@ axios.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
   if (pending) return pending;
 
   console.log('Making request to:', config.url);
-  const promise = baseAdapter(config)
+  const promise = executeGet(config)
     .then((response) => {
       recent.set(key, { at: Date.now(), response });
       return response;
@@ -88,8 +107,10 @@ axios.interceptors.response.use(
   async (error) => {
     // "Origin required" means a cookie-only session from before tokens: sign in again for a token
     const isCookieOnlySession = error.response?.status === 403 && error.response?.data?.message === 'Origin required';
-    if (error.response?.status === 401 || isCookieOnlySession) {
-      if (error.response?.status === 401) {
+    // Only the profile check proves the session is gone; a 401 elsewhere must not sign the user out
+    const isSessionRejected = error.response?.status === 401 && error.config?.url === '/auth/me';
+    if (isSessionRejected || isCookieOnlySession) {
+      if (isSessionRejected) {
         console.error('API rejected the mobile session:', {
           path: error.config?.url,
           hasBearerToken: Boolean(error.config?.headers?.Authorization),

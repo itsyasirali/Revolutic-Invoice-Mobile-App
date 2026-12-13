@@ -11,6 +11,23 @@ import getErrorMessage from '@/lib/utils/errors/getErrorMessage';
 import getErrorStatus from '@/lib/utils/errors/getErrorStatus';
 
 const PROFILE_FRESH_MS = 30_000;
+const PROFILE_RETRIES = 2;
+const PROFILE_RETRY_DELAY_MS = 1500;
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// A slow start or brief connection loss must not look like a signed-out session
+const requestProfile = async () => {
+    for (let attempt = 0; ; attempt++) {
+        try {
+            return await axios.get('/auth/me');
+        } catch (err) {
+            const isNetworkFailure = getErrorStatus(err) === undefined || (getErrorStatus(err) ?? 0) >= 500;
+            if (!isNetworkFailure || attempt >= PROFILE_RETRIES) throw err;
+            await wait(PROFILE_RETRY_DELAY_MS);
+        }
+    }
+};
 
 const useProfile = (): UseProfileReturn => {
     const [user, setUser] = useState<User | null>(state.cachedUser);
@@ -33,7 +50,7 @@ const useProfile = (): UseProfileReturn => {
             }
 
             // Every screen mounts this hook; share one request between them.
-            state.inflightProfile = state.inflightProfile ?? axios.get('/auth/me').finally(() => {
+            state.inflightProfile = state.inflightProfile ?? requestProfile().finally(() => {
                 state.inflightProfile = null;
             });
             const response = await state.inflightProfile;
