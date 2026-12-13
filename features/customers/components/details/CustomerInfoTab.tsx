@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
-import { MaterialIcons, Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { colors } from '@/lib/colors';
 import type { CustomerInfoTabProps } from '@/features/customers/types/props';
 
@@ -17,6 +17,18 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
     handleEmail,
     footer,
 }) => {
+    const contacts = (customerData.contacts ?? []).filter((contact) =>
+        contact.firstName?.trim() || contact.lastName?.trim() || contact.email?.trim() || contact.contact?.trim()
+    );
+    const email =
+        firstContact?.email?.trim() ||
+        contacts.find((contact) => contact.email?.trim())?.email?.trim() ||
+        customerData.email?.trim();
+    const phone =
+        firstContact?.contact?.trim() ||
+        contacts.find((contact) => contact.contact?.trim())?.contact?.trim() ||
+        customerData.phone?.trim();
+
     return (
         <ScrollView className="flex-1 bg-white" contentContainerStyle={{ paddingBottom: 24 }}>
             {/* Profile Card */}
@@ -30,25 +42,28 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
                         <Text className="text-base text-muted font-bold">{currency}</Text>
                     </View>
                 </View>
-                <Text className="ml-7 mt-2 text-base text-muted">
-                    {customerData.contacts?.[0]?.email || 'No email'}
-                </Text>
+                {email ? <Text className="ml-7 mt-2 text-base text-muted">{email}</Text> : null}
 
-                {/* Action Buttons - Using First Contact Info */}
-                <View className="flex-row justify-around pt-4">
-                    <Pressable className="items-center" onPress={() => handleCall(firstContact?.contact)}>
-                        <View className="w-10 h-10 bg-primary/10 rounded-full items-center justify-center mb-1">
-                            <MaterialIcons name="smartphone" size={20} color={colors.primary} />
-                        </View>
-                        <Text className="text-sm text-primary font-medium">Call</Text>
-                    </Pressable>
-                    <Pressable className="items-center" onPress={() => handleEmail(firstContact?.email)}>
-                        <View className="w-10 h-10 bg-primary/10 rounded-full items-center justify-center mb-1">
-                            <MaterialIcons name="email" size={20} color={colors.primary} />
-                        </View>
-                        <Text className="text-sm text-primary font-medium">Email</Text>
-                    </Pressable>
-                </View>
+                {(phone || email) ? (
+                    <View className="flex-row justify-around pt-4">
+                        {phone ? (
+                            <Pressable className="items-center" onPress={() => handleCall(phone)}>
+                                <View className="w-10 h-10 bg-primary/10 rounded-full items-center justify-center mb-1">
+                                    <Ionicons name="call-outline" size={20} color={colors.primary} />
+                                </View>
+                                <Text className="text-sm text-primary font-medium">Call</Text>
+                            </Pressable>
+                        ) : null}
+                        {email ? (
+                            <Pressable className="items-center" onPress={() => handleEmail(email)}>
+                                <View className="w-10 h-10 bg-primary/10 rounded-full items-center justify-center mb-1">
+                                    <Ionicons name="mail-outline" size={20} color={colors.primary} />
+                                </View>
+                                <Text className="text-sm text-primary font-medium">Email</Text>
+                            </Pressable>
+                        ) : null}
+                    </View>
+                ) : null}
             </View>
 
             {/* Accordion: More Information */}
@@ -58,10 +73,10 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
                     className="flex-row justify-between items-center p-4 bg-white"
                 >
                     <View className="flex-row items-center">
-                        <MaterialIcons name="grid-view" size={20} color={colors.slate[600]} />
+                        <Ionicons name="grid-outline" size={20} color={colors.slate[600]} />
                         <Text className="ml-3 text-lg font-semibold text-ink">More Information</Text>
                     </View>
-                    <MaterialIcons name={expandMoreInfo ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={24} color={colors.muted} />
+                    <Ionicons name={expandMoreInfo ? "chevron-up" : "chevron-down"} size={22} color={colors.muted} />
                 </Pressable>
                 {expandMoreInfo && (
                     <View className="px-4 pb-4 bg-white">
@@ -82,29 +97,36 @@ const CustomerInfoTab: React.FC<CustomerInfoTabProps> = ({
             </View>
 
             {/* Accordion: Contact Persons */}
-            <View className="bg-white border-b border-slate-200 overflow-hidden">
-                <Pressable
-                    onPress={() => setExpandContacts(!expandContacts)}
-                    className="flex-row justify-between items-center p-4 bg-white"
-                >
-                    <View className="flex-row items-center">
-                        <Ionicons name="person-outline" size={20} color={colors.slate[600]} />
-                        <Text className="ml-3 text-lg font-semibold text-ink">Contact Persons ({customerData.contacts?.length || 0})</Text>
-                    </View>
-                    <MaterialIcons name={expandContacts ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={24} color={colors.muted} />
-                </Pressable>
-                {expandContacts && (
-                    <View className="bg-white">
-                        {customerData.contacts?.map((contact, idx) => (
-                            <View key={idx} className="p-4 border-t border-slate-100">
-                                <Text className="text-base font-bold text-ink">{contact.firstName} {contact.lastName}</Text>
-                                <Text className="text-muted text-base">{contact.email}</Text>
-                                <Text className="text-muted text-base">{contact.contact}</Text>
-                            </View>
-                        ))}
-                    </View>
-                )}
-            </View>
+            {contacts.length > 0 ? (
+                <View className="bg-white border-b border-slate-200 overflow-hidden">
+                    <Pressable
+                        onPress={() => setExpandContacts(!expandContacts)}
+                        className="flex-row justify-between items-center p-4 bg-white"
+                    >
+                        <View className="flex-row items-center">
+                            <Ionicons name="people-outline" size={20} color={colors.slate[600]} />
+                            <Text className="ml-3 text-lg font-semibold text-ink">Contact Persons ({contacts.length})</Text>
+                        </View>
+                        <Ionicons name={expandContacts ? "chevron-up" : "chevron-down"} size={22} color={colors.muted} />
+                    </Pressable>
+                    {expandContacts && (
+                        <View className="bg-white">
+                            {contacts.map((contact, idx) => {
+                                const name = [contact.firstName, contact.lastName].filter(Boolean).join(' ');
+                                const contactEmail = contact.email?.trim();
+                                const contactPhone = contact.contact?.trim();
+                                return (
+                                    <View key={idx} className="p-4 border-t border-slate-100">
+                                        {name ? <Text className="text-base font-bold text-ink">{name}</Text> : null}
+                                        {contactEmail ? <Text className="text-muted text-base">{contactEmail}</Text> : null}
+                                        {contactPhone ? <Text className="text-muted text-base">{contactPhone}</Text> : null}
+                                    </View>
+                                );
+                            })}
+                        </View>
+                    )}
+                </View>
+            ) : null}
             {footer}
         </ScrollView>
     );

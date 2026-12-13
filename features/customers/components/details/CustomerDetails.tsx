@@ -6,7 +6,7 @@ import {
   Modal,
   ActivityIndicator,
 } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import CustomerForm from "@/features/customers/components/form/CustomerForm";
 import InvoiceForm from "@/features/invoices/components/form/InvoiceForm";
 import useCustomerDetails from "@/features/customers/hooks/details/useCustomerDetails";
@@ -62,6 +62,12 @@ const CustomerDetails: React.FC = () => {
       </View>
     );
   }
+
+  const customerEmails = Array.from(new Set([
+    ...(customerData.contacts ?? []).map((contact) => contact.email?.trim()),
+    customerData.email?.trim(),
+  ].filter((email): email is string => Boolean(email))));
+  const primaryEmail = firstContact?.email?.trim() || customerEmails[0];
 
   const renderHeaderStats = () => (
     <View className="bg-background px-4 py-4 flex-row border-b border-slate-200">
@@ -121,7 +127,7 @@ const CustomerDetails: React.FC = () => {
           footer={
             <CustomerPortalCard
               customerId={customerData.id}
-              emails={(customerData.contacts ?? []).map((c) => c.email).filter((e): e is string => !!e)}
+              emails={customerEmails}
             />
           }
         />
@@ -174,18 +180,20 @@ const CustomerDetails: React.FC = () => {
               className="flex-row items-center justify-between px-4 py-3.5 hover:bg-slate-50"
             >
               <Text className="text-base text-ink">New Transaction</Text>
-              <MaterialIcons name="arrow-right" size={24} color={colors.muted} />
+              <Ionicons name="arrow-forward" size={22} color={colors.muted} />
             </Pressable>
 
-            <Pressable
-              onPress={() => {
-                handleCloseMenu();
-                handleEmail(firstContact?.email);
-              }}
-              className="px-4 py-3.5"
-            >
-              <Text className="text-base text-ink">Email</Text>
-            </Pressable>
+            {primaryEmail ? (
+              <Pressable
+                onPress={() => {
+                  handleCloseMenu();
+                  handleEmail(primaryEmail);
+                }}
+                className="px-4 py-3.5"
+              >
+                <Text className="text-base text-ink">Email</Text>
+              </Pressable>
+            ) : null}
 
 
             <View className="h-[1px] bg-slate-100 my-1" />
