@@ -15,3 +15,8 @@
 
 # InvoiceSmarty native file module (called from JS via reflection)
 -keep class com.invoicesmarty.** { *; }
+
+# expo-secure-store: R8 must keep the option records Expo Modules builds by reflection
+-keep class expo.modules.securestore.** { *; }
+-keep class * implements expo.modules.kotlin.records.Record { *; }
+-keepclassmembers class * { @expo.modules.kotlin.records.Field <fields>; }
